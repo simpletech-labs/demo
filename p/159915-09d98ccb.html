@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>사진 아카이브 홈페이지 구축 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-11-30 14:07</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-07</span><span class="chip">예산의 93%</span></div>
+  <div class="titlerow"><h1>사진 아카이브 홈페이지 구축</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159915">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 3,000,000원 · 제안 30일 · <a href="https://project.wishket.com/project/159915/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">2,800,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">30<small>일</small></div></div>
+    <div class="stat"><div class="k">일당</div><div class="v">93,333<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 25% + 부가세)</div><div class="v">2,310,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-07</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">3,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">30일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159915/" target="_blank" rel="noopener">https://project.wishket.com/project/159915/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>2,800,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>공수 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당</td><td>93,333원</td></tr><tr><td>클라이언트 예산</td><td>3,000,000원</td></tr><tr><td>예산 대비</td><td>93%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 25% (500만원 미만)</td><td>-700,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>2,100,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+210,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>2,310,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#인프라-별도-견적-고객-계정-직불-월-">인프라 별도 견적 (고객 계정 직불, 월)</a><a href="#월-유지보수-별도-미팅-협의-">월 유지보수 (별도, 미팅 협의)</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-아래-본문-글자수는-스크립트로-검산-">지원 내용 * (아래 본문 글자수는 스크립트로 검산)</a><a href="#관련-업무-경험-외주-실적-아님-직장-수행-업무-">관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</a><a href="#제출-전-확인">제출 전 확인</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — 사진 아카이브 홈페이지 구축 (159915)</h1>
+<ul>
+<li>클라이언트 예상: 구축 3,000,000원(인프라 별도) / 30일 → <strong>제안: 2,800,000원 / 30일</strong></li>
+<li>상세 본문은 로그인 세션(크롬 CDP)으로 확보. 핵심 과업 5개·수행 조건·사전 검증 질문 2개 원문 사용.</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+<p>같은 범위를 정상 공수로 잡으면 45일·700~900만원 구간입니다. 이 견적이 성립하는 이유는 범위를 네 가지로 잘랐기 때문입니다. ① 화면 4종(메인·아카이브 목록·사진 상세·촬영 요청)만 디자인하고 나머지 관리자 화면은 기성 UI ② 사진 대량 이관 제외(건당 별도) ③ 유사 이미지·얼굴 인식 검색 제외(키워드·태그 검색은 포함) ④ 회원 등급·유료 다운로드, 다국어 제외. 이 네 가지를 빼고 21영업일 안에 끝나는 범위입니다.</p>
+<blockquote>
+<p>제출 판단 참고: 일당 9.3만원으로 일당 하한(20만원) 아래입니다. 예산이 300만원 고정이고 클라이언트 1순위가 금액이라, 지금 숫자로 내거나 아예 내지 않는 두 선택지뿐입니다. 2단계 분할(1차 홈페이지+아카이브 300만 / 2차 관리자 고도화 별도)로 제안서를 바꿔 쓸 수 있습니다.</p>
+</blockquote>
+</section><section class="block" id="인프라-별도-견적-고객-계정-직불-월-"><h2>인프라 별도 견적 (고객 계정 직불, 월)</h2>
+<p>비교: 같은 50TB를 Cloudflare R2 표준에 두면 월 1,040,000원(다운로드 무료), AWS S3 표준은 월 1,590,000원에 다운로드 0.09달러/GB가 별도로 붙습니다. 원본은 저빈도 스토리지(B2), 최근 1년치만 표준 스토리지에 두는 2단 구조로 월 비용을 더 낮출 수 있습니다.</p>
+</section><section class="block" id="월-유지보수-별도-미팅-협의-"><h2>월 유지보수 (별도, 미팅 협의)</h2>
+<p>계약 없이도 사이트는 정상 운영됩니다. 초과 작업은 시간당 60,000원 기준으로 산정합니다.</p>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>2800000
+</code></pre>
+<blockquote>
+<p>부가세 별도. 폼에 입력하면 표시되는 예상 수령 금액이 2,310,000원인지 확인.</p>
+</blockquote>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>30
+</code></pre>
+</section><section class="block" id="지원-내용-아래-본문-글자수는-스크립트로-검산-"><h2>지원 내용 * (아래 본문 글자수는 스크립트로 검산)</h2>
+<pre><code>사전 검증 질문 답변
+Q1. 50TB 이상의 사진을 저장하고 내려받는 서비스를 구축했거나 운영한 경험이 있으신가요?
+50TB 규모 아카이브를 직접 구축·운영한 실적은 없습니다. 이 규모를 다룬 적이 없다는 점을 먼저 밝히고, 인접한 경험 세 가지를 적습니다. ① 앨범·사진을 연동하는 홈페이지 템플릿 서비스를 개발·운영했습니다(공지·앨범·일정표 연동, 원별 홈페이지). ② 경매 마켓플레이스에서 작품·작가 메타데이터를 정규화하고 관리자에서 작품·큐레이션·경매를 관리하는 화면을 직접 설계·개발했습니다. ③ AWS 기반 서비스 운영과 ELK·Sentry 모니터링, Docker·GitHub Actions 배포를 업무에서 사용했습니다. 50TB 자체는 처음이지만, 대용량 파일을 오브젝트 스토리지에 두고 애플리케이션은 메타데이터와 서명 URL만 다루는 구조는 같은 방식으로 만듭니다. 디자인은 화면 4종 시안 2안을 SCSS·반응형으로 직접 구현합니다(외부 디자이너 없이 진행, 1회 수정 포함).
+Q2. 50TB 저장 구성과 당시 월 서버·인프라 비용은?
+직접 운영한 실적이 없어 실측값이 아니라 공개 단가 기준 계산값을 드립니다(환율 1,350원). 원본 50TB를 Backblaze B2에 두면 월 347.5달러(약 470,000원), Cloudflare R2 표준은 월 768달러(약 1,040,000원), AWS S3 표준은 월 약 1,178달러(약 1,590,000원)에 다운로드 0.09달러/GB가 별도입니다. 앱 서버·DB·백업까지 포함한 현실적인 구성은 월 700,000원 안팎이고, 미팅 후 실제 사진 규모로 견적서를 확정합니다.
+
+<span class="sh">&lt;프로젝트 진단&gt;
+필수 과업 5개 중 4개가 “사진을 어떻게 찾고 내려받게 하는가”이고 나머지 1개가 50TB 저장입니다. 어려운 지점은 화면이 아니라 세 곳입니다. 첫째, 50TB를 웹서버 디스크에 두면 다운로드 한 번에 트래픽이 터집니다. 원본은 오브젝트 스토리지에 두고 서명 URL로만 내려주며, 목록·상세에는 썸네일만 서빙하는 구조여야 합니다. 둘째, 키워드 검색의 기준입니다. 파일명만으로는 “야외 결혼식” 같은 검색이 되지 않으므로 촬영일·장소·인물·용도 태그를 데이터로 갖고 관리자에서 입력·일괄 편집할 수 있어야 합니다. 셋째, 촬영 요청서가 사진과 이어지는 구조입니다. 요청서가 접수되고 촬영 후 올라온 사진이 그 요청에 붙어야 “그때 그 촬영 사진”을 다시 묻지 않습니다. 기획이 아이디어 단계이므로 이 세 가지를 1주차에 문서로 확정하고 시작합니다.
+
+<span class="sh">&lt;작업 범위&gt;
+진행 범위: 1) 홈페이지 4종 화면(메인·아카이브 목록·사진 상세·촬영 요청)과 반응형 2) 카테고리·태그 데이터 모델, 다중 업로드와 썸네일 자동 생성 3) 키워드 검색(제목·태그·촬영일·장소)과 카테고리 필터·정렬 4) 사진 상세와 다운로드(권한 확인 후 서명 URL, 원본/썸네일 선택) 5) 관리자: 사진·카테고리·태그 관리와 일괄 태그 편집, 촬영 요청서 접수 폼·취합 목록·상태 변경·CSV 내보내기 6) 오브젝트 스토리지·CDN 연동과 백업 정책 7) 운영 매뉴얼과 소스 이관.
+제외 범위: 50TB 저장 공간 비용(별도, 고객 계정 직불), 보유 사진 대량 이관(건당 별도 견적), 유사 이미지·얼굴 인식 검색, 다국어, 회원 등급별 유료 다운로드, 네이티브 앱.
+추가 제안: 대량 이관 자동화, 워터마크와 다운로드 이력, 관리자 2단계 인증. 포함을 원하시면 일정과 투입을 다시 짜서 함께 진행합니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+D1-D3 설계: 사진 규모·평균 파일 크기·월 다운로드 예상량 확인, 카테고리·태그 체계와 다운로드 정책 확정, 화면 설계서. 게이트1: 설계서와 인프라 구성안 승인.
+D4-D6 디자인: 화면 4종 시안 2안, 1회 수정 포함.
+D7-D15 아카이브 코어: 사진 모델·업로드·썸네일, 검색·필터, 목록·상세.
+D16-D22 관리자: 사진·카테고리·태그 일괄 편집, 촬영 요청서 접수·취합·상태·CSV.
+D23-D26 인프라 연동과 페이지 연결: 서명 URL, CDN 캐시 규칙, 일 단위 백업.
+D27-D30 검수·수정·이관·매뉴얼. 게이트2(최종): 관리자가 업로드, 태그 입력, 검색, 원본 다운로드, 요청서 취합을 직접 수행.
+총 공수 25일 / 30일 중 버퍼 5일. 검토 의견은 3영업일 내 반영 기준이며, 승인 지연은 일정에 그대로 반영합니다.
+
+<span class="sh">&lt;기술과 완료 기준&gt;
+Django + MariaDB + S3 호환 오브젝트 스토리지를 씁니다. 이유는 세 가지입니다. 관리자 화면을 데이터 모델에서 자동 생성되게 만들어 21영업일 안에 관리자까지 끝낼 수 있고, 태그 검색은 MariaDB FULLTEXT ngram 인덱스로 충분해 Elasticsearch를 따로 두지 않아도 되며(월 비용 절감), 스토리지는 S3 호환이면 교체가 쉬워 나중에 단가가 낮은 곳으로 옮길 수 있습니다. 완료 기준은 관리자 계정으로 사진 50장 업로드 후 태그 입력 → 키워드 검색 결과 3초 이내 → 원본 다운로드 성공, 요청서 접수 후 CSV 취합 성공, 모바일 360·768·1200px 세 폭에서 가로 스크롤 0건입니다. 검색 응답 시간은 서버 로그 실측값으로 리포트를 제출합니다(추정치를 미리 쓰지 않습니다).
+
+<span class="sh">&lt;리스크와 대응&gt;
+가장 큰 불확실성은 저장 비용입니다. 원본을 웹서버에서 직접 내려주면 다운로드량에 비례해 비용이 튀므로 원본은 오브젝트 스토리지에 두고 서명 URL로만 내려주며 썸네일은 CDN 캐시에서 서빙합니다. 원본은 저빈도 스토리지, 최근 1년치만 표준 스토리지에 두는 2단 구조로 월 비용을 낮춥니다. 둘째, 검색 품질입니다. 태그가 비면 키워드 검색이 파일명 검색으로 전락하므로 업로드 시 태그를 필수로 받고, 기존 사진은 일괄 편집 화면과 매뉴얼로 채우는 절차를 넣습니다. 셋째, 다운로드 정책입니다. 무제한 다운로드는 트래픽 비용과 저작권 문제를 함께 만듭니다. 회원·비회원 구분과 일일 다운로드 한도를 1주차에 정하고, 초과분은 관리자 승인으로 넘기게 만듭니다.
+
+<span class="sh">&lt;기대 결과&gt;
+사진을 찾는 일이 파일 탐색기에서 웹 검색으로 바뀝니다. 카테고리·키워드·촬영일로 찾아 바로 내려받습니다. 촬영 요청이 메신저와 메일로 흩어지지 않고 요청서 목록에 쌓여 관리자가 한 화면에서 취합·상태 관리합니다. 저장 비용은 다운로드량과 분리되어 예측 가능해지고, 사진이 늘어도 서버 디스크 증설 없이 스토리지만 늘리면 됩니다.
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 보유 사진은 몇 장, 평균 파일 크기는 얼마인가요? 이관 범위와 저장 비용 산정의 기준입니다.
+2. 월 예상 다운로드 건수와 용량은 어느 정도인가요? 다운로드 정책과 CDN 설계가 달라집니다.
+3. 카테고리는 몇 개, 어떤 기준인가요? 태그 체계를 함께 정해야 검색이 동작합니다.
+4. 클라우드 계정은 새로 만드시나요, 기존 계정이 있으신가요? 비용 직불과 권한 이전 방식이 달라집니다.
+5. 월 유지보수 범위(백업 점검·비용 리포트·기능 추가)는 어디까지 보시나요?
+</code></pre>
+</section><section class="block" id="관련-업무-경험-외주-실적-아님-직장-수행-업무-"><h2>관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</h2>
+<ul>
+<li>앨범·공지·일정표를 연동하는 원 홈페이지 템플릿 서비스를 개발·운영했습니다(키즈노트).</li>
+<li>작품·작가 메타데이터 정규화와 작품·큐레이션·경매 관리자 화면을 기획 참여부터 개발·운영까지 맡았습니다(이랜드옥션).</li>
+<li>AWS 기반 운영, ELK·Sentry 모니터링, Jenkins·GitHub Actions 배포 자동화를 업무에서 사용했습니다.</li>
+<li>반응형 웹과 WebView 페이지, 파일 업로드·PDF 생성(투약의뢰서) 기능을 구현했습니다.</li>
+</ul>
+</section><section class="block" id="제출-전-확인"><h2>제출 전 확인</h2>
+<ul>
+<li>[ ] 사업자 업력 1년 이상 요건 충족 여부(공고 필수 요건)</li>
+<li>[ ] 금액 2,800,000 / 기간 30일 입력 후 예상 수령 2,310,000원 표시 확인</li>
+<li>[ ] 포트폴리오 첨부 — 외주 실적 없음, 직장 수행 화면 캡처 가능 여부 확인</li>
+<li>[ ] 제출 후 수정·취소 불가</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
