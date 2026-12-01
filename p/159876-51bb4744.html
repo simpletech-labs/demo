@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>AI 기반 여행 통합 플랫폼 개발 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-01 14:06</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-08</span><span class="chip">예산의 95%</span></div>
+  <div class="titlerow"><h1>AI 기반 여행 통합 플랫폼 개발</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159876">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 10,000,000원 · 제안 60일 · <a href="https://project.wishket.com/project/159876/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">9,500,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">60<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">158,333<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">8,360,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-08</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">10,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">60일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159876/" target="_blank" rel="noopener">https://project.wishket.com/project/159876/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>9,500,000원</td></tr><tr><td>지원 기간</td><td>60일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>42일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>158,333원</td></tr><tr><td>클라이언트 예산</td><td>10,000,000원</td></tr><tr><td>예산 대비</td><td>95%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-1,900,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>7,600,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+760,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>8,360,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a><a href="#관련-업무-경험-외주-실적-아님-직장-수행-업무-">관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — AI 기반 여행 통합 플랫폼 개발 (159876)</h1>
+<ul>
+<li>클라이언트 예산 표기: 1,000만~2,000만원 → <strong>제안: 9,500,000원 / 60일 (v1 범위)</strong></li>
+<li>공고 본문은 로그인 세션으로 확보. "제안 포함 필수 사항" 5개(구현 가능성 / 예산 내 범위 / 비용·기간 / 외부 API 요금 / 전체 구현 추가 비용)에 1:1 대응.</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+<p>공고에 적힌 기능을 전부 만들면 60일에 들어가지 않습니다. 정상 공수로는 4,500만원 선입니다. 이 금액은 v1로 범위를 잘라 성립합니다. 앱은 웹을 감싸는 래퍼로 내고 스토어 심사는 별도 단계로 뺍니다. 예약 상품 연결은 외부 예약 페이지로 보내는 링크와 클릭 기록까지만 만듭니다. 돌발 상황 대응은 날씨와 임시 휴무 두 가지만 다룹니다.</p>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>9500000
+</code></pre>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>60
+</code></pre>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<p>&lt;프로젝트 진단&gt;<br />
+기능 목록이 열 개가 넘습니다. 60일에 전부는 안 됩니다. 어디까지 되는지부터 나눠서 답합니다.<br />
+SNS 장소 인식은 지금 기술로 됩니다. 캡처 이미지에서 상호를 읽고 지도 API로 검색해 좌표를 붙입니다. 상호가 안 읽히는 이미지는 사용자가 한 번 확인하는 단계를 둡니다. 인식률은 이미지 상태에 따라 갈리고, 100%를 약속할 수는 없습니다.<br />
+일정 자동 생성은 됩니다. 저장한 장소의 영업시간·휴무일·이동시간을 제약으로 두고 방문 순서를 계산합니다. 하루 6~7곳까지는 실용적인 결과가 나오고, 그 이상은 하루를 쪼개는 편이 낫습니다.<br />
+돌발 대응은 범위를 좁혀야 합니다. 날씨와 임시 휴무는 대체 장소 제안까지 가능합니다. 교통 지연과 웨이팅은 실시간 데이터 제공처가 정해져야 하고, 제공처가 없으면 사용자가 직접 입력하는 방식으로 대체합니다.<br />
+앱(iOS·안드로이드 네이티브)과 예약 상품 결제는 이번 예산에 넣을 수 없습니다. 앱은 웹뷰 래퍼로 내고, 예약은 외부 링크로 연결합니다.</p>
+<p>&lt;작업 범위&gt;<br />
+진행할 범위:<br />
+장소 저장. 캡처 이미지와 공유 링크를 받아 AI로 장소를 식별하고, 위치·영업시간·휴무일·요금·교통편을 붙여 저장합니다.<br />
+일정 생성. 저장한 장소를 날짜별로 배치하고 영업시간·이동시간을 반영해 순서를 잡습니다. 생성 후 사용자가 순서를 바꾸고 장소를 빼는 편집이 됩니다.<br />
+일정 중 대응. 날씨 예보로 야외 일정이 어려우면 실내 대체 후보를 제안합니다. 장소가 임시 휴무면 주변 대체 장소를 제안합니다.<br />
+여행 기록. 다녀온 장소와 사진을 모아 한 장으로 보여줍니다.<br />
+관리자. 장소 데이터 보정, 배너·팝업 광고 등록과 노출 기간 설정, 쿠폰 발급·사용 처리, 노출·클릭 수 확인.<br />
+웹과 앱. 반응형 웹을 먼저 만들고, 앱은 그 웹을 감싼 래퍼로 스토어에 올립니다.</p>
+<p>제외할 범위:<br />
+예약 상품 결제와 정산. 외부 예약 페이지 링크와 클릭 기록까지만 만듭니다.<br />
+웨이팅·교통 실시간 연동. 제공처가 정해지면 다음 단계에서 붙입니다.<br />
+AdSense 연동과 외부 제휴 전환 추적 API. 광고 지면만 비워 두고 코드는 넣지 않습니다.<br />
+다국어는 한국어·영어 두 개만 넣습니다. 일본어·중국어는 문구 파일만 준비해 두고 켜는 작업은 별도입니다.</p>
+<p>추가로 제안하는 범위:<br />
+일정 공유 링크. 만든 일정을 링크로 보내면 상대가 열어 볼 수 있습니다.<br />
+장소 중복 병합. 같은 카페가 여러 이름으로 저장되는 것을 좌표 기준으로 합칩니다.</p>
+<p>&lt;실행 플랜&gt;<br />
+D1–D5 (12.09–12.15) 프로토타입 리뷰, 화면 정의, AI·지도 API 선정과 비용 산정. 산출물: 화면 정의서, API 비용표.<br />
+D6–D15 (12.16–12.29) 데이터 모델과 API. 장소·일정·회원·광고·쿠폰 테이블. 산출물: ERD, API 목록.<br />
+D16–D25 (12.30–01.12) 장소 저장과 AI 식별. 이미지 업로드, 상호 추출, 지도 검색 결합. 산출물: 저장 화면.<br />
+D26–D35 (01.13–01.26) 일정 생성과 편집. 제약 조건 계산과 순서 계산. 산출물: 일정 화면.<br />
+D36–D42 (01.27–02.04) 대응 제안과 여행 기록. 산출물: 대응 화면.<br />
+D43–D50 (02.05–02.14) 관리자 화면과 광고·쿠폰. 산출물: 관리자 화면.<br />
+D51–D56 (02.15–02.21) 앱 래퍼 빌드, 스토어 제출 자료 준비. 산출물: 빌드 파일, 제출 자료.<br />
+D57–D60 (02.22–02.26) 검수 수정과 배포, 인수인계 문서.<br />
+총 공수 43일 / 60일 중 버퍼 17일. 버퍼는 AI 인식률 조정과 검수 수정에 씁니다.</p>
+<p>&lt;리스크와 대응&gt;<br />
+가장 먼저 확인할 것은 AI 장소 인식의 정확도 기준입니다. 상호가 로고만 있는 이미지, 흐린 사진, 여러 장소가 함께 찍힌 사진은 인식이 어렵습니다. 착수 첫 주에 실제 캡처 200장으로 인식률을 재고, 기준선을 문서로 합의합니다. 인식이 안 되는 건은 사용자가 지도에서 직접 고르는 경로를 항상 남겨 둡니다.<br />
+두 번째는 외부 API 요금입니다. AI 이미지 인식은 건당 과금이라 사용량이 늘면 비용이 늘어납니다. 월 3,000건 기준으로 약 4만원 수준이고, 캐시와 재시도 제한으로 상한을 둡니다. 지도·장소 검색은 무료 할당 안에서 처리됩니다.<br />
+세 번째는 앱 스토어 심사입니다. 래퍼 앱은 콘텐츠가 부족하다는 사유로 반려되는 경우가 있습니다. 반려되면 웹 기능을 먼저 오픈하고 앱은 심사 대응을 따로 진행합니다. 이 경우 일정은 웹 오픈 기준으로 유지됩니다.</p>
+<p>&lt;기대 결과&gt;<br />
+오픈 시점에 사용자는 SNS에서 본 장소를 캡처해 넣고, 저장한 장소로 일정을 만들고, 여행 중 날씨나 휴무로 막히면 대체 장소를 받습니다.<br />
+운영자는 장소 데이터를 직접 고치고, 배너와 쿠폰을 등록해 노출 수와 클릭 수를 확인합니다.<br />
+예약 연결과 광고 지면은 자리를 비워 두어, 제휴가 정해지면 링크와 코드만 넣으면 됩니다. 앱은 같은 웹을 감싸고 있어 기능 추가가 곧 앱 업데이트로 이어집니다.</p>
+<p>&lt;확인이 필요한 질문&gt;<br />
+1. 인터랙티브 프로토타입을 먼저 볼 수 있을까요. 화면 수와 기능 우선순위를 여기서 확정하면 견적이 흔들리지 않습니다.<br />
+2. 앱은 웹뷰 래퍼로 먼저 내도 될까요. 네이티브 앱을 원하시면 별도 견적과 3개월이 더 필요합니다.<br />
+3. 날씨·교통·웨이팅 데이터는 어디서 받을 계획인가요. 제공처가 없으면 사용자 입력 방식으로 대체합니다.<br />
+4. 광고는 직접 판매만 하실지, AdSense도 넣을지 알려 주세요. AdSense는 코드 삽입만이라 1일이면 됩니다.<br />
+5. 외국인 사용자를 위해 영어를 1차 언어로 볼까요. 번역 문구는 클라이언트 검수가 필요합니다.</p>
+</section><section class="block" id="관련-업무-경험-외주-실적-아님-직장-수행-업무-"><h2>관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</h2>
+<ul>
+<li>정거장·일정 도메인은 안심승하차에서 다뤘습니다. 정거장별 원아 관리와 운행일지 조회·출력을 만들었습니다.</li>
+<li>외부 API 연동은 다음 맞춤법 검사 API 6개 메뉴 연동, 올더게이트 결제모듈 연동으로 해봤습니다.</li>
+<li>지도 SDK 기반 화면은 이번이 처음입니다. 좌표와 영역 조회는 문서 기준으로 설계하고 샘플로 먼저 검증합니다.</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
