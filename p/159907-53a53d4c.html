@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>[카페24] 패션 브랜드 자사몰 구매 동선 UX 개선 (주문서·로그인·장바구니·상세 스킨 커스텀) — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-01 14:07</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-07</span></div>
+  <div class="titlerow"><h1>[카페24] 패션 브랜드 자사몰 구매 동선 UX 개선 (주문서·로그인·장바구니·상세 스킨 커스텀)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159907">데모 생성</a></div>
+  <div class="sub">제안 30일 · <a href="https://project.wishket.com/project/159907/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">6,500,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">30<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">216,666<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">5,720,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-07</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">협의 후 결정·30일</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">30일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159907/" target="_blank" rel="noopener">https://project.wishket.com/project/159907/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>6,500,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>216,666원</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-1,300,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>5,200,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+520,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>5,720,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a><a href="#관련-업무-경험-외주-실적-아님-직장-수행-업무-">관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — [카페24] 패션 브랜드 자사몰 구매 동선 UX 개선 (159907)</h1>
+<ul>
+<li>공고가 예산을 공개하지 않아 시장 단가 기준으로 계산했습니다 → <strong>제안: 6,500,000원 / 30일 (1단계)</strong></li>
+<li>공고 본문은 로그인 세션으로 확보. "지원하실 때 적어 주세요" 5개 항목에 Q1~Q5로 1:1 대응.</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+<p>예산이 공개되지 않아 화면 5개와 작업 성격으로 역산했습니다. 1단계는 개발이 아니라 스킨·문구·설정 수정이라 화면당 3~5일입니다. 인앱 브라우저 확인과 QA에 6일을 따로 잡았습니다. 모바일 방문이 95%이고 절반이 인스타그램 인앱 브라우저라 이 확인을 빼면 반영 후에 문제가 드러납니다.</p>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>6500000
+</code></pre>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>30
+</code></pre>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<p>Q1. 카페24 주문서·로그인·장바구니 커스텀 사례<br />
+카페24 스마트디자인 스킨에서 주문서를 직접 커스텀한 사례는 없습니다.<br />
+이커머스 주문·결제 화면은 업무에서 만들어 왔습니다. 주문·배송 조회, 쿠폰 발급과 적용, 관리자 주문 화면을 직접 설계·개발했고, 올더게이트 온라인 결제모듈과 PayAt 오프라인 결제 연동, 결제·취소·환불 처리를 맡았습니다. 모바일 상품권 서비스 포털도 만들었습니다.<br />
+화면 단위 작업이라 구조를 먼저 읽고 들어가면 됩니다. 착수 첫날 테스트 스킨을 복사해 주문서·로그인·장바구니의 스킨 구조와 스크립트 위치를 정리한 문서를 먼저 드립니다.</p>
+<p>Q2. 카페24 한계를 넘어 개선한 사례<br />
+같은 문제를 자사몰 밖에서 풀어 본 적은 있습니다. PG 연동에서 주문서 이탈을 줄이려고 결제 단계를 한 화면으로 합치고, 실패 사유를 사용자 문구로 바꿔 다시 시도하게 만든 일이 있습니다.<br />
+카페24에서는 기본 설정으로 되는 것, 스킨 스크립트로 되는 것, 앱(API)이 필요한 것을 나눠서 판단합니다. 1단계는 앞의 두 가지로만 처리하고, 앱이 필요한 항목은 2단계 목록으로 넘깁니다.</p>
+<p>Q3. 어디까지 가능하고 어디부터 어려운지<br />
+가능한 범위는 문구·순서·노출 조건·버튼 위치·쿠폰 영역 정리입니다. 관리자 화면의 주문·쿠폰·회원 데이터 구조는 건드리지 않습니다.<br />
+어려운 범위는 관리자 화면 자체를 바꾸는 일과 카페24가 제공하지 않는 데이터를 새로 만드는 일입니다. 장바구니 계산 규칙, 쿠폰 중복 적용 정책, 카카오싱크 가입 흐름은 플랫폼이 정한 부분이라 스킨에서 우회하면 관리자 운영이 깨집니다. 이 세 가지는 손대지 않고, 화면에서 안내 문구와 위치로만 개선합니다.<br />
+운영 스킨을 복사한 테스트 스킨에서 작업하고, 검수 승인 뒤 운영에 반영합니다. 행사 기간에는 주문서와 로그인 배포를 하지 않겠습니다.</p>
+<p>Q4. 항목별 공수와 금액, 유지보수 조건<br />
+상품 상세 3일 780,000원. 구매 버튼 접근성, 쿠폰 적용가 표기.<br />
+장바구니 4일 1,040,000원. 사이드 장바구니 포함, 가격·선택 표기 정리.<br />
+로그인·카카오 간편가입·회원가입 4일 1,040,000원. 가입 단계 축소, 로그인 후 주문서 복귀.<br />
+주문서 5일 1,300,000원. 쿠폰·할인코드 영역 정리.<br />
+쿠폰함·기획전 3일 780,000원.<br />
+인앱 브라우저·실기기 확인과 QA 6일 1,560,000원.<br />
+합계 25일 6,500,000원. 2차 미팅에서 상세 자료를 보신 뒤 항목별로 다시 확정합니다.<br />
+유지보수는 월 250,000원에 카페24 업데이트로 스킨이 깨진 부분 복구와 월 4시간 수정을 포함합니다. 계약이 없어도 사이트는 정상 운영되고, 초과 작업은 시간당 60,000원입니다.</p>
+<p>Q5. 투입 가능 시기<br />
+12월 9일부터 투입 가능합니다. 2차 미팅이 12월 중순이면 착수는 미팅 다음 영업일이고, 30일 기준으로 1월 중순 반영 완료입니다.</p>
+<p>&lt;프로젝트 진단&gt;<br />
+이번 작업은 디자인 교체가 아니라 이탈 구간 수정입니다. MS Clarity와 GA4로 구간을 이미 확인해 두셨으니, 제가 할 일은 그 구간에서 무엇이 원인인지 스킨 코드와 화면 흐름으로 좁히는 것입니다.<br />
+모바일 비중이 95%이고 인스타그램 인앱 브라우저가 절반이라 판단 기준이 PC와 다릅니다. 인앱 브라우저는 쿠키·팝업·뒤로가기 동작이 일반 브라우저와 다르고, 카카오싱크 로그인에서 막히는 경우가 흔합니다. 검수도 인앱 브라우저 실기기로 합니다.</p>
+<p>&lt;작업 범위&gt;<br />
+진행할 범위는 1단계 5개 화면입니다. 상품 상세, 장바구니, 로그인·회원가입, 주문서, 쿠폰함·기획전.<br />
+제외할 범위는 관리자 화면 변경, 장바구니·쿠폰 계산 규칙 변경, 앱 설치가 필요한 기능, 2단계 개발 항목입니다.<br />
+추가로 제안하는 범위는 항목별 완료 기준표입니다. 화면마다 확인할 항목과 판정 방법을 미리 적어 검수 때 다툼이 없게 합니다.</p>
+<p>&lt;실행 플랜&gt;<br />
+1주 (12.09–12.15) 테스트 스킨 준비, 스킨 구조 문서, 항목별 완료 기준표.<br />
+2주 (12.16–12.22) 상품 상세와 장바구니 반영, 1차 검수.<br />
+3주 (12.23–12.29) 로그인·회원가입과 주문서 반영, 2차 검수.<br />
+4주 (12.30–01.07) 쿠폰함·기획전, 인앱 브라우저 실기기 확인, 최종 검수와 운영 반영.<br />
+총 공수 25일 / 30일 중 버퍼 5일. 검수 지연은 반영 일정을 같은 일수만큼 미룹니다.</p>
+<p>&lt;리스크와 대응&gt;<br />
+가장 먼저 확인할 것은 현재 스킨이 어느 정도 커스텀되어 있는지입니다. 이전 리뉴얼이 두 번 있었다면 그 위에 수정이 쌓여 있어, 한 항목을 고치면 다른 화면이 깨질 수 있습니다. 착수 첫 주에 테스트 스킨에서 전체 흐름을 한 번 돌려 영향 범위를 표로 만들어 공유합니다.<br />
+카카오싱크는 앱 설정과 채널 권한이 필요합니다. 계정 권한이 없으면 로그인 항목이 막히므로, 착수 전에 카카오 비즈 앱 관리자 권한을 받아 두어야 합니다.<br />
+행사 기간 배포 금지 조건은 일정에 반영했습니다. 12월 말 행사가 있으면 그 주는 검수만 하고 배포는 1월 첫 주로 미룹니다.</p>
+<p>&lt;기대 결과&gt;<br />
+반영 후 고객은 상품 상세에서 가격과 쿠폰 적용가를 한눈에 보고, 장바구니에서 선택 항목을 헷갈리지 않고, 로그인 후 원래 주문서로 돌아옵니다.<br />
+운영자는 지금 쓰는 관리자 화면을 그대로 씁니다. 주문·쿠폰·회원 관리 흐름이 바뀌지 않습니다.<br />
+2단계로 넘어갈 때는 이번에 정리한 화면 구조 문서와 완료 기준표를 그대로 쓰면 되고, 같은 기준으로 견적을 다시 낼 수 있습니다.</p>
+<p>&lt;확인이 필요한 질문&gt;<br />
+1. 현재 스킨이 기본 스킨 대비 어느 정도 수정되어 있나요. 이전 리뉴얼 산출물(스킨 백업)이 있으면 먼저 볼 수 있게 해 주세요.<br />
+2. 카카오싱크와 카페24 관리자 계정의 관리자 권한을 주실 수 있나요. 없으면 로그인 항목 범위가 줄어듭니다.<br />
+3. 12월 중 행사 일정이 있나요. 있으면 그 주는 배포를 미루고 검수만 합니다.<br />
+4. 완료 기준표를 제가 먼저 만들어 검수 기준으로 합의해도 될까요.<br />
+5. 2단계(개발 항목) 목록을 지금 공유받을 수 있나요. 1단계에서 자리를 비워 두면 2단계가 짧아집니다.</p>
+</section><section class="block" id="관련-업무-경험-외주-실적-아님-직장-수행-업무-"><h2>관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</h2>
+<ul>
+<li>쿠폰 발급·적용, 주문·배송 조회, 상품·주문 관리자 화면을 직접 설계·개발했습니다.</li>
+<li>올더게이트(온라인)·PayAt(오프라인) 결제모듈 연동과 결제·취소·환불 처리를 맡았습니다.</li>
+<li>JSP·JavaScript·jQuery·SCSS 기반 화면을 다뤄 왔고, 반응형 웹과 WebView 페이지 작업 경험이 있습니다.</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
