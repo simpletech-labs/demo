@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>외벽청소로봇 실시간 관제·작업관리 웹 플랫폼 개발 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-01 15:04</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">프라이빗 매칭</span><span class="chip hot">마감 2026-12-08</span><span class="chip">예산의 85%</span></div>
+  <div class="titlerow"><h1>외벽청소로봇 실시간 관제·작업관리 웹 플랫폼 개발</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159943">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 35,000,000원 · 제안 53일 · <a href="https://project.wishket.com/project/159943/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">29,800,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">53<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">562,264<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">26,224,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">프라이빗 매칭</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-08</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">35,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">53일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159943/" target="_blank" rel="noopener">https://project.wishket.com/project/159943/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>29,800,000원</td></tr><tr><td>지원 기간</td><td>53일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>37일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>562,264원</td></tr><tr><td>클라이언트 예산</td><td>35,000,000원</td></tr><tr><td>예산 대비</td><td>85%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-5,960,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>23,840,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+2,384,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>26,224,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a><a href="#축약-우선순위">축약 우선순위</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — 외벽청소로봇 실시간 관제·작업관리 웹 플랫폼 개발 (159943)</h1>
+<ul>
+<li>클라이언트 예산 표기: 3,000만~3,500만원 → 제안: 29,800,000원 / 53일</li>
+<li>공고 본문은 로그인 세션으로 확보. 제안 포함 필수 사항 3개(기술과 이유 / 1월 31일 일정·완료 기준 / 프로토콜 미확정 시 진행 방법)에 1:1 대응.</li>
+<li>일정 기준: 착수 2026.12.10 → 완료 2027.01.31 = 53일(영업일 37일). 공고 예상 기간 60일과 6일 차이가 나며, 완료일을 기준으로 삼았습니다.</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<p>29800000</p>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<p>53</p>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<p>&lt;프로젝트 진단&gt;<br />
+화면은 HTML 시안이 있어 정의가 빨리 끝납니다. 일정을 흔드는 곳은 세 군데입니다. 로봇 통신 사양이 아직 없고, 관제·제어·비상정지가 모두 여기에 걸려 있습니다. 카메라 영상은 로봇 대수만큼 동시에 열리므로 서버가 영상을 중계하면 대수에 비례해 대역폭과 지연이 늘어납니다. 1월 31일까지 남은 영업일은 37일입니다. 공고의 60일과 6일 차이가 나서 완료일을 기준으로 계획을 짰습니다.</p>
+<p>&lt;작업 범위&gt;<br />
+진행할 범위는 여섯 묶음입니다.<br />
+실시간 관제. 로봇별 온라인·오프라인과 운행·대기·청소·정지·오류 상태, 현재 위치와 진행률, 배터리·모터 상태를 표시합니다. 카메라 영상은 WebRTC로 로봇과 브라우저를 직접 연결하고 서버는 시그널링만 맡습니다. 중계 서버를 두지 않으면 대수가 늘어도 서버 부하가 비례해 늘지 않습니다.<br />
+원격 제어. 시작·일시정지·종료 명령과 로봇 응답 상태를 표시합니다. 비상정지는 명령 큐를 건너뛰고 즉시 전송합니다. 제어 권한은 계정과 로봇 단위로 나누고, 명령과 발신자와 시각을 모두 기록합니다.<br />
+외벽 구역 시각화. 건물별 입면도를 배경 이미지로 올리고 구역 폴리곤을 좌표로 저장합니다. 청소 예정·진행·완료, 로봇 가능구역, 수동작업 필요구역을 색으로 구분합니다. 오염도와 장애물 분석 결과는 클라이언트가 계산해 보내는 값을 받아 표시합니다.<br />
+프로젝트와 일정. 건물·고객·프로젝트 등록, 로봇 배차, 청소 일정, 단계별 진행률, 작업 이력과 현장 사진을 관리합니다.<br />
+안전관리. 로봇 이상과 통신 장애, 풍속 기준 위험 알림을 기상 API와 연결합니다. 위험구역, 안전점검 기록, 조치사항과 담당자, 경고 발생 이력을 남깁니다.<br />
+견적과 보고서. 외벽 면적과 구역과 난이도로 견적을 계산합니다. 완료보고서, 위험성평가, 안전보고서를 PDF로 만들고 발행 이력을 보관합니다.<br />
+관리자. 계정별 권한, 기준정보 관리, 운영 로그 조회와 필터와 다운로드, 시스템 설정을 담당합니다.</p>
+<p>제외할 범위는 로봇 펌웨어와 주행·자세 제어 로직, 영상에서 오염도를 계산하는 알고리즘, 현장 네트워크 공사입니다. 오염도와 장애물 판정은 클라이언트가 산출한 값을 받는 쪽만 만듭니다.<br />
+추가로 제안하는 범위는 제어 명령 감사 로그와 작업 전 체크리스트 서명입니다.</p>
+<p>기술은 Django와 DRF로 백엔드를 두고, 실시간 데이터는 WebSocket으로 밀어 넣습니다. DB는 MariaDB, 캐시와 세션은 Redis, 파일은 S3 호환 스토리지에 둡니다. 로봇 연동은 어댑터 계층 하나에 격리하고 상위 로직은 확정된 내부 규격만 봅니다. 로봇 제조사 통신 규격을 직접 다뤄본 적은 없습니다. 대신 외부 시스템 연동을 어댑터로 분리해 운영해 온 경험이 있어, 규격이 확정되면 그 계층만 교체합니다.</p>
+<p>&lt;실행 플랜&gt;<br />
+D1–D6 (12.10–12.15) 시안 리뷰, 화면 정의서, 통신 규격 요청서, DB 설계. 산출물: 화면 정의서와 ERD.<br />
+D7–D20 (12.16–12.29) 관제 대시보드, 상태 수집, WebRTC 영상, 원격 제어와 권한. 산출물: 관제·제어 동작 화면.<br />
+D21–D34 (12.30–01.12) 입면도 구역 편집과 시각화, 프로젝트·일정·현장 사진. 산출물: 구역 편집기.<br />
+D35–D46 (01.13–01.24) 안전관리와 알림, 견적 계산, PDF 보고서, 관리자. 산출물: 보고서 양식 3종.<br />
+D47–D53 (01.25–01.31) 통합 테스트, 실기체 또는 Mock 연동 확인, 인수인계와 매뉴얼.<br />
+총 공수 33일, 영업일 37일 중 버퍼 4일입니다. 검토 요청 후 회신은 3영업일로 잡았고, 늦어지면 전체 일정이 같은 만큼 밀립니다.</p>
+<p>&lt;리스크와 대응&gt;<br />
+가장 먼저 확인할 것은 로봇 통신 규격입니다. 12월 17일까지 규격 문서와 샘플 데이터를 받는 것을 전제로 했습니다. 그때까지 오지 않으면 같은 스키마의 Mock 서버를 만들어 화면과 로직을 먼저 완성합니다. 규격이 달라져도 어댑터 매핑만 고치면 되도록 필드 단위 변환표를 함께 인수인계합니다.<br />
+비상정지는 서버 명령만으로 안전을 보장할 수 없습니다. 로봇 측 하드웨어 정지 회로와 함께 동작하는 것을 전제로 하고, 통신 두절 시 로봇이 스스로 정지하는지 규격서에서 확인합니다.<br />
+영상 지연은 WebRTC 설정과 현장 네트워크에 달려 있습니다. Wi-Fi 품질을 알 수 없어 지연 목표치는 실측 후 확정합니다. 여기서 숫자를 약속하지 않습니다.<br />
+1월 31일은 정부지원사업 일정으로 이해했습니다. 마지막에 몰리면 위험하므로 12월 29일과 1월 12일에 동작 화면을 먼저 보여드리고 방향을 확인받습니다.</p>
+<p>&lt;기대 결과&gt;<br />
+운영자는 로봇 여러 대의 상태를 한 화면에서 보고, 이상이 뜨면 그 자리에서 정지시킵니다. 작업이 끝나면 면적과 난이도로 견적이 계산되고, 안전보고서까지 같은 데이터에서 나옵니다. 건물별 작업 이력과 사진이 남아 다음 견적의 근거가 됩니다.</p>
+<p>&lt;확인이 필요한 질문&gt;<br />
+1. 로봇 통신 규격서와 샘플 데이터, 테스트용 로봇이나 시뮬레이터를 제공받을 수 있습니까.<br />
+2. 카메라 영상은 로봇당 1채널입니까. 동시 시청 대수와 해상도 목표를 알려주시면 대역폭 설계에 반영합니다.<br />
+3. 입면도 이미지는 건물별로 제공됩니까. 구역 폴리곤을 누가 그리는지에 따라 화면이 달라집니다.<br />
+4. 오염도와 장애물 분석 결과는 어떤 형식으로 전달됩니까. JSON API인지 파일인지 확인이 필요합니다.<br />
+5. 서버 운영 주체와 클라우드 계정은 어느 쪽입니까. 정부지원사업 정산에 필요한 산출물 목록도 함께 받고 싶습니다.</p>
+<hr />
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ol>
+<li>잘라도 되는 순서: 추가 제안 문단 → 기대 결과 → 질문 5번 → 실행 플랜의 산출물 표기.</li>
+<li>자르지 않을 섹션: 프로젝트 진단의 37영업일 근거, 작업 범위의 제외 목록, 리스크의 통신 규격 대응, 금액과 기간.</li>
+</ol></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
