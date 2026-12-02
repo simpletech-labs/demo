@@ -210,13 +210,8 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
-  function hideLocalOnly() {
-    if (localHost) return;
-    document.querySelectorAll('a.demobtn[href*="127.0.0.1"], .cdemo.gen').forEach(function(a){ a.style.display = "none"; });
-  }
-  hideLocalOnly();
-  document.addEventListener("DOMContentLoaded", hideLocalOnly);
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -230,7 +225,7 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-12-03 03:33</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:34</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-08</span></div>
   <div class="titlerow"><h1>외주 CS–제조 현장 실시간 불량 판정·배송 일정 회신 웹 시스템 구축</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159954">데모 생성</a></div>
