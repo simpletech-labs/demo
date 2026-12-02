@@ -133,9 +133,12 @@ a.card.top1,a.card.top2,a.card.top3,a.card.top4{position:relative;border:1px sol
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
   // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
-  if (!localHost) {
+  function hideLocalOnly() {
+    if (localHost) return;
     document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
   }
+  hideLocalOnly();
+  document.addEventListener("DOMContentLoaded", hideLocalOnly);
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
