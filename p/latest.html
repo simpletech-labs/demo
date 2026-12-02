@@ -132,13 +132,8 @@ a.card.top1,a.card.top2,a.card.top3,a.card.top4{position:relative;border:1px sol
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
-  function hideLocalOnly() {
-    if (localHost) return;
-    document.querySelectorAll('a.demobtn[href*="127.0.0.1"], .cdemo.gen').forEach(function(a){ a.style.display = "none"; });
-  }
-  hideLocalOnly();
-  document.addEventListener("DOMContentLoaded", hideLocalOnly);
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
