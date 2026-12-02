@@ -213,7 +213,7 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
   // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
   function hideLocalOnly() {
     if (localHost) return;
-    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"], .cdemo.gen').forEach(function(a){ a.style.display = "none"; });
   }
   hideLocalOnly();
   document.addEventListener("DOMContentLoaded", hideLocalOnly);
@@ -230,7 +230,7 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-12-03 03:31</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:33</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-08</span></div>
   <div class="titlerow"><h1>이커머스 채널별 매출·손익 BigQuery 구조 재설계 및 운영 대시보드 구축</h1><a class="demobtn" href="/p/demo/159717.html">컨셉 데모 보기 →</a></div>

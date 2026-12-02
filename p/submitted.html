@@ -71,7 +71,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
   function hideLocalOnly() {
     if (localHost) return;
-    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"], .cdemo.gen').forEach(function(a){ a.style.display = "none"; });
   }
   hideLocalOnly();
   document.addEventListener("DOMContentLoaded", hideLocalOnly);
