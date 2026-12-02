@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>고등 국어 학원 전용 AI 변형 문제 출제 및 문제 은행 웹 시스템 구축 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-02 14:07</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-15</span><span class="chip">예산의 90%</span></div>
+  <div class="titlerow"><h1>고등 국어 학원 전용 AI 변형 문제 출제 및 문제 은행 웹 시스템 구축</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159936">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 10,000,000원 · 제안 45일 · <a href="https://project.wishket.com/project/159936/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">9,000,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">45<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">200,000<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">7,920,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-15</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">10,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">45일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159936/" target="_blank" rel="noopener">https://project.wishket.com/project/159936/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>9,000,000원</td></tr><tr><td>지원 기간</td><td>45일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>32일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>200,000원</td></tr><tr><td>클라이언트 예산</td><td>10,000,000원</td></tr><tr><td>예산 대비</td><td>90%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-1,800,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>7,200,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+720,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>7,920,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — 고등 국어 학원 전용 AI 변형 문제 출제 및 문제 은행 웹 시스템 구축 (159936)</h1>
+<ul>
+<li>클라이언트 예산 표기: 1,000만원·3개월 → 제안: 9,000,000원 / 45일</li>
+<li>90일 예상이지만 3월 사용 시작이 목표라 45일로 당겨 잡았습니다. 일당 하한(20만원)을 맞추려면 기간을 줄여야 하는 계산도 같이 있습니다.</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<p>9000000</p>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<p>45</p>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<p>Q1. 유사한 기술을 사용한 경험<br />
+Python과 Django로 데이터 수집·가공 파이프라인을 만들어 운영했습니다. 외부 API에서 받은 원문을 정규화해 저장하고, 정해진 규칙으로 검증한 뒤 실패 건만 다시 처리하는 구조입니다. LLM API를 붙여 문서를 구조화하는 작업도 해 봤습니다. 결과를 바로 쓰지 않고 스키마 검사와 재시도를 거치게 만드는 방식입니다.</p>
+<p>Q2. 유사 프로젝트 수행 경험<br />
+문제 은행 자체를 만든 적은 없습니다. 문서를 구조화해 저장하고 조판해 PDF로 내보내는 업무는 ERP에서 거래명세서와 보고서로 다뤄 왔습니다. 외주 실적은 없고 이번이 첫 외주입니다.</p>
+<p>Q3. 성공적으로 수행할 수 있는 제안<br />
+AI 품질은 모델 선택보다 검증 루프에서 갈립니다. 생성과 검증을 분리하고, 검증에서 떨어진 문항만 다시 만들게 하겠습니다. 승인·반려 기록은 그대로 쌓아 두었다가 다음 출제의 예시로 씁니다. 3개월을 45일로 줄여 중간고사 준비 기간을 넉넉히 남기겠습니다.</p>
+<p>&lt;프로젝트 진단&gt;<br />
+지문 하나에서 변형 문제를 뽑는 일은 모델이 잘합니다. 어려운 쪽은 세 가지입니다. 정답이 틀리는 경우, 선지 두 개가 동시에 맞는 경우, 난이도가 요청과 어긋나는 경우입니다. 셋 다 생성 단계에서 잡히지 않습니다.<br />
+그래서 문항을 문장이 아니라 구조로 저장합니다. 발문, 선지 5개, 정답 번호, 해설, 지문 내 근거 구간을 필드로 나눕니다. 이 구조가 있어야 검증 모델이 정답을 다시 계산할 수 있고, 선별 화면에서 문항을 빼고 번호를 다시 매길 수 있습니다. PDF는 저장된 구조를 조판하는 단계로만 씁니다.<br />
+검증은 두 겹입니다. 규칙 검사로 선지 중복과 정답 개수를 먼저 보고, 두 번째 모델이 지문만 보고 정답을 다시 고르게 합니다. 두 답이 다르면 반려하고 한 번 재생성합니다. 두 번째에도 어긋나면 사람 검수 큐로 보냅니다. 원장님이 직접 문제를 푸는 습관을 그대로 시스템에 옮기는 셈입니다.<br />
+출제 규칙이 문서로 없다는 점은 약점이 아니라 초기 데이터 문제로 봅니다. 첫 2주에 원장님과 30문항 정도를 함께 검수하며 기준을 문장으로 뽑고, 그 기준을 프롬프트와 검사 규칙에 넣습니다.</p>
+<p>&lt;작업 범위&gt;<br />
+진행할 범위입니다.<br />
+지문 입력. 텍스트 붙여넣기와 이미지 붙여넣기(Ctrl+V)를 모두 받습니다. 이미지는 비전 모델로 글자를 읽고, 표·도표·그림 영역은 원본을 잘라 문항에 그대로 붙입니다. 여러 지문을 한 번에 넣고 처리 상태를 목록으로 봅니다.<br />
+변형 문제 생성. 학교·학년·지문을 고르고 난이도 상·중·하별 문항 수를 입력하면, AI가 출제 계획을 먼저 만들고 계획대로 문항을 생성합니다. 정답 번호는 ①~⑤에 고르게 배분하고, 생성과 검증을 비동기로 돌려 화면이 멈추지 않게 합니다.<br />
+선별과 PDF. 결과 화면에서 문항을 빼면 번호를 다시 매기고 PDF를 새로 만듭니다. 지문·문제가 앞, 정답·해설이 뒤, 머리글에 학원명·학교·학년을 넣습니다.<br />
+문제 은행. 만든 문항과 기출을 학교·학년·난이도·유형으로 골라 PDF로 묶습니다. 변형 문제를 만들 때 은행 문항을 섞어 쓸 수 있고, 6명 전원이 열람·수정합니다. 기존 문제 은행과는 통합하지 않고 분리해 구축합니다.<br />
+수업 자료. 지문을 넣으면 교사용·학생용 분석 자료를 만들어 PDF와 워드(docx)로 내려줍니다.<br />
+계정과 운영. 6명 계정, 권한은 공통 편집으로 두고, 생성 이력과 토큰 사용량을 화면에서 봅니다.<br />
+제외할 범위는 학생 성적 관리, 오답 노트, 결제, 학원 LMS 연동입니다.<br />
+추가로 제안하는 범위는 문항 재사용률 통계와 학교별 출제 경향 요약입니다.</p>
+<p>기술은 Django와 DRF, DB는 MariaDB, 비동기 작업은 Celery와 Redis, PDF는 HTML 조판을 그대로 인쇄용으로 렌더합니다. LLM은 생성용과 검증용을 다른 모델로 두고, 이미지 인식은 비전 모델을 씁니다. 생성·검증·조판을 각각 큐로 분리해 한 단계가 느려도 앞 단계 결과는 남습니다.</p>
+<p>&lt;실행 플랜&gt;<br />
+D1–D7 (12.15–12.21) 원장님 인터뷰와 30문항 기준 정리, 화면 설계, 데이터 구조 확정.<br />
+D8–D18 (12.22–01.01) 지문 입력(텍스트·이미지), 문항 구조 저장, 생성 파이프라인 1차.<br />
+D19–D28 (01.02–01.11) 검증 루프와 재생성, 선별 화면, PDF 조판.<br />
+D29–D38 (01.12–01.21) 문제 은행, 수업 자료(docx·PDF), 계정과 이력.<br />
+D39–D45 (01.22–01.28) 실제 시험지 3종으로 검수, 프롬프트 조정, 운영 매뉴얼과 인수인계.<br />
+총 공수 30일 / 영업일 32일 중 버퍼 2일입니다. 3월 사용 시작까지 6주 여유를 두고 마쳤습니다.</p>
+<p>&lt;리스크와 대응&gt;<br />
+가장 큰 변수는 문항 품질 기준이 문서로 없다는 점입니다. 첫 주에 기준을 문장으로 만들지 못하면 이후 검수가 감으로 흐릅니다. 30문항 공동 검수를 1주 차에 끝내고, 기준 문장을 화면 안 도움말과 프롬프트에 같이 넣습니다.<br />
+두 번째는 이미지 인식 품질입니다. 스캔 상태가 나쁜 시험지는 글자가 깨집니다. 인식 신뢰도가 낮은 구간을 표시하고 사람이 고칠 수 있는 편집 화면을 둡니다.<br />
+세 번째는 운영 비용입니다. 문항 한 세트당 호출량이 많아 월 비용이 커질 수 있습니다. 동일 지문 재생성 시 캐시를 쓰고, 검증 모델은 짧은 문맥으로 호출하며, 월 사용량과 예상 요금을 화면에 표시합니다. 6명 규모에서 월 15~30만원 수준을 목표로 잡았고 실제 값은 착수 후 첫 달 사용량으로 확정합니다.</p>
+<p>&lt;기대 결과&gt;<br />
+선생님이 지문을 붙여넣고 5분 안에 인쇄 가능한 문제 세트를 받습니다. 만든 문항은 은행에 쌓여 다음 시험 범위에서 다시 꺼내 씁니다. 원장님은 검수 큐에서 반려 사유와 승인 기록을 보고, 그 기록이 다음 출제의 기준이 됩니다.</p>
+<p>&lt;확인이 필요한 질문&gt;<br />
+1. 문항 한 세트를 몇 문항으로 보는지 알려주십시오. 난이도 배분 기본값을 그에 맞춰 정합니다.<br />
+2. 사용할 LLM 계정을 학원 명의로 발급할지, 저희 계정으로 운영하고 월 비용을 청구할지 정해야 합니다.<br />
+3. 기출 문제 은행의 데이터 형식(엑셀·한글·PDF)을 미리 볼 수 있으면 이관 범위를 정확히 잡겠습니다.<br />
+4. 수업 자료의 워드 파일이 편집 가능한 수준이어야 하는지 확인 부탁드립니다.<br />
+5. 영어 확장 시점을 1년 뒤로 보는지, 6개월로 보는지에 따라 지문·문항 구조를 미리 넓혀 두겠습니다.</p></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
