@@ -210,6 +210,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
+  if (!localHost) {
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+  }
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -223,10 +227,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-11-30 01:03</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:29</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-11-30</span></div>
-  <div class="titlerow"><h1>다국어 단체 웹사이트 디자인·개발 (영어 소통 필수)</h1><a class="demobtn" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#fdf9ec;border:1px solid #e8dba8;color:#8a6a12;font-size:13px;font-weight:700;text-decoration:none;margin-left:12px" href="http://127.0.0.1:8787/gen-demo?id=159785">데모 생성</a></div>
+  <div class="titlerow"><h1>다국어 단체 웹사이트 디자인·개발 (영어 소통 필수)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159785">데모 생성</a></div>
   <div class="sub">제안 30일 · <a href="https://project.wishket.com/project/159785/" style="color:#bcd3e6">공고 원문</a></div>
 </div></header>
 <div class="wrap">
@@ -234,14 +238,14 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
   <div class="stats">
     <div class="stat hl"><div class="k">지원가</div><div class="v">8,500,000<small>원</small></div></div>
     <div class="stat"><div class="k">지원 기간</div><div class="v">30<small>일</small></div></div>
-    <div class="stat"><div class="k">일당</div><div class="v">283,333<small>원</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">283,333<small>원</small></div></div>
     <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">7,480,000<small>원</small></div></div>
   </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-11-30</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">30일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159785/" target="_blank" rel="noopener">https://project.wishket.com/project/159785/</a></span></div></div></section>
   <section class="block">
     <div class="paygrid">
       <div class="paybox">
         <div class="payh">일당 계산</div>
-        <table><tr><td>지원가 (공급가액)</td><td>8,500,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>공수 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당</td><td>283,333원</td></tr></table>
+        <table><tr><td>지원가 (공급가액)</td><td>8,500,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>283,333원</td></tr></table>
       </div>
       <div class="paybox">
         <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
@@ -269,27 +273,31 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </code></pre>
 </section><section class="block" id="지원-내용-"><h2>지원 내용 *</h2>
 <pre><code><span class="sh">&lt;프로젝트 진단&gt;
-다국어 사이트에서 실제로 깨지는 곳은 번역이 아니라 구조입니다. 문구가 화면 코드에 박혀 있으면 언어를 추가할 때마다 배포가 필요하고, 관리자가 문구를 고칠 수 없습니다. 힌디어는 데바나가리 문자라 글자 높이와 줄바꿈 규칙이 영문과 달라, 높이를 고정한 버튼과 카드에서 글자가 잘리거나 줄이 겹칩니다. 결제도 언어만큼 갈립니다. 국내 카드와 해외 발급 카드의 승인 결과가 다르고, 실패했을 때 회원 등급이 어떻게 되는지 정해져 있어야 합니다. 이번 작업은 ①문구를 데이터로 분리하고 언어별 주소를 두는 구조 ②세 언어에서 레이아웃이 실제로 견디는지 확인하는 검증 ③결제 결과와 회원 등급을 잇는 규칙 세 가지를 먼저 정하는 데서 시작합니다.
+다국어 사이트에서 실제로 깨지는 곳은 번역이 아니라 구조입니다. 문구가 화면 코드에 박혀 있으면 언어를 추가할 때마다 배포가 필요합니다. 관리자는 문구를 고칠 수 없습니다. 힌디어는 데바나가리 문자라 글자 높이와 줄바꿈 규칙이 영문과 다릅니다. 높이를 고정한 버튼과 카드에서 글자가 잘리거나 줄이 겹칩니다. 결제도 언어만큼 갈립니다. 국내 카드와 해외 발급 카드의 승인 결과가 다릅니다. 실패했을 때 회원 등급이 어떻게 되는지도 정해져 있어야 합니다.
+이번 작업은 세 가지를 먼저 정하는 데서 시작합니다. 문구를 데이터로 분리하고 언어별 주소를 두는 구조입니다. 세 언어에서 레이아웃이 실제로 견디는지 확인하는 검증입니다. 결제 결과와 회원 등급을 잇는 규칙입니다.
 
 <span class="sh">&lt;작업 범위&gt;
-진행할 범위 — 정보 구조와 화면 설계(디자인 포함), 반응형 퍼블리싱, 3개 언어 구조(문구 키 분리, 언어별 URL, 언어 전환), 회원가입·로그인·등급, 결제 연동(회비·후원)과 결제 결과에 따른 등급 반영, 행사·공지 게시판과 참석 신청, 관리자 화면(회원·결제·게시물·다국어 문구 편집), 검색 노출 기본 설정, 운영 매뉴얼.
-제외할 범위 — 모바일 앱(공고 기준), 번역 원고 작성과 감수(원문은 클라이언트 제공, 힌디어는 원어민 감수 1회를 권장), 사진·영상 촬영, 서버 상시 운영 대행.
-추가 제안 — 언어를 하나 더 늘릴 때 문구 키만 추가하면 되는 확장 구조, 회비 미납 안내 메일 자동화, 행사 참석자 체크인 화면. 필요하시면 지금 함께 진행하거나 오픈 후에 붙일 수 있습니다.
+진행할 범위는 아래와 같습니다. 정보 구조와 화면 설계를 하고 디자인까지 포함합니다. 반응형 퍼블리싱도 합니다. 3개 언어 구조는 문구 키 분리, 언어별 URL, 언어 전환으로 만듭니다. 회원가입과 로그인, 등급을 붙입니다. 결제(회비·후원)를 연동하고 결제 결과에 따라 등급을 반영합니다. 행사·공지 게시판과 참석 신청을 넣습니다. 관리자 화면은 회원, 결제, 게시물, 다국어 문구 편집을 다룹니다. 검색 노출 기본 설정과 운영 매뉴얼도 포함합니다.
+제외할 범위는 모바일 앱(공고 기준)입니다. 번역 원고 작성과 감수도 빼겠습니다. 원문은 클라이언트가 주시고 힌디어는 원어민 감수 1회를 권합니다. 사진·영상 촬영과 서버 상시 운영 대행도 제외합니다.
+추가로 세 가지를 제안합니다. 언어를 하나 더 늘릴 때 문구 키만 추가하면 되는 확장 구조입니다. 회비 미납 안내 메일 자동화와 행사 참석자 체크인 화면도 있습니다. 필요하시면 지금 함께 하거나 오픈 후에 붙일 수 있습니다.
 
 <span class="sh">&lt;실행 플랜&gt;
-착수일 기준 30일입니다. 진행 중 문서와 미팅은 영어로 진행할 수 있습니다.
-D1–D5 설계. 사이트맵, 화면 흐름, 3개 언어 문구 구조 확정. 게이트 1: 사이트맵·문구 구조 승인.
-D6–D15 디자인과 퍼블리싱. 주요 8화면을 세 언어로 동시에 확인하며 진행합니다. 힌디어는 실제 문구로 검증하고 영문 기준으로만 보지 않습니다. 게이트 2: 세 언어 시안 확인.
-D12–D26 개발. 회원·등급, 결제와 등급 반영, 게시판·신청, 관리자, 언어 전환.
-D26–D29 검증. 세 언어 전 화면 점검, 결제 성공·실패 케이스, 모바일 실기기 확인, 관리자 권한.
-D30 인수인계. 문구 수정 방법과 운영 절차 화면 공유.
-총 공수 28일 / 30일 중 버퍼 2일. 검토 피드백은 3영업일 안에 반영합니다.
+착수일 기준 30일입니다. 진행 중 문서와 미팅은 영어로 할 수 있습니다.
+D1–D5 설계입니다. 사이트맵과 화면 흐름, 3개 언어 문구 구조를 확정합니다. 게이트 1은 사이트맵·문구 구조 승인입니다.
+D6–D15 디자인과 퍼블리싱입니다. 주요 8화면을 세 언어로 동시에 확인하며 진행합니다. 힌디어는 실제 문구로 검증하고 영문 기준으로만 보지 않습니다. 게이트 2는 세 언어 시안 확인입니다.
+D12–D26 개발입니다. 회원·등급, 결제와 등급 반영, 게시판·신청, 관리자, 언어 전환을 붙입니다.
+D26–D29 검증입니다. 세 언어 전 화면과 결제 성공·실패 케이스를 봅니다. 모바일 실기기와 관리자 권한도 확인합니다.
+D30 인수인계입니다. 문구 수정 방법과 운영 절차를 화면으로 공유합니다.
+총 공수는 28일이고 30일 중 버퍼가 2일입니다. 검토 피드백은 3영업일 안에 반영합니다.
 
 <span class="sh">&lt;리스크와 대응&gt;
-가장 먼저 확인할 것은 세 언어 원고입니다. 원고가 늦으면 디자인 검증이 영문만으로 끝나고, 힌디어에서 깨진 레이아웃을 마지막에 고치게 됩니다. 착수 3일 안에 원고 확정본을 받고, 없으면 임시 문구로 구조만 잡고 원고 입수 후 검증하는 순서로 갑니다. 둘째, 결제입니다. 인도 등 해외 발급 카드를 받아야 한다면 국내 PG만으로는 승인이 떨어지지 않을 수 있어, 가맹 조건을 먼저 확인하고 필요하면 해외 결제 지원 수단을 함께 검토합니다. 셋째, 회원 등급 규칙입니다. 결제 취소·환불 시 등급 처리 기준을 기획 단계에서 표로 확정합니다. 넷째, 힌디어 폰트 로딩 속도입니다. 웹폰트 용량이 커 첫 화면이 느려지므로 서브셋 적용 여부를 디자인 단계에서 정합니다.
+가장 먼저 확인할 것은 세 언어 원고입니다. 원고가 늦으면 디자인 검증이 영문만으로 끝납니다. 힌디어에서 깨진 레이아웃을 마지막에 고치게 됩니다. 착수 3일 안에 원고 확정본을 받습니다. 없으면 임시 문구로 구조만 잡고 원고를 받은 뒤 검증합니다.
+결제도 확인이 필요합니다. 인도 등 해외 발급 카드를 받아야 하면 국내 PG만으로 승인이 떨어지지 않을 수 있습니다. 가맹 조건을 먼저 확인합니다. 필요하면 해외 결제 지원 수단을 함께 검토합니다.
+회원 등급 규칙은 기획 단계에서 표로 확정합니다. 결제 취소와 환불 시 등급 처리 기준을 정합니다.
+힌디어 폰트 로딩 속도도 변수입니다. 웹폰트 용량이 커 첫 화면이 느려집니다. 서브셋 적용 여부를 디자인 단계에서 정합니다.
 
 <span class="sh">&lt;기대 결과&gt;
-완료 시점에 세 언어 방문자가 각자 언어로 같은 내용을 보고, 회원은 가입·결제·행사 신청을 사이트 안에서 끝냅니다. 관리자는 개발자를 부르지 않고 공지와 문구를 직접 고칩니다. 언어를 추가할 때도 구조를 다시 만들지 않고 문구만 채우면 됩니다.
+완료 시점에 세 언어 방문자가 각자 언어로 같은 내용을 봅니다. 회원은 가입과 결제, 행사 신청을 사이트 안에서 끝냅니다. 관리자는 개발자를 부르지 않고 공지와 문구를 직접 고칩니다. 언어를 추가할 때도 구조를 다시 만들지 않습니다. 문구만 채우면 됩니다.
 
 <span class="sh">&lt;확인이 필요한 질문&gt;
 1. 세 언어 원고의 준비 상태는 어떤가요? 힌디어 감수자를 두실 수 있나요?

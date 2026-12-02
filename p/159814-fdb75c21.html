@@ -210,6 +210,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
+  if (!localHost) {
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+  }
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -223,10 +227,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-11-30 01:03</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:29</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-07</span></div>
-  <div class="titlerow"><h1>플랫폼 DB 구축 및 REST API 서버 개발</h1><a class="demobtn" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#fdf9ec;border:1px solid #e8dba8;color:#8a6a12;font-size:13px;font-weight:700;text-decoration:none;margin-left:12px" href="http://127.0.0.1:8787/gen-demo?id=159814">데모 생성</a></div>
+  <div class="titlerow"><h1>플랫폼 DB 구축 및 REST API 서버 개발</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159814">데모 생성</a></div>
   <div class="sub">제안 21일 · <a href="https://project.wishket.com/project/159814/" style="color:#bcd3e6">공고 원문</a></div>
 </div></header>
 <div class="wrap">
@@ -234,14 +238,14 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
   <div class="stats">
     <div class="stat hl"><div class="k">지원가</div><div class="v">1,900,000<small>원</small></div></div>
     <div class="stat"><div class="k">지원 기간</div><div class="v">21<small>일</small></div></div>
-    <div class="stat"><div class="k">일당</div><div class="v">90,476<small>원</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">90,476<small>원</small></div></div>
     <div class="stat"><div class="k">총 수령 (수수료 25% + 부가세)</div><div class="v">1,567,500<small>원</small></div></div>
   </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-07</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">21일</span></div></div></section>
   <section class="block">
     <div class="paygrid">
       <div class="paybox">
         <div class="payh">일당 계산</div>
-        <table><tr><td>지원가 (공급가액)</td><td>1,900,000원</td></tr><tr><td>지원 기간</td><td>21일</td></tr><tr><td>공수 (주 5일 기준)</td><td>15일</td></tr><tr><td>일당</td><td>90,476원</td></tr></table>
+        <table><tr><td>지원가 (공급가액)</td><td>1,900,000원</td></tr><tr><td>지원 기간</td><td>21일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>15일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>90,476원</td></tr></table>
       </div>
       <div class="paybox">
         <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
@@ -267,46 +271,50 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </code></pre>
 </section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
 <pre><code><span class="sh">&lt;프로젝트 진단&gt;
-공고에 범위가 이미 좁게 정해져 있습니다. 화면 개발은 제외, 데이터베이스와 REST API 서버만, 2~3주, 전부 원격. 이 조건에서 결과물의 품질을 가르는 것은 코드 양이 아니라 ① 테이블 설계를 화면이 아니라 업무 규칙 기준으로 잡는 것 ② API 계약(요청·응답·에러 코드)을 문서로 남겨 프론트 작업자가 기다리지 않게 하는 것입니다.
-21일은 15영업일이고, 원격 진행이라 미팅은 정해진 시간에만 합니다. 15영업일입니다. 설계·구현·검수에 각각 시간을 배분하면 실질 구현은 9일 남짓이므로, 이 기간에 맞는 범위를 먼저 확정하는 것이 이 견적의 전제입니다. 엔티티 8~10개, 인증 포함 API 30개 내외를 기준으로 잡았습니다.
+공고 범위는 이미 좁게 정해져 있습니다. 화면 개발은 빠지고 DB와 REST API 서버만 남습니다. 기간은 2~3주이고 전부 원격입니다. 이 조건에서 결과물을 가르는 건 코드 양이 아닙니다. 테이블 설계를 화면이 아니라 업무 규칙 기준으로 잡는 일이 먼저입니다. API 계약을 문서로 남기는 일도 같습니다. 요청·응답·에러 코드가 정해져 있으면 프론트 작업자는 저를 기다리지 않습니다.
+
+21일은 15영업일입니다. 원격 진행이라 미팅은 정해진 시간에만 합니다. 설계·구현·검수에 시간을 나누면 실질 구현은 9일 남짓입니다. 그래서 이 기간에 맞는 범위를 먼저 확정하는 것이 이 견적의 전제입니다. 기준은 엔티티 8~10개, 인증 포함 API 30개 내외로 잡았습니다.
 
 <span class="sh">&lt;작업 범위&gt;
 진행할 범위
-1. 데이터 모델링 — 기존 화면·기획 자료를 읽고 엔티티와 관계를 정리한 ERD, 마이그레이션 파일.
-2. DB 구축 — 개발·운영 스키마 분리, 인덱스, 제약조건, 시드 데이터.
-3. REST API — 목록·상세·생성·수정·삭제, 페이지네이션·정렬·검색, 입력 검증, 공통 에러 형식.
-4. 인증·권한 — 토큰 기반 로그인, 역할별 접근 제어, 비밀번호 해시.
-5. 문서 — OpenAPI(Swagger) 자동 문서, 프론트 작업자를 위한 호출 예시, 로컬 실행 방법.
-6. 배포 — Docker 구성, 환경변수 분리, 스테이징 배포와 헬스체크.
+1) 데이터 모델링: 기존 화면과 기획 자료를 읽고 엔티티와 관계를 정리합니다. 산출물은 ERD와 마이그레이션 파일입니다.
+2) DB 구축: 개발·운영 스키마를 분리하고 인덱스와 제약조건을 답니다. 시드 데이터도 함께 넣습니다.
+3) REST API: 목록·상세·생성·수정·삭제를 만듭니다. 페이지네이션·정렬·검색과 입력 검증, 공통 에러 형식을 포함합니다.
+4) 인증·권한: 토큰 기반 로그인과 역할별 접근 제어를 붙입니다. 비밀번호는 해시로 저장합니다.
+5) 문서: OpenAPI(Swagger) 문서를 자동으로 만듭니다. 프론트 작업자용 호출 예시와 로컬 실행 방법도 넣습니다.
+6) 배포: Docker로 구성을 만들고 환경변수를 분리합니다. 스테이징 배포와 헬스체크까지 확인합니다.
 
 제외할 범위
-프론트엔드 화면 개발, 디자인, 서버 인프라 구축·비용(호스팅 계정은 클라이언트 제공), 외부 결제·문자·알림 연동, 앱스토어 배포.
+프론트엔드 화면 개발과 디자인은 하지 않습니다. 서버 인프라 구축과 비용도 제외이고, 호스팅 계정은 클라이언트가 제공합니다. 외부 결제·문자·알림 연동과 앱스토어 배포도 범위 밖입니다.
 
 추가로 제안하는 범위
-관리자용 통계 API와 배치 작업(정산·알림 발송). 21일 일정에는 넣지 않았고, 필요하면 일정과 금액을 다시 짜서 함께 진행합니다.
+관리자용 통계 API와 배치 작업을 붙일 수 있습니다. 21일 일정에는 넣지 않았습니다. 필요하시면 일정과 금액을 다시 짜서 함께 진행합니다.
 
 <span class="sh">&lt;실행 플랜&gt;
-D1–D3 (2026.12.02–12.04) 기획 자료·화면 분석, ERD 초안, 범위 확정 미팅
-D4–D12 (12.05–12.13) 스키마·마이그레이션, 핵심 API 구현, 중간 검수
-D13–D18 (12.14–12.19) 잔여 API, 인증·권한, 문서화
-D19–D21 (12.20–12.22) 검수 반영, 스테이징 배포, 인수인계
-총 공수 13일 / 지원 기간 21일(영업일 15일) 중 버퍼 2일. 검토 요청은 2영업일 회신을 전제로 합니다.
+D1–D3 (2026.12.02–12.04) 기획 자료와 화면을 분석하고 ERD 초안을 만듭니다.
+D4–D12 (12.05–12.13) 스키마와 마이그레이션을 만들고 핵심 API를 구현합니다. 중간 검수를 받습니다.
+D13–D18 (12.14–12.19) 잔여 API와 인증·권한을 붙이고 문서를 마무리합니다.
+D19–D21 (12.20–12.22) 검수 의견을 반영하고 스테이징에 배포합니다. 인수인계로 끝냅니다.
+총 공수는 13일입니다. 지원 기간 21일(영업일 15일) 중 버퍼는 2일입니다. 검토 요청은 2영업일 회신을 전제로 합니다.
 
 <span class="sh">&lt;리스크와 대응&gt;
-가장 먼저 확인할 것은 기획 자료의 완성도입니다. 화면 정의서나 데이터 항목 정의가 없으면 ERD를 두 번 그리게 되고, 그만큼 구현 일수가 줄어듭니다. 착수 첫날 자료 목록을 확인하고, 부족한 항목은 D3까지 질문 목록으로 정리해 확정합니다.
-두 번째는 범위 증가입니다. 21일에 API 30개 내외가 기준이고, 엔티티가 늘면 같은 기간에 API 수를 줄이거나 기간을 늘려야 합니다. 추가분은 착수 전에 목록으로 합의하고, 같은 기간에 넣을 수 없는 항목은 2차로 분리합니다.
-세 번째는 기존 코드와의 충돌입니다. 이미 개발 중인 플랫폼이라면 사용 중인 DB·프레임워크·인증 방식이 있습니다. 같은 스택을 따르는 것을 원칙으로 하고, 다를 경우 이유와 비용을 먼저 말씀드립니다.
-네 번째는 운영 환경입니다. 호스팅·도메인·SSL은 클라이언트 제공이 전제이며, 제공이 늦어지면 스테이징 배포 일정이 밀립니다.
+가장 먼저 확인할 것은 기획 자료의 완성도입니다. 화면 정의서나 데이터 항목 정의가 없으면 ERD를 두 번 그리게 됩니다. 그만큼 구현 일수가 줄어듭니다. 착수 첫날 자료 목록을 확인합니다. 부족한 항목은 D3까지 질문 목록으로 정리해 확정합니다.
+
+다음은 범위 증가입니다. 21일 기준은 API 30개 내외입니다. 엔티티가 늘면 같은 기간에 API 수를 줄이거나 기간을 늘려야 합니다. 추가분은 착수 전에 목록으로 합의합니다. 같은 기간에 넣을 수 없는 항목은 2차로 분리합니다.
+
+기존 코드와의 충돌도 봐야 합니다. 이미 개발 중인 플랫폼이라면 쓰고 있는 DB와 프레임워크, 인증 방식이 있습니다. 같은 스택을 따르는 것을 원칙으로 합니다. 다를 경우 이유와 비용을 먼저 말씀드립니다.
+
+마지막은 운영 환경입니다. 호스팅과 도메인, SSL은 클라이언트 제공이 전제입니다. 제공이 늦어지면 스테이징 배포 일정이 밀립니다.
 
 <span class="sh">&lt;기대 결과&gt;
-21일 뒤에는 프론트 작업자가 문서만 보고 API를 붙일 수 있는 상태가 됩니다. ERD·마이그레이션·OpenAPI 문서·로컬 실행 안내가 함께 넘어가고, 스테이징에 올라간 서버에서 실제 호출로 확인이 끝난 상태입니다. 이후 화면 개발은 API를 기다리지 않고 진행할 수 있고, 유지보수를 다른 사람이 맡아도 문서만으로 이어받을 수 있습니다.
+21일 뒤에는 프론트 작업자가 문서만 보고 API를 붙일 수 있습니다. ERD와 마이그레이션, OpenAPI 문서, 로컬 실행 안내가 함께 넘어갑니다. 스테이징에 올라간 서버에서 실제 호출로 확인을 마친 상태입니다. 이후 화면 개발은 API를 기다리지 않고 진행할 수 있습니다. 유지보수를 다른 사람이 맡아도 문서만으로 이어받습니다.
 
 <span class="sh">&lt;확인이 필요한 질문&gt;
-1. 화면 정의서나 데이터 항목 정의서가 있습니까? 없다면 화면 목록만이라도 공유 가능합니까?
+1. 화면 정의서나 데이터 항목 정의서가 있습니까? 없다면 화면 목록만이라도 공유해 주실 수 있습니까?
 2. 사용할 기술 스택(언어·프레임워크·DB)이 이미 정해져 있습니까?
 3. 다뤄야 할 엔티티와 API 개수를 대략 몇 개로 보십니까?
 4. 스테이징 서버와 도메인은 제공 가능합니까?
-5. 인증 방식은 자체 로그인입니까, 소셜 로그인 포함입니까? 소셜 로그인이면 제공자와 앱 등록 정보가 필요합니다.
+5. 인증은 자체 로그인입니까, 소셜 로그인도 포함입니까? 소셜이면 제공자와 앱 등록 정보가 필요합니다.
 </code></pre>
 </section><section class="block" id="지원-금액과-조건"><h2>지원 금액과 조건</h2>
 <p>공수 13일 기준 실질 일당은 146,154원입니다. 21일 안에 끝나는 좁은 범위(엔티티 8~10개, API 30개 내외)를 전제로 한 금액이며, 범위가 늘면 일정과 금액을 다시 제시합니다.</p>

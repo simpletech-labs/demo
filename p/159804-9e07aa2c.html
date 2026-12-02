@@ -210,6 +210,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
+  if (!localHost) {
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+  }
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -223,10 +227,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-11-30 01:03</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:29</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-07</span></div>
-  <div class="titlerow"><h1>바이브 코딩으로 만든 법률 AI 검토 웹 서비스 상용화 마무리(서버 이전·결제 연동)</h1><a class="demobtn" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#fdf9ec;border:1px solid #e8dba8;color:#8a6a12;font-size:13px;font-weight:700;text-decoration:none;margin-left:12px" href="http://127.0.0.1:8787/gen-demo?id=159804">데모 생성</a></div>
+  <div class="titlerow"><h1>바이브 코딩으로 만든 법률 AI 검토 웹 서비스 상용화 마무리(서버 이전·결제 연동)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159804">데모 생성</a></div>
   <div class="sub">제안 30일 · <a href="https://project.wishket.com/project/159804/" style="color:#bcd3e6">공고 원문</a></div>
 </div></header>
 <div class="wrap">
@@ -234,14 +238,14 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
   <div class="stats">
     <div class="stat hl"><div class="k">지원가</div><div class="v">8,000,000<small>원</small></div></div>
     <div class="stat"><div class="k">지원 기간</div><div class="v">30<small>일</small></div></div>
-    <div class="stat"><div class="k">일당</div><div class="v">266,666<small>원</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">266,666<small>원</small></div></div>
     <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">7,040,000<small>원</small></div></div>
   </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-07</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">30일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159804/" target="_blank" rel="noopener">https://project.wishket.com/project/159804/</a></span></div></div></section>
   <section class="block">
     <div class="paygrid">
       <div class="paybox">
         <div class="payh">일당 계산</div>
-        <table><tr><td>지원가 (공급가액)</td><td>8,000,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>공수 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당</td><td>266,666원</td></tr></table>
+        <table><tr><td>지원가 (공급가액)</td><td>8,000,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>266,666원</td></tr></table>
       </div>
       <div class="paybox">
         <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
@@ -269,26 +273,30 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </code></pre>
 </section><section class="block" id="지원-내용-"><h2>지원 내용 *</h2>
 <pre><code><span class="sh">&lt;프로젝트 진단&gt;
-바이브 코딩으로 만든 서비스가 상용화 단계에서 먼저 멈추는 곳은 화면이 아니라 운영 계층입니다. 무료 플랜 서버는 일정 시간 요청이 없으면 잠들고, 깨어나는 동안 첫 응답이 수십 초 걸립니다. 파일을 서버 로컬 디스크에 저장하면 재배포 한 번에 첨부가 사라집니다. 결제를 붙여도 결제 상태가 DB에 남지 않으면 유료 회원과 무료 회원을 코드가 구분하지 못합니다. 세 가지 모두 기능 추가가 아니라 구조를 바꾸는 일이라, 순서를 정해두지 않으면 매번 앞 단계를 다시 뜯게 됩니다. 그래서 ①실행 환경 분리 ②파일 저장 분리 ③결제 상태를 데이터로 남기기 순서로 진행할 것을 제안합니다. 직접 만드신 코드이므로 제가 먼저 읽고 구조를 문서로 정리한 뒤 손대는 방식으로 갑니다.
+바이브 코딩으로 만든 서비스가 상용화 단계에서 먼저 멈추는 곳은 화면이 아니라 운영 계층입니다. 무료 플랜 서버는 일정 시간 요청이 없으면 잠듭니다. 깨어나는 동안 첫 응답이 수십 초 걸립니다. 파일을 서버 로컬 디스크에 저장하면 재배포 한 번에 첨부가 사라집니다. 결제를 붙여도 결제 상태가 DB에 남지 않으면 유료와 무료 회원을 코드가 구분하지 못합니다.
+세 가지 모두 기능 추가가 아니라 구조를 바꾸는 일입니다. 순서를 정해두지 않으면 매번 앞 단계를 다시 뜯게 됩니다. 그래서 실행 환경 분리, 파일 저장 분리, 결제 상태를 데이터로 남기기 순서로 진행하겠습니다. 코드는 직접 만드신 것이므로 제가 먼저 읽고 구조를 문서로 정리한 뒤 손대겠습니다.
 
 <span class="sh">&lt;작업 범위&gt;
-진행할 범위 — 현재 코드와 실행 환경 인수, 환경변수·시크릿 분리, 상용 서버 이전과 도메인·HTTPS 연결, 파일 업로드를 오브젝트 스토리지로 이전, PG 결제 연동(요청·승인·취소), 웹훅 수신과 중복 처리(같은 웹훅이 두 번 와도 한 번만 반영), 결제 상태와 이용 권한 매핑, 관리자 화면에서 결제 내역·환불 조회, 로그·백업·장애 복구 절차 문서 1장.
-제외할 범위 — 법률 검토 결과의 품질(프롬프트·모델 선정) 개선, 약관과 개인정보 처리방침의 법률 검토, 신규 기능 기획, 마케팅 페이지 제작.
-추가 제안 — 무료 체험 기간과 쿠폰 코드, 정기결제 실패 시 재시도와 안내 메일. 필요하시면 지금 함께 진행하거나 오픈 후에 붙일 수 있습니다.
+진행할 범위는 아래와 같습니다. 현재 코드와 실행 환경을 인수합니다. 환경변수와 시크릿을 분리합니다. 상용 서버로 옮기고 도메인과 HTTPS를 연결합니다. 파일 업로드를 오브젝트 스토리지로 이전합니다. PG 결제(요청·승인·취소)를 연동합니다. 웹훅을 받아 중복 처리합니다. 같은 웹훅이 두 번 와도 한 번만 반영합니다. 결제 상태와 이용 권한을 매핑합니다. 관리자 화면에서 결제 내역과 환불을 조회합니다. 로그, 백업, 장애 복구 절차 문서 1장을 냅니다.
+제외할 범위는 법률 검토 결과의 품질입니다. 프롬프트와 모델 선정 개선은 다루지 않습니다. 약관과 개인정보 처리방침의 법률 검토, 신규 기능 기획, 마케팅 페이지 제작도 제외합니다.
+추가로 무료 체험 기간과 쿠폰 코드를 제안합니다. 정기결제 실패 시 재시도와 안내 메일도 있습니다. 필요하시면 지금 함께 하거나 오픈 후에 붙일 수 있습니다.
 
 <span class="sh">&lt;실행 플랜&gt;
 착수일 기준 30일, 4주 구성입니다.
-1주 — 코드 인수와 구조 정리. 실행 재현, 화면·API 목록, 외부 연동 목록, 시크릿 하드코딩 점검. 게이트: 구조 문서 확인.
-2주 — 서버 이전과 파일 저장 분리. 스테이징에 먼저 올리고 기존 파일 이전, 도메인 전환은 마지막에. 게이트: 스테이징에서 업로드·조회 확인.
-3주 — 결제 연동. 테스트 키로 결제·취소·웹훅 전 구간, 중복 웹훅과 실패 응답 케이스까지. 게이트: 테스트 시나리오 결과표.
-4주 — 운영 전환. 실키 전환, 모니터링과 백업, 인수인계 문서와 30분 화면 공유.
-총 공수 28일 / 30일 중 버퍼 2일. 검토 피드백은 3영업일 안에 반영하고, 늦어지는 만큼 전체 일정이 같이 밀립니다.
+1주는 코드 인수와 구조 정리입니다. 실행을 재현하고 화면·API 목록과 외부 연동 목록을 뽑습니다. 시크릿 하드코딩도 점검합니다. 게이트는 구조 문서 확인입니다.
+2주는 서버 이전과 파일 저장 분리입니다. 스테이징에 먼저 올리고 기존 파일을 이전합니다. 도메인 전환은 마지막에 합니다. 게이트는 스테이징에서 업로드·조회 확인입니다.
+3주는 결제 연동입니다. 테스트 키로 결제·취소·웹훅 전 구간을 봅니다. 중복 웹훅과 실패 응답 케이스까지 포함합니다. 게이트는 테스트 시나리오 결과표입니다.
+4주는 운영 전환입니다. 실키로 바꾸고 모니터링과 백업을 붙입니다. 인수인계 문서와 30분 화면 공유로 끝냅니다.
+총 공수는 28일이고 30일 중 버퍼가 2일입니다. 검토 피드백은 3영업일 안에 반영합니다. 늦어지는 만큼 전체 일정이 같이 밀립니다.
 
 <span class="sh">&lt;리스크와 대응&gt;
-가장 먼저 확인할 것은 저장소 접근과 실행 재현입니다. 코드를 받아도 환경이 재현되지 않으면 일정이 시작되지 않으므로 착수 3일 안에 판정하고, 막히면 범위를 다시 좁혀 견적을 냅니다. 둘째, PG 가맹점 심사입니다. 심사 전에는 테스트 키로만 검증되므로 착수와 동시에 신청을 진행해 주시고, 늦어지면 4주차 실키 전환만 뒤로 미루고 나머지는 그대로 갑니다. 셋째, 무료 서버에 쓰던 API 키가 코드에 남아 있으면 전부 새로 발급합니다. 넷째, 법률 문서에는 의뢰인 정보가 들어갑니다. 저장 항목과 보관 기간은 클라이언트가 정하고, 개발 쪽은 저장 위치·암호화·접근 권한까지만 책임집니다.
+가장 먼저 확인할 것은 저장소 접근과 실행 재현입니다. 코드를 받아도 환경이 재현되지 않으면 일정이 시작되지 않습니다. 착수 3일 안에 판정하고, 막히면 범위를 좁혀 견적을 다시 냅니다.
+PG 가맹점 심사도 일정을 잡습니다. 심사 전에는 테스트 키로만 검증됩니다. 착수와 동시에 신청을 진행해 주십시오. 늦어지면 4주차 실키 전환만 뒤로 미루고 나머지는 그대로 갑니다.
+무료 서버에 쓰던 API 키가 코드에 남아 있으면 전부 새로 발급합니다.
+법률 문서에는 의뢰인 정보가 들어갑니다. 저장 항목과 보관 기간은 클라이언트가 정합니다. 개발 쪽은 저장 위치, 암호화, 접근 권한까지만 책임집니다.
 
 <span class="sh">&lt;기대 결과&gt;
-완료 시점에 서버가 재시작되거나 재배포돼도 첨부와 로그인이 유지되고, 결제가 들어오면 이용 권한이 사람 손 없이 반영됩니다. 코드는 직접 고칠 수 있는 상태로 남기되, 배포·백업·장애 대응 절차를 문서 한 장으로 갖게 됩니다. 결제 내역과 환불은 관리자 화면에서 확인합니다.
+완료 시점에 서버가 재시작되거나 재배포돼도 첨부와 로그인이 유지됩니다. 결제가 들어오면 이용 권한이 사람 손 없이 반영됩니다. 코드는 직접 고칠 수 있는 상태로 남습니다. 배포, 백업, 장애 대응 절차를 문서 한 장으로 갖게 됩니다. 결제 내역과 환불은 관리자 화면에서 확인합니다.
 
 <span class="sh">&lt;확인이 필요한 질문&gt;
 1. 현재 서버와 코드 저장소는 어디에 있고, 접근 권한을 주실 수 있나요?

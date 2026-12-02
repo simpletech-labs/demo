@@ -210,6 +210,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
+  if (!localHost) {
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+  }
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -223,11 +227,11 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-12-02 14:07</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:29</span></div></div>
 <header class="head"><div class="inner">
-  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-09</span><span class="chip">예산의 90%</span></div>
-  <div class="titlerow"><h1>카페24 악보 쇼핑몰 해외 출판사 1곳 디지털 악보 연동·상품 자동등록</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=159950">데모 생성</a></div>
-  <div class="sub">클라이언트 예산 4,000,000원 · 제안 18일 · <a href="https://project.wishket.com/project/159950/" style="color:#bcd3e6">공고 원문</a></div>
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-09</span></div>
+  <div class="titlerow"><h1>카페24 악보 쇼핑몰 해외 출판사 1곳 디지털 악보 연동·상품 자동등록</h1><a class="demobtn" href="/p/demo/159950.html">컨셉 데모 보기 →</a></div>
+  <div class="sub">제안 18일 · <a href="https://project.wishket.com/project/159950/" style="color:#bcd3e6">공고 원문</a></div>
 </div></header>
 <div class="wrap">
 
@@ -236,12 +240,12 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     <div class="stat"><div class="k">지원 기간</div><div class="v">18<small>일</small></div></div>
     <div class="stat"><div class="k">일당 (기간)</div><div class="v">200,000<small>원</small></div></div>
     <div class="stat"><div class="k">총 수령 (수수료 25% + 부가세)</div><div class="v">2,970,000<small>원</small></div></div>
-  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-09</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">4,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">18일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159950/" target="_blank" rel="noopener">https://project.wishket.com/project/159950/</a></span></div></div></section>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-09</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">18일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159950/" target="_blank" rel="noopener">https://project.wishket.com/project/159950/</a></span></div></div></section>
   <section class="block">
     <div class="paygrid">
       <div class="paybox">
         <div class="payh">일당 계산</div>
-        <table><tr><td>지원가 (공급가액)</td><td>3,600,000원</td></tr><tr><td>지원 기간</td><td>18일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>12일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>200,000원</td></tr><tr><td>클라이언트 예산</td><td>4,000,000원</td></tr><tr><td>예산 대비</td><td>90%</td></tr></table>
+        <table><tr><td>지원가 (공급가액)</td><td>3,600,000원</td></tr><tr><td>지원 기간</td><td>18일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>12일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>200,000원</td></tr></table>
       </div>
       <div class="paybox">
         <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>

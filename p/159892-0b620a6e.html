@@ -210,6 +210,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
     });
   }
   var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // 외부에서 보면 로컬 콘솔로 가는 '데모 생성' 버튼은 숨긴다(클라이언트 PC의 localhost로 가버림)
+  if (!localHost) {
+    document.querySelectorAll('a.demobtn[href*="127.0.0.1"]').forEach(function(a){ a.style.display = "none"; });
+  }
   if (localHost || localStorage.getItem(KEY) === H) { open(); }
   document.getElementById("gateform").addEventListener("submit", async function(e){
     e.preventDefault();
@@ -223,10 +227,10 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </script>
 
 <div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
-<span class="sp"></span><span>2026-11-30 01:03</span></div></div>
+<span class="sp"></span><span>2026-12-03 03:29</span></div></div>
 <header class="head"><div class="inner">
   <div class="chips"><span class="chip">프라이빗 매칭</span><span class="chip hot">마감 2026-12-04</span></div>
-  <div class="titlerow"><h1>수행도 평가 통계 계산·판정 프로그램 개발</h1><a class="demobtn" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#fff;border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none;margin-left:12px" href="/p/demo/159892.html">컨셉 데모 보기 →</a></div>
+  <div class="titlerow"><h1>수행도 평가 통계 계산·판정 프로그램 개발</h1><a class="demobtn" href="/p/demo/159892.html">컨셉 데모 보기 →</a></div>
   <div class="sub">제안 90일 · <a href="https://project.wishket.com/project/159892/" style="color:#bcd3e6">공고 원문</a></div>
 </div></header>
 <div class="wrap">
@@ -234,14 +238,14 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
   <div class="stats">
     <div class="stat hl"><div class="k">지원가</div><div class="v">23,800,000<small>원</small></div></div>
     <div class="stat"><div class="k">지원 기간</div><div class="v">90<small>일</small></div></div>
-    <div class="stat"><div class="k">일당</div><div class="v">264,444<small>원</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">264,444<small>원</small></div></div>
     <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">20,944,000<small>원</small></div></div>
   </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">프라이빗 매칭</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-04</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">28,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">90일</span></div><div class="mc"><span class="mk">지역</span><span class="mv">경기도 과천시</span></div><div class="mc"><span class="mk">분류</span><span class="mv">개발·디자인</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/159892/" target="_blank" rel="noopener">https://project.wishket.com/project/159892/</a></span></div></div></section>
   <section class="block">
     <div class="paygrid">
       <div class="paybox">
         <div class="payh">일당 계산</div>
-        <table><tr><td>지원가 (공급가액)</td><td>23,800,000원</td></tr><tr><td>지원 기간</td><td>90일</td></tr><tr><td>공수 (주 5일 기준)</td><td>64일</td></tr><tr><td>일당</td><td>264,444원</td></tr></table>
+        <table><tr><td>지원가 (공급가액)</td><td>23,800,000원</td></tr><tr><td>지원 기간</td><td>90일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>64일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>264,444원</td></tr></table>
       </div>
       <div class="paybox">
         <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
@@ -268,33 +272,48 @@ hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
 </code></pre>
 </section><section class="block" id="지원-내용-1484-5-000자-"><h2>지원 내용 * (1484/5,000자)</h2>
 <pre><code><span class="sh">&lt;프로젝트 진단&gt;
-이 과제의 핵심은 계산식을 새로 만드는 것이 아니라, 지금 엑셀로 나오는 결과와 같은 값이 나온다는 것을 증명하는 일입니다. Algorithm A, Q/Hampel, Horwitz는 이상치를 걸러내는 로버스트 통계라서, 이상치 처리 순서·반올림 자릿수·결측 처리 규칙이 조금만 달라도 판정이 뒤집힙니다. 그래서 착수 첫 단계를 &quot;기존 엑셀 회차를 골든셋으로 확보해 프로그램 결과와 자동 대조&quot;로 잡습니다. 정부기관 공식 평가에 쓰이는 프로그램이므로 입력값·적용 규칙·결과·변경 이력이 남아야 하고, 기관 제출값 입력부터 판정·보고서까지 한 흐름으로 이어져야 합니다.
+이 과제는 계산식을 새로 만드는 일이 아닙니다.
+지금 엑셀로 나오는 결과와 같은 값이 나온다는 것을 증명하는 일입니다.
+Algorithm A, Q/Hampel, Horwitz는 이상치를 걸러내는 로버스트 통계입니다.
+이상치 처리 순서, 반올림 자릿수, 결측 처리 규칙이 조금만 달라도 판정이 뒤집힙니다.
+그래서 착수 첫 단계를 골든셋 대조로 잡았습니다.
+기존 엑셀 회차를 골든셋으로 확보해 프로그램 결과와 자동 대조합니다.
+정부기관 공식 평가에 쓰이는 프로그램입니다.
+입력값·적용 규칙·결과·변경 이력이 남아야 합니다.
+기관 제출값 입력부터 판정·보고서까지 한 흐름으로 이어져야 합니다.
 
 <span class="sh">&lt;작업 범위&gt;
-진행할 범위
-1) 계산 엔진: Algorithm A, Q/Hampel, Horwitz 계산과 판정 로직. 결측·이상치 처리 규칙을 문서로 명문화하고 코드와 1:1 대응시킵니다.
-2) 회차 관리: 기관 제출값 엑셀 업로드, 형식·범위 검증, 재계산, 회차별 이력.
-3) 골든셋 대조: 기존 엑셀 결과와 자동 비교해 불일치 항목과 원인(규칙 차이·입력 오류·반올림)을 분류해 보여주는 리포트.
-4) 보고서: 기관명·평가 수치 자동 채움, 표준 양식 PDF·엑셀 출력.
-5) 관리자: 사용자·권한, 계산 규칙 버전 관리, 감사 로그.
-6) 테스트: 계산 단위 테스트와 회차 단위 회귀 테스트를 함께 납품합니다.
-제외 범위: 통계 알고리즘 자체의 학술적 검증, 기관 내부 시스템 직접 연동.
+진행할 범위는 여섯 가지입니다.
+1) 계산 엔진입니다. Algorithm A, Q/Hampel, Horwitz 계산과 판정 로직을 구현합니다.
+결측·이상치 처리 규칙은 문서로 명문화하고 코드와 1:1 대응시킵니다.
+2) 회차 관리입니다. 기관 제출값 엑셀 업로드, 형식·범위 검증, 재계산, 회차별 이력을 다룹니다.
+3) 골든셋 대조입니다. 기존 엑셀 결과와 자동으로 비교합니다.
+불일치 항목과 원인을 분류해 보여주는 리포트를 만듭니다. 원인은 규칙 차이·입력 오류·반올림으로 나눕니다.
+4) 보고서입니다. 기관명·평가 수치를 자동으로 채우고 표준 양식 PDF·엑셀로 출력합니다.
+5) 관리자입니다. 사용자·권한, 계산 규칙 버전 관리, 감사 로그를 넣습니다.
+6) 테스트입니다. 계산 단위 테스트와 회차 단위 회귀 테스트를 함께 납품합니다.
+제외 범위는 통계 알고리즘 자체의 학술적 검증과 기관 내부 시스템 직접 연동입니다.
 
 <span class="sh">&lt;실행 플랜&gt;
-D1~D20 계산식·규칙 명문화, 골든셋 확보와 1차 대조(게이트1: 재현율 확인)
-D21~D50 엔진·업로드·검증·대조 도구 개발
-D51~D70 보고서·관리자·감사 로그
-D71~D85 회귀 테스트, 인수인계, 규칙 문서 정리
-대조 결과가 나오는 D20에 중간 승인을 받고 다음 단계로 넘어갑니다. 총 공수 60일입니다.
+D1~D20 계산식·규칙을 명문화하고 골든셋을 확보해 1차 대조합니다. 게이트1은 재현율 확인입니다.
+D21~D50 엔진·업로드·검증·대조 도구를 개발합니다.
+D51~D70 보고서·관리자·감사 로그를 붙입니다.
+D71~D85 회귀 테스트, 인수인계, 규칙 문서 정리를 진행합니다.
+대조 결과가 나오는 D20에 중간 승인을 받고 다음 단계로 넘어갑니다.
+총 공수는 60일입니다.
 
 <span class="sh">&lt;리스크와 대응&gt;
 1) 반올림·결측 규칙 불일치가 가장 큰 위험입니다. 엑셀 원본 수식을 뜯어 규칙표를 만들고 승인받은 뒤 개발합니다.
-2) 계산식 해석이 갈릴 수 있습니다. 회차 3~5개를 먼저 대조해 착수 3주 안에 드러내고, 늦게 발견되는 일을 막습니다.
+2) 계산식 해석이 갈릴 수 있습니다. 회차 3~5개를 먼저 대조해 착수 3주 안에 드러냅니다.
+늦게 발견되는 일을 막는 것이 이 대조의 목적입니다.
 3) 기관 제출 양식이 바뀔 수 있습니다. 양식을 템플릿으로 분리해 코드 수정 없이 교체되게 만듭니다.
-4) 담당자 한 명에게 지식이 몰리지 않도록 규칙 문서와 테스트를 산출물에 포함합니다.
+4) 담당자 한 명에게 지식이 몰리지 않게 합니다. 규칙 문서와 테스트를 산출물에 포함합니다.
 
 <span class="sh">&lt;기대 결과&gt;
-담당자는 엑셀 없이 회차를 올리고 판정과 보고서를 받습니다. 성공 기준은 ①골든셋 전 회차 결과 일치 ②불일치 시 원인 추적 가능 ③보고서 자동 생성 ④규칙 변경 이력 보존 — 네 가지이며, 대조 결과는 회차별 표로 제출합니다.
+담당자는 엑셀 없이 회차를 올리고 판정과 보고서를 받습니다.
+성공 기준은 네 가지입니다.
+골든셋 전 회차 결과 일치, 불일치 시 원인 추적 가능, 보고서 자동 생성, 규칙 변경 이력 보존입니다.
+대조 결과는 회차별 표로 제출합니다.
 
 <span class="sh">&lt;확인이 필요한 질문&gt;
 1. 기존 엑셀 회차를 몇 개까지 제공해 주실 수 있나요? 골든셋 확보가 일정의 출발점입니다.
