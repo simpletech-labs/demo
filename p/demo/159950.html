@@ -108,6 +108,12 @@ table.mt tr.hl td{background:#f0f6ff}
 .pager .pg{display:flex;gap:3px;align-items:center}
 .pager .pg b,.pager .pg u{text-decoration:none;border:1px solid #e6ebf1;border-radius:5px;padding:2px 7px;font-weight:600;color:#5b6673;font-style:normal;cursor:pointer}
 .pager .pg b{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.lchart{background:#fff;border:1px solid #e6ebf1;border-radius:9px;padding:11px 13px 6px}
+.lchart h4{margin:0 0 6px;font-size:11.5px;color:#5b6673;font-weight:700}
+.lchart .val{font-size:15px;font-weight:800;color:#16202b;letter-spacing:-.02em;margin-bottom:4px}
+.lchart svg{display:block;width:100%;height:74px;overflow:visible}
+.lchart .xl{display:flex;justify-content:space-between;font-size:9.5px;color:#a3adb8;margin-top:2px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .chart{background:#fff;border:1px solid #e6ebf1;border-radius:9px;padding:12px 14px;margin-bottom:12px}
 .chart h4{margin:0 0 12px;font-size:12px;color:#16202b}
 .bars{display:flex;align-items:flex-end;gap:8px;height:104px;padding-bottom:16px;position:relative}
@@ -150,6 +156,7 @@ table.mt tr.hl td{background:#f0f6ff}
   .side a.on{border-left:0;border-bottom-color:#2f6fd0}
   .side .me{display:none}
   .k4{grid-template-columns:1fr 1fr}
+  .charts{grid-template-columns:1fr}
   .split{flex-direction:column}
   .panel{width:auto;flex:none}
   .form{grid-template-columns:1fr}
@@ -234,7 +241,7 @@ table.mt tr.hl td{background:#f0f6ff}
     </div>
   </section>
 
-  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/orders</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "주문", "words": ["주문", "거래처", "B2B", "이카운트", "ERP", "출고", "발주", "교재"], "slug": "orders", "brand": "주문관리 시스템", "menu": ["대시보드", "주문 관리", "거래처", "품목", "정산", "설정"], "cols": ["주문번호", "거래처", "품목", "수량", "금액", "상태"], "rows": [["SO-2412-0187", "한성상사", "PVC 배관 50A", "120", "3,240,000", "출고대기"], ["SO-2412-0186", "대영물산", "볼밸브 25A", "80", "1,880,000", "출고완료"], ["SO-2412-0185", "서진테크", "압력계 0.4MPa", "24", "2,610,000", "검수중"], ["SO-2412-0184", "한성상사", "후렌지 10K", "60", "980,000", "출고완료"], ["SO-2412-0183", "우성산업", "스테인리스 파이프", "40", "5,120,000", "보류"], ["SO-2412-0182", "대영물산", "게이지 밸브", "150", "1,350,000", "출고완료"]], "status": 5, "kpis": [["이번 달 주문", "128건", "+12건"], ["출고 대기", "17건", "-3건"], ["매출", "48,200,000", "+6.4%"], ["평균 처리", "1.8일", "-0.2일"]], "panel": [["거래처", "한성상사"], ["사업자번호", "214-88-01234"], ["담당", "김현수 차장"], ["납기", "2024-12-06"], ["결제조건", "월 말 결산"]], "newstatus": "출고대기", "form": [["거래처", "한성상사", "select", ["한성상사", "대영물산", "서진테크", "우성산업"]], ["품목", "PVC 배관 50A", "text"], ["수량", "120", "text"], ["납기일", "2024-12-06", "text"], ["요청사항", "오전 상차 요청", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "오류": "b-red", "반려": "b-red"}};</script><script>
+  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/orders</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "주문", "words": ["주문", "거래처", "B2B", "이카운트", "ERP", "출고", "발주", "교재"], "slug": "orders", "brand": "주문관리 시스템", "menu": ["대시보드", "주문 관리", "거래처", "품목", "정산", "설정"], "cols": ["주문번호", "거래처", "품목", "수량", "금액", "상태"], "rows": [["SO-2412-0187", "한성상사", "PVC 배관 50A", "120", "3,240,000", "출고대기"], ["SO-2412-0186", "대영물산", "볼밸브 25A", "80", "1,880,000", "출고완료"], ["SO-2412-0185", "서진테크", "압력계 0.4MPa", "24", "2,610,000", "검수중"], ["SO-2412-0184", "한성상사", "후렌지 10K", "60", "980,000", "출고완료"], ["SO-2412-0183", "우성산업", "스테인리스 파이프", "40", "5,120,000", "보류"], ["SO-2412-0182", "대영물산", "게이지 밸브", "150", "1,350,000", "출고완료"]], "status": 5, "kpis": [["이번 달 주문", "128건", "+12건"], ["출고 대기", "17건", "-3건"], ["매출", "48,200,000", "+6.4%"], ["평균 처리", "1.8일", "-0.2일"]], "panel": [["거래처", "한성상사"], ["사업자번호", "214-88-01234"], ["담당", "김현수 차장"], ["납기", "2024-12-06"], ["결제조건", "월 말 결산"]], "newstatus": "출고대기", "group": {"2": 1, "3": 2, "4": 0}, "amount": 4, "form": [["거래처", "한성상사", "select", ["한성상사", "대영물산", "서진테크", "우성산업"]], ["품목", "PVC 배관 50A", "text"], ["수량", "120", "text"], ["납기일", "2024-12-06", "text"], ["요청사항", "오전 상차 요청", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "오류": "b-red", "반려": "b-red"}};</script><script>
 (function(){
   var section = document.currentScript.parentNode;
   var frame = section.querySelector('.frame');
@@ -295,15 +302,59 @@ table.mt tr.hl td{background:#f0f6ff}
     return '<div class="pager"><span>총 '+n+'건</span><span class="pg">'+btns+'</span><span>5건씩 보기 ▾</span></div>';
   }
 
-  function viewDash(){
-    var heights = [58, 74, 46, 88, 66, 92];
-    var bars = D.kpis.map(function(k,i){
-      return '<div class="b '+(i===0?'on':'')+'" style="height:'+heights[i]+'%" title="'+esc(k[0])+'"><span>'+esc(k[0].slice(0,5))+'</span></div>';
+  var MONTHS = ['7월', '8월', '9월', '10월', '11월', '12월'];
+  function numOf(v){ var m = String(v).replace(/,/g, '').match(/[\d.]+/); return m ? parseFloat(m[0]) : 0; }
+  function series(base, i){
+    var f = [0.58, 0.66, 0.72, 0.61, 0.85, 1];
+    return f.map(function(x, k){ return Math.max(1, Math.round(base * x * (1 + (((i * 7 + k * 3) % 5) - 2) / 100))); });
+  }
+  function lineChart(kpi, i){
+    var vals = series(numOf(kpi[1]), i);
+    var w = 220, h = 64, pad = 7;
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var rng = (mx - mn) || 1;
+    var pts = vals.map(function(v, k){
+      return [pad + k * (w - 2 * pad) / (vals.length - 1), h - pad - ((v - mn) / rng) * (h - 2 * pad)];
+    });
+    var path = pts.map(function(p, k){ return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var area = path + ' L' + pts[pts.length-1][0].toFixed(1) + ' ' + h + ' L' + pts[0][0].toFixed(1) + ' ' + h + ' Z';
+    var dots = pts.map(function(p){
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.3" fill="#2f6fd0"/>';
     }).join('');
-    return side(0)+'<div class="main">'+topbar(D.menu[0], '<button class="btn" data-nav="1">목록 보기</button>')+
-      '<div class="body">'+kpis()+
-      '<div class="chart"><h4>최근 6개월 추이 (예시)</h4><div class="bars">'+bars+'</div></div>'+
-      '<div class="chart"><h4>최근 처리</h4>'+table(filtered().slice(0,3))+'</div></div></div>';
+    return '<div class="lchart"><h4>' + esc(kpi[0]) + '</h4>' +
+      '<div class="val">' + esc(kpi[1]) + ' <span style="font-size:10.5px;color:#2f9e5a">' + esc(kpi[2]) + '</span></div>' +
+      '<svg viewBox="0 0 ' + w + ' ' + h + '"><path d="' + area + '" fill="rgba(47,111,208,.10)"/>' +
+      '<path d="' + path + '" fill="none" stroke="#2f6fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      dots + '</svg><div class="xl">' + MONTHS.map(function(m){ return '<span>' + m + '</span>'; }).join('') + '</div></div>';
+  }
+  function viewDash(){
+    return side(0) + '<div class="main">' + topbar(D.menu[0], '<button class="btn" data-nav="1">목록 보기</button>') +
+      '<div class="body">' + kpis() +
+      '<div class="charts">' + D.kpis.map(lineChart).join('') + '</div>' +
+      '<div class="chart"><h4>최근 처리</h4>' + table(filtered().slice(0, 3)) + '</div></div></div>';
+  }
+  function viewGroup(menuIdx){
+    var gi = (D.group && D.group[String(menuIdx)]);
+    if(gi === undefined || gi >= D.cols.length){ gi = Math.min(menuIdx, D.cols.length - 1); }
+    var agg = {}, order = [];
+    state.rows.forEach(function(r){
+      var k = r[gi] === undefined ? '-' : r[gi];
+      if(!agg[k]){ agg[k] = {n: 0, sum: 0}; order.push(k); }
+      agg[k].n += 1;
+      if(D.amount >= 0){ agg[k].sum += numOf(r[D.amount]); }
+    });
+    var hasSum = D.amount >= 0;
+    var head = '<tr><th>' + esc(D.cols[gi]) + '</th><th>건수</th><th>' + (hasSum ? '합계' : '비고') + '</th></tr>';
+    var body = order.map(function(k){
+      var o = agg[k];
+      return '<tr data-g="' + esc(k) + '"><td>' + esc(k) + '</td><td>' + o.n + '건</td>' +
+        '<td class="r">' + (hasSum ? o.sum.toLocaleString() : '-') + '</td></tr>';
+    }).join('');
+    var tableHtml = '<table class="mt"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+    return side(menuIdx) + '<div class="main">' +
+      topbar(D.menu[menuIdx], '<button class="btn gh" data-nav="1">전체 목록</button>') +
+      '<div class="body">' + tableHtml +
+      '<div class="pager"><span>총 ' + order.length + '건</span><span>항목을 누르면 해당 건만 걸러 봅니다</span></div></div></div>';
   }
   function viewList(){
     var opts = statuses.map(function(s){ return '<option'+(s===state.status?' selected':'')+'>'+esc(s)+'</option>'; }).join('');
@@ -353,9 +404,10 @@ table.mt tr.hl td{background:#f0f6ff}
   }
 
   function render(){
-    var views = [viewDash, viewList, viewDetail, viewForm, viewSet];
-    app.innerHTML = views[state.screen]();
-    var paths = ['', '', '/detail', '/new', '/settings'];
+    var views = {0: viewDash, 1: viewList, 2: viewDetail, 3: viewForm, 4: viewSet};
+    var render_view = state.screen === 5 ? viewGroup : views[state.screen];
+    app.innerHTML = render_view(state.menuIdx);
+    var paths = ['', '', '/detail', '/new', '/settings', ''];
     urlBox.textContent = 'app.simpletech.kr/' + D.slug + paths[state.screen];
     bind();
   }
@@ -366,9 +418,13 @@ table.mt tr.hl td{background:#f0f6ff}
         var i = +el.dataset.nav;
         if(i === 0){ state.screen = SCR.DASH; }
         else if(i >= D.menu.length - 1){ state.screen = SCR.SET; }
-        else { state.screen = SCR.LIST; state.menuIdx = i; }
+        else if(i === 1){ state.screen = SCR.LIST; state.menuIdx = 1; }
+        else { state.screen = 5; state.menuIdx = i; }
         render();
       };
+    });
+    app.querySelectorAll('tr[data-g]').forEach(function(tr){
+      tr.onclick = function(){ state.q = tr.dataset.g; state.status = '전체'; state.menuIdx = 1; state.screen = SCR.LIST; render(); };
     });
     app.querySelectorAll('tr[data-row]').forEach(function(tr){
       tr.onclick = function(){ state.sel = +tr.dataset.row; state.screen = SCR.DETAIL; render(); };
