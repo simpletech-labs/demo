@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>자동차 딜러사 기업 홈페이지 구축 (대리점 안내·시승 상담 신청·SNS 연동) — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-07 14:04</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-14</span><span class="chip">예산의 92%</span></div>
+  <div class="titlerow"><h1>자동차 딜러사 기업 홈페이지 구축 (대리점 안내·시승 상담 신청·SNS 연동)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160025">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 5,000,000원 · 제안 23일 · <a href="https://project.wishket.com/project/160025/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">4,600,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">23<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">200,000<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 25% + 부가세)</div><div class="v">3,795,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-14</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">5,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">23일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160025/" target="_blank" rel="noopener">https://project.wishket.com/project/160025/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>4,600,000원</td></tr><tr><td>지원 기간</td><td>23일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>16일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>200,000원</td></tr><tr><td>클라이언트 예산</td><td>5,000,000원</td></tr><tr><td>예산 대비</td><td>92%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 25% (500만원 미만)</td><td>-1,150,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>3,450,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+345,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>3,795,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a><a href="#임의로-정한-값-승인-필요-">임의로 정한 값 (승인 필요)</a><a href="#축약-우선순위">축약 우선순위</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — 자동차 딜러사 기업 홈페이지 구축 (대리점 안내·시승 상담 신청·SNS 연동) (160025)</h1>
+<ul>
+<li>공고 본문 확인: 새로 설립한 자동차 판매 법인의 기업 홈페이지. 대리점 위치 확인, 시승·상담 신청, SNS 최신 글 자동 노출이 완료 조건.</li>
+<li>제안: <strong>4,600,000원 / 23일</strong> (예산의 92%)</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>4600000
+</code></pre>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>23
+</code></pre>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<p>&lt;프로젝트 진단&gt;<br />
+홈페이지에서 실제로 문의를 만드는 곳은 대리점 안내와 시승 신청 두 화면입니다. 나머지는 회사 소개와 공지로 채워집니다.</p>
+<p>대리점 안내는 지도와 목록이 같이 있어야 합니다. 지도만 있으면 가까운 지점을 찾기 어렵고, 목록만 있으면 위치 감각이 없습니다. 주소·전화·영업시간·주차 여부를 데이터로 두고 지도와 목록을 같은 데이터에서 그립니다. 지점이 늘어도 화면은 그대로입니다.</p>
+<p>시승 신청은 폼만 붙이면 문의가 새어 나갑니다. 접수 알림과 처리 상태가 없으면 신청이 메일함에 묻힙니다. 관리자 화면에 접수 목록과 상태를 두고, 신청자에게는 접수 확인 메일을 보냅니다.</p>
+<p>SNS는 임베드 위젯으로 붙입니다. 인스타그램이나 유튜브 최신 글을 홈에 노출하고, 위젯이 막히면 링크 카드로 대체합니다. API 승인에 기대지 않는 구성입니다.</p>
+<p>&lt;작업 범위&gt;<br />
+진행 범위는 화면 9개입니다. 메인, 회사 소개, 대리점 목록, 대리점 상세, 차량 라인업, 시승·상담 신청, 공지·보도, 채용, 관리자.</p>
+<p>기능은 대리점 데이터 관리(주소·좌표·전화·영업시간), 카카오맵 연동, 지점 검색, 시승 신청 접수와 상태 관리, 접수 알림 메일, SNS 피드, 게시판, 검색엔진 기본 설정(메타·사이트맵·robots)입니다.</p>
+<p>디자인은 시안 1안을 드립니다. 참고 사이트를 두 곳 지정해 주시면 그 톤에 맞춥니다. 2안 비교가 필요하면 일정과 금액을 따로 잡습니다.</p>
+<p>제외 범위는 차량 재고·견적 계산, 온라인 계약, 회원 로그인, 다국어, 촬영·이미지 제작, 로고 리뉴얼입니다.</p>
+<p>추가로 진행할 수 있는 과업은 차량 재고 연동, 영문 페이지, 채용 지원 접수, 블로그 기능입니다. 포함을 원하시면 일정과 투입 인력을 그에 맞춰 다시 짜서 함께 진행합니다.</p>
+<p>월 유지보수는 두 단계로 제안합니다. 라이트 월 200,000원에 화면 오류 복구와 월 4시간 수정을 포함합니다. 표준 월 350,000원에 월 10시간과 콘텐츠 등록 대행 20건을 포함합니다. 초과는 시간당 60,000원이고, 계약이 없어도 사이트는 그대로 운영됩니다.</p>
+<p>&lt;실행 플랜&gt;<br />
+D1–D3 참고 사이트 확인, 정보 구조, 메인 시안 1안.<br />
+D4–D9 퍼블리싱. 360·768·1280px 세 폭 기준, 공통 레이아웃.<br />
+D10–D13 대리점 데이터와 지도, 지점 검색.<br />
+D14–D17 시승 신청 폼, 관리자 접수 목록, 알림 메일.<br />
+D18–D20 SNS 피드, 공지·보도, 채용.<br />
+D21–D23 실기기 QA, 메타·사이트맵, 배포와 인수인계.</p>
+<p>총 공수 20일 / 23일 중 버퍼 3일입니다. 검수가 사흘 늦어지면 오픈도 같은 일수만큼 밀립니다.</p>
+<p>금액은 4,600,000원, 부가세 별도입니다. 공고 예산 5,000,000원에서 40만원 낮췄고, 그만큼 기간을 30일에서 23일로 줄였습니다. 화면 수를 12개에서 9개로 줄인 것도 같은 이유입니다.</p>
+<p>&lt;리스크와 대응&gt;<br />
+가장 먼저 확인할 것은 대리점 목록입니다. 지점 수와 주소·좌표가 정리되어 있으면 그대로 넣고, 없으면 3일을 주소 정리에 씁니다. 지점이 20개를 넘으면 목록에 페이지 나눔과 지역 필터를 넣습니다.</p>
+<p>도메인과 호스팅 권한도 초기에 필요합니다. 기존 도메인이 다른 업체에 잡혀 있으면 네임서버 이전에 하루가 더 듭니다.</p>
+<p>SNS 위젯은 계정 공개 범위에 따라 비어 보일 수 있습니다. 그 경우 최신 글 3건을 관리자에서 직접 등록하는 방식으로 대체합니다. API 승인 대기로 오픈이 밀리지 않게 하기 위한 구성입니다.</p>
+<p>&lt;기대 결과&gt;<br />
+방문자가 지역으로 지점을 찾고 그 자리에서 시승을 신청합니다. 신청은 관리자 목록에 상태와 함께 남습니다. 담당자는 전화하기 전에 누가 어느 지점을 골랐는지 압니다.</p>
+<p>지점이 늘어도 관리자에서 한 줄 추가하면 지도와 목록에 같이 나옵니다. 공지는 담당자가 직접 올립니다.</p>
+<p>&lt;확인이 필요한 질문&gt;<br />
+1. 대리점이 몇 개입니까. 주소와 좌표가 정리된 자료가 있습니까.<br />
+2. 참고할 다른 딜러사 홈페이지가 있습니까. 두 곳만 알려주시면 톤을 맞춥니다.<br />
+3. 시승 신청은 어느 지점으로 배분합니까. 지역 기준입니까, 담당자 지정입니까.<br />
+4. SNS는 인스타그램과 유튜브 중 어디를 홈에 노출합니까.<br />
+5. 도메인과 호스팅은 이미 계약되어 있습니까.</p>
+<hr />
+</section><section class="block" id="임의로-정한-값-승인-필요-"><h2>임의로 정한 값 (승인 필요)</h2>
+<ul>
+<li>지원가 4,600,000원 (예산 5,000,000원의 92%)</li>
+<li>기간 30일 → 23일 (일당 20만원 하한을 맞추기 위해 기간을 줄였습니다)</li>
+<li>화면 9개 상한, 디자인 시안 1안</li>
+<li>월 유지보수 라이트 20만원 / 표준 35만원, 초과 시간당 6만원</li>
+<li>제외: 재고·견적 계산, 회원 로그인, 다국어, 촬영</li>
+</ul>
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ol>
+<li>자를 수 있음: 유지보수 두 줄 → 한 줄</li>
+<li>자를 수 있음: 실행 플랜 세부 구간</li>
+<li>자를 수 있음: 기대 결과 둘째 문단</li>
+<li>자르지 않음: 프로젝트 진단 첫 3문장 / 제외 범위 / 확인 질문 5개 / 금액 문단</li>
+</ol></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
