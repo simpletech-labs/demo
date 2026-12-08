@@ -270,7 +270,7 @@ table.mt tr.hl td{background:#f0f6ff}
   .b2b .top .who{display:none}
 }
 
-.modewrap{display:flex;align-items:center;gap:10px;margin:26px auto 10px;background:#111A17;
+.modewrap{display:flex;align-items:center;gap:10px;margin:26px auto 10px;scroll-margin-top:16px;background:#111A17;
  padding:7px;border-radius:16px;width:max-content;box-shadow:0 10px 24px rgba(16,24,40,.16)}
 .modewrap .mlabel{font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
  color:#8FA39D;letter-spacing:.02em;padding:0 8px 0 10px}
@@ -711,8 +711,8 @@ table.mt tr.hl td{background:#f0f6ff}
         var admin=document.querySelector('.screens'), app=document.getElementById('appmode');
         if(admin){admin.style.display = m==='admin' ? '' : 'none';}
         if(app){app.style.display = m==='app' ? 'flex' : 'none';}
-        var target = (m==='app') ? app : admin;
-        if(target && target.scrollIntoView){target.scrollIntoView({block:'center',behavior:'smooth'});}
+        var bar2 = document.querySelector('.modewrap');
+        if(bar2 && bar2.scrollIntoView){bar2.scrollIntoView({block:'start',behavior:'smooth'});}
         var now=document.getElementById('mode-now');
         if(now){now.textContent = m==='app' ? '사용자 앱' : '관리자 웹';}
       });
