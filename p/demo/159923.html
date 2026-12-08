@@ -713,7 +713,9 @@ table.mt tr.hl td{background:#f0f6ff}
         if(app){app.style.display = m==='app' ? 'flex' : 'none';}
         requestAnimationFrame(function(){
           var bar2 = document.querySelector('.modewrap');
-          if(bar2 && bar2.scrollIntoView){bar2.scrollIntoView({block:'start'});}
+          if(!bar2){return;}
+          var y = bar2.getBoundingClientRect().top + window.pageYOffset - 16;
+          window.scrollTo(0, y > 0 ? y : 0);
         });
         var now=document.getElementById('mode-now');
         if(now){now.textContent = m==='app' ? '사용자 앱' : '관리자 웹';}
