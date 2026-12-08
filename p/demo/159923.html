@@ -270,53 +270,75 @@ table.mt tr.hl td{background:#f0f6ff}
   .b2b .top .who{display:none}
 }
 
-.modewrap{display:flex;justify-content:center;gap:8px;margin:18px 0 10px}
-.modewrap button{border:1px solid #d6dde7;background:#fff;color:#41505f;font:600 13px/1 -apple-system,system-ui,sans-serif;
- padding:10px 16px;border-radius:999px;cursor:pointer}
-.modewrap button.on{background:#12324f;color:#fff;border-color:#12324f}
-#appmode{display:none;justify-content:center;padding:6px 0 34px}
-.phone{width:372px;max-width:94vw;height:748px;background:#0f1115;border-radius:38px;padding:10px;
- box-shadow:0 26px 60px rgba(12,28,45,.30);position:relative}
-.screen{background:#f7f8fa;border-radius:30px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.pstat{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;
- font:600 11px/1 -apple-system,system-ui,sans-serif;color:#0f1115}
-.pnav{background:#fff;border-bottom:1px solid #e8ecf2;padding:12px 16px 10px}
-.pnav h4{margin:0;font:700 17px/1.25 -apple-system,system-ui,sans-serif;color:#12171d}
-.pnav p{margin:4px 0 0;font:400 11.5px/1.4 -apple-system,system-ui,sans-serif;color:#7b8794}
-.pbody{flex:1;overflow-y:auto;padding:14px 14px 18px}
+.modewrap{display:flex;justify-content:center;gap:4px;margin:22px auto 14px;
+ padding:4px;background:#EFEDE8;border-radius:999px;width:max-content}
+.modewrap button{border:0;background:transparent;color:#6E6D68;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ padding:10px 18px;border-radius:999px;cursor:pointer;letter-spacing:-.01em}
+.modewrap button.on{background:#FFFFFF;color:#16181A;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+#appmode{display:none;justify-content:center;padding:8px 0 40px}
+.phone{width:376px;max-width:94vw;height:760px;background:#0E0F10;border-radius:44px;padding:9px;
+ box-shadow:0 30px 70px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.10)}
+.screen{background:#F5F4F1;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pstat{height:30px;display:flex;align-items:center;justify-content:space-between;padding:7px 22px 0;
+ font:600 11px/1 -apple-system,system-ui,sans-serif;color:#16181A;letter-spacing:.02em}
+.pnav{background:#F5F4F1;padding:12px 20px 12px}
+.pnav .eyebrow{font:600 10.5px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.06em;text-transform:uppercase}
+.pnav h4{margin:8px 0 0;font:600 24px/1.22 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.02em}
+.pnav p{margin:6px 0 0;font:400 12.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.pbody{flex:1;overflow-y:auto;padding:4px 18px 22px;-webkit-overflow-scrolling:touch}
 .pbody::-webkit-scrollbar{width:0}
-.chiprow{display:flex;gap:6px;margin-bottom:12px}
-.chip{border:1px solid #dfe5ee;background:#fff;color:#5a6673;font:600 11px/1 -apple-system,system-ui,sans-serif;
- padding:7px 11px;border-radius:999px}
-.chip.on{background:#12324f;color:#fff;border-color:#12324f}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e4e9f0;border-radius:12px;
- padding:11px 12px;font:400 12.5px/1 -apple-system,system-ui,sans-serif;color:#98a2ad;margin-bottom:14px}
-.pcard{background:#fff;border:1px solid #e8ecf2;border-radius:16px;padding:13px;margin-bottom:10px}
-.pcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pcard h5{margin:0;font:700 13.5px/1.35 -apple-system,system-ui,sans-serif;color:#12171d}
-.pcard .sub{margin:5px 0 0;font:400 11.5px/1.5 -apple-system,system-ui,sans-serif;color:#7b8794}
-.pcard .tag{display:inline-block;margin-top:8px;font:600 10.5px/1 -apple-system,system-ui,sans-serif;color:#1265a8;
- background:#eaf3fb;border-radius:6px;padding:5px 7px}
-.price{font:700 13px/1 -apple-system,system-ui,sans-serif;color:#12171d;white-space:nowrap}
-.thumb{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#dbe7f3,#eef2f7);flex:0 0 auto}
-.tl{position:relative;padding-left:26px}
-.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#e2e8f0}
-.tli{position:relative;margin-bottom:12px}
-.tli:before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;
- background:#fff;border:2px solid #9fb6cc}
-.tli.fix:before{border-color:#1265a8;background:#1265a8}
-.tli .t{font:700 12.5px/1.3 -apple-system,system-ui,sans-serif;color:#12171d}
-.tli .d{font:400 11.5px/1.5 -apple-system,system-ui,sans-serif;color:#7b8794;margin-top:2px}
-.pbtn{display:block;width:100%;border:0;border-radius:12px;background:#12324f;color:#fff;
- font:700 13px/1 -apple-system,system-ui,sans-serif;padding:14px;margin-top:10px;cursor:pointer}
-.pbtn.gh{background:#fff;color:#12324f;border:1px solid #d6dde7}
-.ptab{display:flex;border-top:1px solid #e8ecf2;background:#fff;padding:8px 4px 12px}
-.ptab button{flex:1;border:0;background:none;font:600 10.5px/1.3 -apple-system,system-ui,sans-serif;color:#9aa5b1;cursor:pointer}
-.ptab button.on{color:#12324f}
-.ptab i{display:block;font-size:16px;font-style:normal;margin-bottom:3px}
-.toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#12171d;color:#fff;
- font:600 11.5px/1.3 -apple-system,system-ui,sans-serif;padding:9px 14px;border-radius:999px;opacity:0;
- transition:opacity .2s;pointer-events:none}
+.seg{display:flex;gap:2px;background:#EAE8E3;border-radius:11px;padding:3px;margin:0 0 16px}
+.seg button{flex:1;border:0;background:transparent;color:#6E6D68;font:600 11.5px/1 -apple-system,system-ui,sans-serif;
+ padding:9px 0;border-radius:9px;cursor:pointer;letter-spacing:-.01em}
+.seg button.on{background:#fff;color:#16181A;box-shadow:0 1px 2px rgba(16,24,40,.07)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EBE9E4;border-radius:14px;
+ padding:13px 14px;font:400 13px/1 -apple-system,system-ui,sans-serif;color:#9A9992;margin-bottom:16px}
+.hero{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #EBE9E4;margin-bottom:12px}
+.hero .art{height:130px;background:
+  radial-gradient(120px 90px at 22% 30%, #DCE7E2 0%, rgba(220,231,226,0) 70%),
+  radial-gradient(140px 110px at 78% 18%, #EAE4D6 0%, rgba(234,228,214,0) 70%),
+  linear-gradient(150deg,#F1EFEA,#E5E2DA)}
+.hero .txt{padding:15px 16px 16px}
+.hero h5{margin:0;font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.hero .meta{margin:6px 0 0;font:400 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.money{float:right;font:600 13px/1 -apple-system,system-ui,sans-serif;color:#16181A;font-variant-numeric:tabular-nums}
+.note{display:inline-block;margin-top:10px;font:500 11px/1 -apple-system,system-ui,sans-serif;color:#1F4B43;
+ background:#E7EFEC;border-radius:7px;padding:6px 8px;letter-spacing:-.01em}
+.item{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #EBE9E4;border-radius:16px;
+ padding:13px 14px;margin-bottom:9px}
+.item .sq{width:50px;height:50px;border-radius:13px;flex:0 0 auto;background:linear-gradient(140deg,#E7E4DC,#F2F0EA)}
+.item h5{margin:0;font:600 13.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.item .meta{margin:4px 0 0;font:400 11.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.sec{font:600 11px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.05em;text-transform:uppercase;margin:20px 0 10px}
+.tl{position:relative;padding-left:62px;margin-top:4px}
+.tl:before{content:"";position:absolute;left:46px;top:10px;bottom:14px;width:1px;background:#DDDAD3}
+.tli{position:relative;padding-bottom:18px}
+.tli .tm{position:absolute;left:-62px;top:0;width:38px;text-align:right;
+ font:600 11.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76;font-variant-numeric:tabular-nums}
+.tli:after{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;background:#C9C6BE}
+.tli .t{font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.tli .d{font:400 11.5px/1.55 -apple-system,system-ui,sans-serif;color:#7C7B76;margin-top:3px}
+.tli.fixed{background:#fff;border:1px solid #EBE9E4;border-radius:14px;padding:12px 13px;margin:0 0 18px -62px;padding-left:62px}
+.tli.fixed:after{background:#1F4B43;box-shadow:0 0 0 4px rgba(31,75,67,.10)}
+.pbtn{display:block;width:100%;border:0;border-radius:14px;background:#1F4B43;color:#fff;
+ font:600 13.5px/1 -apple-system,system-ui,sans-serif;padding:16px;margin-top:10px;cursor:pointer;letter-spacing:-.01em}
+.pbtn.gh{background:#fff;color:#16181A;border:1px solid #EBE9E4}
+.kv{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #EBE9E4;
+ font:400 12.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.kv b{font:600 13px/1.4 -apple-system,system-ui,sans-serif;color:#16181A}
+.bubble{max-width:86%;background:#fff;border:1px solid #EBE9E4;border-radius:16px 16px 16px 5px;padding:12px 14px;margin-bottom:9px}
+.bubble.me{margin-left:auto;background:#1F4B43;border-color:#1F4B43;border-radius:16px 16px 5px 16px}
+.bubble .k{font:500 11.5px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.bubble .t{margin:4px 0 0;font:600 13px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A}
+.bubble.me .k{color:#BFD5CE}.bubble.me .t{color:#fff}
+.ptab{display:flex;border-top:1px solid #EBE9E4;background:rgba(255,255,255,.94);padding:10px 6px 16px}
+.ptab button{flex:1;border:0;background:none;color:#A5A49E;cursor:pointer;display:flex;flex-direction:column;
+ align-items:center;gap:5px;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.ptab button.on{color:#1F4B43}
+.ptab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:#16181A;color:#fff;
+ font:500 11.5px/1.35 -apple-system,system-ui,sans-serif;padding:10px 15px;border-radius:999px;opacity:0;
+ transition:opacity .18s ease;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 </style></head><body>
 <header class="hdin"><div class="hwrap"><b>[심플테크]</b> 제안용 데모<span class="hnote">화면 예시 · 실제 서비스가 아닙니다</span></div></header>
@@ -580,67 +602,88 @@ table.mt tr.hl td{background:#f0f6ff}
 </script></section>
   <div class="modewrap"><button data-mode="admin" class="on">관리자 웹</button><button data-mode="app">사용자 앱</button></div>
 <div id="appmode"><div class="phone"><div class="screen">
-  <div class="pstat"><span>9:41</span><span>KT 5G ▮▮▮ 100%</span></div>
-  <div class="pnav"><h4 id="p-title">Hi, Emily</h4><p id="p-sub">Seoul · English · 2 bookings</p></div>
+  <div class="pstat"><span>9:41</span><span>5G</span></div>
+  <div class="pnav"><div class="eyebrow" id="p-eye">Seoul · English</div>
+    <h4 id="p-title">Good morning, Emily</h4><p id="p-sub">1 booking today · 2 AI suggestions</p></div>
   <div class="pbody" id="p-body"></div>
   <div class="ptab" id="p-tab">
-    <button data-t="home" class="on"><i>⌂</i>홈</button>
-    <button data-t="explore"><i>⌕</i>탐색</button>
-    <button data-t="plan"><i>◷</i>AI 일정</button>
-    <button data-t="book"><i>▤</i>예약</button>
-    <button data-t="talk"><i>◍</i>통역</button>
+    <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></button>
+    <button data-t="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>탐색</span></button>
+    <button data-t="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>일정</span></button>
+    <button data-t="book"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/></svg><span>예약</span></button>
+    <button data-t="talk"><svg viewBox="0 0 24 24"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3.2A2 2 0 0 1 4 15V8"/></svg><span>통역</span></button>
   </div>
   <div class="toast" id="p-toast"></div>
 </div></div></div>
 <script>
 (function(){
-  var B=document.getElementById('p-body'),T=document.getElementById('p-title'),S=document.getElementById('p-sub');
-  var toast=document.getElementById('p-toast');
-  function flash(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1600);}
+  var B=document.getElementById('p-body'),T=document.getElementById('p-title'),
+      S=document.getElementById('p-sub'),E=document.getElementById('p-eye'),
+      toast=document.getElementById('p-toast');
+  function flash(m){toast.textContent=m;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1700);}
+  function seg(items,on){return '<div class="seg">'+items.map(function(x,i){
+    return '<button class="'+(i===on?'on':'')+'">'+x+'</button>';}).join('')+'</div>';}
+  var SRC='<span class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9992" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>Clinics, wellness, tours</span>';
   var V={};
   V.home=function(){
-    T.textContent='Hi, Emily'; S.textContent='Seoul · English · 2 bookings';
-    return '<div class="chiprow"><span class="chip on">EN</span><span class="chip">KO</span><span class="chip">日本語</span><span class="chip">中文</span></div>'
-    +'<div class="search">⌕  clinics, wellness, tours</div>'
-    +'<div class="pcard"><div class="row"><div><h5>Dermatology consult · Gangnam</h5><p class="sub">Today 14:00 · English interpreter · confirmed</p></div><span class="price">USD 180</span></div><span class="tag">AI picked · near your hotel</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Wellness spa package</h5><p class="sub">2h · 1.2km · 4.8 (219 reviews)</p></div><span class="price">USD 96</span></div><span class="tag">Indoor · good for rainy afternoon</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Upcoming booking</h5><p class="sub">Plastic surgery consult · Thu 14:00 · deposit paid</p></div><div class="thumb"></div></div><span class="tag">Voucher ready · airport pickup requested</span></div>';
+    E.textContent='Seoul · English';
+    T.textContent='Good morning, Emily'; S.textContent='1 booking today · 2 AI suggestions';
+    return seg(['EN','한국어','日本語','中文'],0)+SRC
+    +'<div class="hero"><div class="art"></div><div class="txt"><span class="money">USD 180</span>'
+    +'<h5>Dermatology consult · Gangnam</h5><p class="meta">Today 14:00 · English interpreter · confirmed</p>'
+    +'<span class="note">Picked for you · 8 min from hotel</span></div></div>'
+    +'<div class="sec">Near you</div>'
+    +'<div class="item"><div class="sq"></div><div><h5>Wellness spa · Itaewon</h5>'
+    +'<p class="meta">2h · 1.2 km · indoor, suits rainy afternoon</p></div><span class="money">96</span></div>'
+    +'<div class="item"><div class="sq"></div><div><h5>Health screening · Seocho</h5>'
+    +'<p class="meta">Interpreter included · 4.6 (74)</p></div><span class="money">340</span></div>';
   };
   V.explore=function(){
-    T.textContent='Explore'; S.textContent='Clinics · Beauty · Wellness · Tours';
-    return '<div class="chiprow"><span class="chip on">All</span><span class="chip">Clinic</span><span class="chip">Beauty</span><span class="chip">Wellness</span><span class="chip">Tour</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Gangnam Skin Clinic</h5><p class="sub">Dermatology · English · 4.9 (312)</p></div><span class="price">from USD 120</span></div><span class="tag">Available today</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Wellness Spa · Itaewon</h5><p class="sub">Spa · Japanese · 4.7 (98)</p></div><span class="price">from USD 88</span></div><span class="tag">Quiet hours 10:00–12:00</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Health screening · Seocho</h5><p class="sub">Checkup · Chinese · 4.6 (74)</p></div><span class="price">from USD 340</span></div><span class="tag">Interpreter included</span></div>';
+    E.textContent='Explore'; T.textContent='Find care & experiences'; S.textContent='Verified partners only';
+    return seg(['All','Clinic','Beauty','Wellness','Tour'],0)+SRC
+    +'<div class="item"><div class="sq"></div><div><h5>Gangnam Skin Clinic</h5>'
+    +'<p class="meta">Dermatology · English · 4.9 (312)</p></div><span class="money">120</span></div>'
+    +'<div class="item"><div class="sq"></div><div><h5>Wellness Spa · Itaewon</h5>'
+    +'<p class="meta">Quiet hours 10-12 · Japanese · 4.7 (98)</p></div><span class="money">88</span></div>'
+    +'<div class="item"><div class="sq"></div><div><h5>Health screening · Seocho</h5>'
+    +'<p class="meta">Checkup · Chinese · 4.6 (74)</p></div><span class="money">340</span></div>'
+    +'<button class="pbtn gh" onclick="__sheet()">Filter by language and distance</button>';
   };
   V.plan=function(){
-    T.textContent='AI itinerary'; S.textContent='Thu 12.04 · fixed consult 14:00';
+    E.textContent='Thu 12.04 · rain 80%'; T.textContent='Your day, adjusted'; S.textContent='Fixed consult 14:00 kept';
     return '<div class="tl">'
-    +'<div class="tli"><div class="t">09:30 Hotel departure</div><div class="d">Subway 20 min · walking 380m</div></div>'
-    +'<div class="tli"><div class="t">10:00 Indoor beauty experience</div><div class="d">Near hotel · 90 min · USD 42 · rainy-day option</div></div>'
-    +'<div class="tli"><div class="t">12:30 Lunch · Gwangjang</div><div class="d">Market menu with menu translation</div></div>'
-    +'<div class="tli fix"><div class="t">14:00 Clinic consultation (fixed)</div><div class="d">Do not move · interpreter assigned · 40 min</div></div>'
-    +'<div class="tli"><div class="t">16:30 Rest at hotel</div><div class="d">Following clinic guidance</div></div>'
-    +'</div><button class="pbtn" onclick="__plan()">Re-plan around rain</button>'
-    +'<button class="pbtn gh" onclick="__plan2()">Keep bookings, change only tours</button>';
+    +'<div class="tli"><span class="tm">09:30</span><div class="t">Leave hotel</div><div class="d">Subway 20 min · walk 380 m</div></div>'
+    +'<div class="tli"><span class="tm">10:00</span><div class="t">Indoor beauty experience</div><div class="d">Near hotel · 90 min · USD 42</div></div>'
+    +'<div class="tli"><span class="tm">12:30</span><div class="t">Lunch · Gwangjang</div><div class="d">Menu translation available</div></div>'
+    +'<div class="tli fixed"><span class="tm">14:00</span><div class="t">Clinic consultation</div><div class="d">Fixed · interpreter assigned · do not move</div></div>'
+    +'<div class="tli"><span class="tm">16:30</span><div class="t">Rest at hotel</div><div class="d">Per clinic guidance</div></div>'
+    +'</div><button class="pbtn" onclick="__replan()">Re-plan around rain</button>'
+    +'<button class="pbtn gh" onclick="__keep()">Keep booking, change tours only</button>';
   };
   V.book=function(){
-    T.textContent='Booking'; S.textContent='Global card · USD settlement';
-    return '<div class="pcard"><div class="row"><div><h5>Plastic surgery consult</h5><p class="sub">Thu 14:00 · English · 40 min</p></div><span class="price">USD 180</span></div><span class="tag">Deposit USD 30 · refundable until 24h before</span></div>'
-    +'<div class="pcard"><div class="row"><div><h5>Payment</h5><p class="sub">Visa ·· 4242 · issuing country US</p></div><span class="price">USD 30</span></div><span class="tag" id="pay-state">Authorization pending</span></div>'
-    +'<button class="pbtn" onclick="__pay()">Pay deposit &amp; confirm</button>'
-    +'<button class="pbtn gh" onclick="flash(\'Partial refund path tested · 3–5 business days\')">Request refund</button>';
+    E.textContent='Booking'; T.textContent='Confirm deposit'; S.textContent='Global card · USD';
+    return '<div class="hero"><div class="txt" style="padding-top:16px"><span class="money">USD 180</span>'
+    +'<h5>Plastic surgery consult</h5><p class="meta">Thu 14:00 · English · 40 min</p></div></div>'
+    +'<div class="kv"><span>Deposit (30%)</span><b>USD 30</b></div>'
+    +'<div class="kv"><span>Refund window</span><b>Until 24h before</b></div>'
+    +'<div class="kv"><span>Card</span><b>Visa ·· 4242 · US</b></div>'
+    +'<div class="kv"><span>Status</span><b id="pay-state">Authorization pending</b></div>'
+    +'<button class="pbtn" onclick="__pay()">Pay deposit and confirm</button>'
+    +'<button class="pbtn gh" onclick="flash(\'Partial refund requested · 3-5 business days\')">Request refund</button>';
   };
   V.talk=function(){
-    T.textContent='Interpreter'; S.textContent='Korean → English · clinic reception';
-    return '<div class="pcard"><h5>“예약 확인하고 싶어요”</h5><p class="sub">I would like to check my appointment.</p><span class="tag">Speech → translate → speech</span></div>'
-    +'<div class="pcard"><h5>“알레르기는 없어요”</h5><p class="sub">I have no allergies.</p><span class="tag">Saved phrase</span></div>'
-    +'<button class="pbtn" onclick="flash(\'Listening…\')">Hold to speak</button>'
-    +'<button class="pbtn gh" onclick="flash(\'Camera menu translation opened\')">Translate a menu photo</button>';
+    E.textContent='Interpreter'; T.textContent='At the reception'; S.textContent='Korean to English';
+    return '<div class="bubble me"><div class="k">한국어 · 말하는 중</div><p class="t">예약 확인하고 싶어요</p></div>'
+    +'<div class="bubble"><div class="k">English</div><p class="t">I would like to check my appointment.</p></div>'
+    +'<div class="bubble"><div class="k">English</div><p class="t">I have no allergies.</p></div>'
+    +'<div class="bubble me"><div class="k">한국어</div><p class="t">알레르기는 없어요</p></div>'
+    +'<button class="pbtn" onclick="flash(\'Listening · speak now\')">Hold to speak</button>'
+    +'<button class="pbtn gh" onclick="flash(\'Menu photo translated\')">Translate a menu photo</button>';
   };
-  window.__plan=function(){flash('Rain detected · indoor options moved earlier');};
-  window.__plan2=function(){flash('Bookings kept · tours rescheduled only');};
+  window.__replan=function(){flash('Rain 80% · indoor moved to 10:00');};
+  window.__keep=function(){flash('Booking kept · tours only');};
   window.__pay=function(){document.getElementById('pay-state').textContent='Approved · booking confirmed';flash('Paid USD 30 · confirmed');};
+  window.__sheet=function(){flash('Language English · within 2 km');};
   window.flash=flash;
   function go(k){
     B.innerHTML=V[k]();
