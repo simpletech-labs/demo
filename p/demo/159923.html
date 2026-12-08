@@ -358,7 +358,7 @@ table.mt tr.hl td{background:#f0f6ff}
   function side(active){
     return '<aside class="side"><div class="brand">'+esc(D.brand)+'<span>심플테크 · 관리자</span></div>'+
       D.menu.map(function(m,i){ return '<a data-nav="'+i+'" class="'+(i===active?'on':'')+'">'+esc(m)+'</a>'; }).join('')+
-      '<div class="me">이보미 · 관리자</div></aside>';
+      '<div class="me">관리자</div></aside>';
   }
   function topbar(title, extra){
     return '<div class="top"><h3>'+esc(title)+'</h3><div class="sp"></div>'+
