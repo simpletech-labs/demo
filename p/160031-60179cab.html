@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>초중고 수학 마이크로러닝 앱 MVP 개발 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-08 15:04</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-21</span><span class="chip">예산의 85%</span></div>
+  <div class="titlerow"><h1>초중고 수학 마이크로러닝 앱 MVP 개발</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160031">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 15,000,000원 · 제안 60일 · <a href="https://project.wishket.com/project/160031/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">12,800,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">60<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">213,333<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">11,264,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-21</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">15,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">60일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160031/" target="_blank" rel="noopener">https://project.wishket.com/project/160031/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>12,800,000원</td></tr><tr><td>지원 기간</td><td>60일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>42일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>213,333원</td></tr><tr><td>클라이언트 예산</td><td>15,000,000원</td></tr><tr><td>예산 대비</td><td>85%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-2,560,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>10,240,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+1,024,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>11,264,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#금액-근거">금액 근거</a><a href="#금액-정산-사업자-파트너-기준-">금액·정산 (사업자 파트너 기준)</a><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-본문-">지원 내용 (본문)</a><a href="#임의로-정한-값-승인-필요-">임의로 정한 값 (승인 필요)</a><a href="#축약-우선순위">축약 우선순위</a><a href="#관련-업무-경험-외주-실적-아님-직장-수행-업무-">관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</a></div>
+  <section class="block"><h1>위시켓 지원서 초안 — 초중고 수학 마이크로러닝 앱 MVP 개발 (160031)</h1>
+<ul>
+<li>클라이언트 위치: 경상북도 구미시 / 지원자 74명</li>
+<li>제안: 12,800,000원 / 60일</li>
+</ul>
+</section><section class="block" id="금액-근거"><h2>금액 근거</h2>
+<ul>
+<li>우리 지원가 12,800,000원. 예산의 85%입니다.</li>
+<li>공수 60일 기준 213,333원/MD. 학생 앱·반응형 웹·관리자 페이지를 1인이 만드는 기준입니다.</li>
+<li>과업 배분: 문항 DB와 엑셀 업로드 250만 / 학습 흐름·3단계 채점 520만 / 학습 세트 자동 배치 180만 / 보고서 180만 / 관리자 페이지 150만.</li>
+<li>앱은 웹 자산을 그대로 감싸는 방식이라 iOS·Android 두 벌을 만들지 않습니다. 그만큼을 채점과 보고서에 넣었습니다.</li>
+</ul>
+</section><section class="block" id="금액-정산-사업자-파트너-기준-"><h2>금액·정산 (사업자 파트너 기준)</h2>
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>12800000
+</code></pre>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>60
+</code></pre>
+</section><section class="block" id="지원-내용-본문-"><h2>지원 내용 (본문)</h2>
+<pre><code><span class="q">Q1 MathJax 기반 수식 렌더링이나 수학 문제풀이·학습관리 앱을 실제 구축한 경험이 있으신가요?
+수학 문제풀이 앱과 LMS를 만든 경험은 없습니다. 교육 도메인은 키즈노트에서 스마트 알림장 PC웹과 원 홈페이지 템플릿을 개발·운영했고, 공지·투표·설문, 다국어, PDF 생성(투약의뢰서)을 맡았습니다. 학부모가 매주 받아 보는 화면과 반복 발송을 다뤄 본 경험이 이번 보고서 설계에 직접 쓸모가 있습니다.
+MathJax는 라이브러리 도입 문제라 위험을 낮게 봅니다. 다만 단답 채점과 수식 표시가 만나는 지점, 예컨대 분수·근호·유리수 표기가 기기마다 다르게 보이는 문제는 착수 첫 주에 실제 문항 1,300개로 먼저 확인합니다.
+
+<span class="q">Q2 정부지원사업 시제품 제작 과제를 수행하고 세금계산서·증빙 정산을 진행한 경험이 있으신가요?
+지원사업 과제를 수행한 경험은 없습니다. 화면설계서, 기능명세서, 결과보고서는 직장에서 계속 작성해 왔고, 정산 증빙은 사업자 세금계산서로 처리할 수 있습니다. 발주처 정산 양식이 따로 있으면 착수 때 받아 산출물 목차를 그 형식에 맞춰 처음부터 쌓겠습니다.
+
+<span class="sh">&lt;프로젝트 진단&gt;
+공고의 완료 조건이 한 문장으로 정리되어 있습니다. 영상 직후 화면 터치 한 번으로 오늘의 문제로 넘어가고, 세 단계를 거쳐 채점과 다음 배치까지 끊기지 않아야 합니다. 여기서 갈리는 지점은 앱 화면이 아니라 1·2단계 채점 방식입니다.
+단답과 수식 입력을 자동 채점하면 동치 표기, 단위, 공백, 전각 문자 때문에 맞는 답이 오답으로 처리됩니다. 오탐이 한 번 나면 학부모 문의로 바로 이어집니다. 채점 규칙을 문항 단위 데이터로 두고, 허용 답안 집합을 운영자가 관리자 페이지에서 직접 넣게 만들어야 합니다.
+다음은 콘텐츠 공급입니다. 중1 1,300문항은 준비되어 있지만 학년이 늘면 업로드와 검수가 먼저 막힙니다. 25문항 단위 일괄 업로드와 미리보기 검수를 관리자 페이지에 넣습니다.
+마지막은 확장입니다. 1차에서 결제와 필기 인식을 넣으면 매일 쓰는 흐름이 늦어집니다. 등급 구조와 풀이 데이터는 남기고 기능은 뺍니다.
+
+<span class="sh">&lt;기술 선택과 이유&gt;
+학생 앱은 웹으로 만들고 Capacitor로 감싸 Android·iOS에 올립니다. Flutter와 React Native를 업무에서 써 본 적이 없고, MathJax가 WebView에서 가장 안정적으로 돕니다. 문항과 채점 규칙을 서버에서 내려주므로 앱을 다시 심사하지 않고 문항을 고칠 수 있습니다. 관리자 페이지와 반응형 웹은 Django로 같은 코드베이스에서 만듭니다. 문항 DB, 채점, 보고서 집계가 모두 서버에 있으니 한 언어로 묶는 편이 60일에 맞습니다.
+MathJax는 3 버전, SVG 출력으로 고정합니다. 인쇄와 화면이 같은 모양으로 나오고, 폰트 로딩이 늦어도 수식이 깨지지 않습니다.
+
+<span class="sh">&lt;1·2단계 입력 방식 추천&gt;
+1단계 핵심 수치는 숫자 키패드 단답형을 권합니다. 단위는 버튼으로 고르게 하고, 소수점 자릿수는 문항마다 정해 둡니다. 2단계 기본 공식은 보기 선택과 빈칸 채우기를 섞는 쪽을 권합니다. 식 전체를 손으로 입력하게 하면 표기 차이로 오탐이 쏟아지고, 60일 안에 예외 처리를 다 못 합니다.
+자동 채점은 두 단계로 합니다. 입력값을 정규화해 공백·전각·단위를 제거하고, 문항에 등록된 허용 답안 집합과 비교합니다. 수치는 허용 오차를 문항 단위로 둡니다. 1·2단계를 거쳤는지는 제출 이벤트를 단계별로 저장해 판정하고, 그 값을 풀이 성실도로 씁니다.
+
+<span class="sh">&lt;DB 설계 — 구독과 필기 인식 확장&gt;
+문항을 문항·보기·정답규칙·태그 네 테이블로 나눕니다. 정답규칙은 유형과 허용값을 JSON으로 두어 표기 예외를 데이터로 늘립니다.
+풀이는 세션-문항-단계 3층으로 저장합니다. 단계 행에 입력값, 판정, 소요 시간을 남기면 나중에 필기 인식이 들어와도 단계 행에 좌표·이미지 경로만 추가하면 됩니다. 테이블을 다시 짜지 않습니다.
+회원은 등급 컬럼과 구독 이력 테이블을 지금 만들어 두고 결제는 비웁니다. 정기결제를 붙일 때 이력 테이블에 결제 키만 더합니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+D1~D10 문항 DB, 엑셀 업로드와 미리보기, MathJax 렌더링 검증. D11~D25 학습 흐름과 3단계 입력·채점. D26~D38 세트 자동 배치와 주말 워크시트. D39~D48 주간·월간 보고서와 학부모 링크. D49~D56 앱 래핑, iOS·Android 빌드, 관리자 마무리. D57~D60 통합 테스트, 정산 산출물 정리.
+총 공수 57일, 버퍼 3일입니다. 1인 풀타임 기준입니다. 문항 1,300개 업로드 검수는 운영자와 나눠 진행합니다.
+
+<span class="sh">&lt;리스크와 대응&gt;
+가장 먼저 볼 것은 문항 데이터의 형식입니다. 1,300문항이 어떤 양식으로 있는지에 따라 업로드 기능 공수가 두 배 차이납니다. 착수 전에 샘플 50문항을 받아 확인합니다.
+수식 표시는 기기별로 다르게 깨질 수 있습니다. 3개 기기에서 실제 화면을 확인하고, 실패하면 MathJax 대신 서버에서 SVG로 미리 렌더링하는 방식으로 바꿉니다.
+앱스토어 심사가 일정에 끼어 있습니다. Android는 D49, iOS는 D50에 첫 빌드를 올려 심사 대기 시간을 확보합니다. 반려되면 웹 버전으로 먼저 오픈하고 앱은 뒤에 붙입니다.
+공고가 금액보다 산출물 완성도를 1순위로 둡니다. 범위를 늘리는 요청이 오면 일정과 금액을 다시 제시하고, 임의로 흡수하지 않습니다.
+
+<span class="sh">&lt;기대 결과&gt;
+학생은 영상을 본 뒤 터치 한 번으로 문제로 넘어가고, 세 단계를 마치면 그 자리에서 채점 결과와 다음 세트를 받습니다. 학부모는 링크 하나로 주간 출석과 학습 보고서를 봅니다. 운영자는 엑셀 25문항 단위로 올리고 태그만 손보면 다음 학년을 열 수 있습니다.
+인수인계 시점에 화면설계서, 기능명세서, 개발 결과보고서, 문항 업로드 양식, 배포 빌드가 남습니다.
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 중1 1,300문항의 원본 양식은 무엇인가요. 엑셀인지 JSON인지에 따라 업로드 기능 공수가 갈립니다.
+2. 영상은 유튜브 쇼츠 임베드로 확정인가요. 자체 호스팅이면 앱 심사와 재생 정책이 달라집니다.
+3. 학부모 보고서 발송은 알림톡인가요, 문자인가요. 알림톡은 발신 프로필 심사가 필요합니다.
+4. 1·2단계 보기 선택을 쓰면 문항별 보기를 누가 만드나요. 기존 문항에 보기가 없으면 제작 공수가 추가됩니다.
+5. 지원사업 정산 양식과 제출 기한을 알려주시면 산출물 목차를 그에 맞춰 잡겠습니다.
+</code></pre>
+</section><section class="block" id="임의로-정한-값-승인-필요-"><h2>임의로 정한 값 (승인 필요)</h2>
+<ul>
+<li>지원가 12,800,000원(예산 85%), 기간 60일, 버퍼 3일</li>
+<li>앱은 웹 자산을 Capacitor로 감싸는 방식(Flutter·React Native 제외)</li>
+<li>2단계 입력은 보기 선택과 빈칸 채우기 혼합으로 제안</li>
+<li>무상 하자보수 2개월, 이후 월 유지보수 60만원(월 8시간)</li>
+</ul>
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ol>
+<li>Q1·Q2 답변의 부연 문장을 줄입니다.</li>
+<li>기술 선택 이유의 라이브러리 설명을 줄입니다.</li>
+<li>자르지 않을 곳: 1·2단계 입력 추천과 채점 방식, DB 확장 설계, 실행 플랜, 확인 질문.</li>
+</ol>
+</section><section class="block" id="관련-업무-경험-외주-실적-아님-직장-수행-업무-"><h2>관련 업무 경험 (외주 실적 아님 — 직장 수행 업무)</h2>
+<ul>
+<li>교육·학부모 화면: 키즈노트에서 스마트 알림장 PC웹을 개편하고 공지·투표·설문, 비공개 처리, 다국어, PDF 생성을 개발했습니다. 학부모가 반복해서 받아 보는 화면을 다뤘습니다.</li>
+<li>콘텐츠 관리 화면: 원 홈페이지 템플릿 서비스에서 공지·앨범·일정표 연동 구조를 만들었습니다. 문항·차시 단위 등록 화면과 같은 결입니다.</li>
+<li>모바일: Cordova 기반 태블릿 앱과 앱-웹 연동 WebView 페이지를 개발했습니다. 이번 Capacitor 구성과 같은 방식입니다.</li>
+<li>채점·집계: 경매 서비스에서 상태 전이와 집계 화면을, 정산 영역에서 월별 배치 집계를 운영했습니다. 문항별 채점 결과를 세트 배치로 넘기는 구조에 같은 방식을 씁니다.</li>
+<li>수학 문제풀이 앱과 MathJax 운영 경험은 없습니다. 위 Q1에 그대로 적었습니다.</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
