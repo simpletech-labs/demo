@@ -711,8 +711,10 @@ table.mt tr.hl td{background:#f0f6ff}
         var admin=document.querySelector('.screens'), app=document.getElementById('appmode');
         if(admin){admin.style.display = m==='admin' ? '' : 'none';}
         if(app){app.style.display = m==='app' ? 'flex' : 'none';}
-        var bar2 = document.querySelector('.modewrap');
-        if(bar2 && bar2.scrollIntoView){bar2.scrollIntoView({block:'start',behavior:'smooth'});}
+        requestAnimationFrame(function(){
+          var bar2 = document.querySelector('.modewrap');
+          if(bar2 && bar2.scrollIntoView){bar2.scrollIntoView({block:'start'});}
+        });
         var now=document.getElementById('mode-now');
         if(now){now.textContent = m==='app' ? '사용자 앱' : '관리자 웹';}
       });
