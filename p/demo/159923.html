@@ -270,11 +270,17 @@ table.mt tr.hl td{background:#f0f6ff}
   .b2b .top .who{display:none}
 }
 
-.modewrap{display:flex;justify-content:center;gap:4px;margin:22px auto 14px;
- padding:4px;background:#EFEDE8;border-radius:999px;width:max-content}
-.modewrap button{border:0;background:transparent;color:#6E6D68;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
- padding:10px 18px;border-radius:999px;cursor:pointer;letter-spacing:-.01em}
-.modewrap button.on{background:#FFFFFF;color:#16181A;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.modewrap{display:flex;align-items:center;gap:10px;margin:26px auto 6px;background:#111A17;
+ padding:7px;border-radius:16px;width:max-content;box-shadow:0 10px 24px rgba(16,24,40,.16)}
+.modewrap .mlabel{font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ color:#8FA39D;letter-spacing:.02em;padding:0 8px 0 10px}
+.modewrap button{border:0;background:transparent;color:#B9C7C2;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ padding:11px 18px;border-radius:11px;cursor:pointer;letter-spacing:-.01em;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.modewrap button small{font:500 10.5px/1.2 -apple-system,system-ui,sans-serif;color:#7C8E89;letter-spacing:0}
+.modewrap button.on{background:#F5F4F1;color:#111A17}
+.modewrap button.on small{color:#5C6B66}
+.modehint{text-align:center;font:500 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76;margin:0 0 18px}
+.modehint b{color:#16181A;font-weight:600}
 #appmode{display:none;justify-content:center;padding:8px 0 40px}
 .phone{width:376px;max-width:94vw;height:760px;background:#0E0F10;border-radius:44px;padding:9px;
  box-shadow:0 30px 70px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.10)}
@@ -600,7 +606,7 @@ table.mt tr.hl td{background:#f0f6ff}
   render();
 })();
 </script></section>
-  <div class="modewrap"><button data-mode="admin" class="on">관리자 웹</button><button data-mode="app">사용자 앱</button></div>
+  <div class="modewrap"><span class="mlabel">화면 보기</span><button data-mode="admin" class="on">관리자 웹<small>운영 콘솔 · 데스크톱</small></button><button data-mode="app">사용자 앱<small>iOS · Android</small></button></div><p class="modehint">위에서 <b>관리자 웹</b>과 <b>사용자 앱</b>을 전환할 수 있습니다. 지금 보이는 화면은 <b id="mode-now">관리자 웹</b>입니다.</p>
 <div id="appmode"><div class="phone"><div class="screen">
   <div class="pstat"><span>9:41</span><span>5G</span></div>
   <div class="pnav"><div class="eyebrow" id="p-eye">Seoul · English</div>
@@ -704,6 +710,8 @@ table.mt tr.hl td{background:#f0f6ff}
         var admin=document.querySelector('.screens'), app=document.getElementById('appmode');
         if(admin){admin.style.display = m==='admin' ? '' : 'none';}
         if(app){app.style.display = m==='app' ? 'flex' : 'none';}
+        var now=document.getElementById('mode-now');
+        if(now){now.textContent = m==='app' ? '사용자 앱' : '관리자 웹';}
       });
     }
   }
