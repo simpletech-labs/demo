@@ -174,6 +174,16 @@ table.mt tr.hl td{background:#f0f6ff}
   table.mt td:before{content:attr(data-l);color:#8b95a1;font-size:10.5px;font-weight:700;text-align:left}
   .pager .pg u:nth-child(n+4){display:none}
 }
+.usview{margin:18px 0 6px;border:1px solid #e3e7ee;border-radius:14px;overflow:hidden;background:#0d1117}
+.usimg{position:relative;display:block;line-height:0}
+.usimg img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.05)}
+.usimg .box{position:absolute;border:2px solid #35d07f;border-radius:4px}
+.usimg .b1{left:30%;top:22%;width:26%;height:38%}
+.usimg .b2{left:62%;top:40%;width:16%;height:22%;border-color:#4da3ff}
+.usimg .tag{position:absolute;left:30%;top:calc(22% - 26px);background:#35d07f;color:#06240f;font:600 12px/1 sans-serif;padding:6px 9px;border-radius:6px}
+.usimg .tag2{position:absolute;left:62%;top:calc(40% - 26px);background:#4da3ff;color:#04182c;font:600 12px/1 sans-serif;padding:6px 9px;border-radius:6px}
+.usfig{background:#fff;padding:10px 14px;font-size:12px;color:#6b7280;border-top:1px solid #e3e7ee;line-height:1.6}
+.usfig b{color:#111}
 
 .b2b{background:#0e1620;border-radius:18px;padding:18px 18px 20px;margin-bottom:16px}
 .b2b .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -259,6 +269,83 @@ table.mt tr.hl td{background:#f0f6ff}
   .b2b .sum{flex-wrap:wrap;justify-content:space-between}
   .b2b .top .who{display:none}
 }
+
+.modewrap{display:flex;align-items:center;gap:10px;margin:26px auto 10px;scroll-margin-top:16px;background:#111A17;
+ padding:7px;border-radius:16px;width:max-content;box-shadow:0 10px 24px rgba(16,24,40,.16)}
+.modewrap .mlabel{font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ color:#8FA39D;letter-spacing:.02em;padding:0 8px 0 10px}
+.modewrap button{border:0;background:transparent;color:#B9C7C2;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ padding:11px 18px;border-radius:11px;cursor:pointer;letter-spacing:-.01em;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.modewrap button small{font:500 10.5px/1.2 -apple-system,system-ui,sans-serif;color:#7C8E89;letter-spacing:0}
+.modewrap button.on{background:#F5F4F1;color:#111A17}
+.modewrap button.on small{color:#5C6B66}
+.modehint{text-align:center;font:500 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76;margin:0 0 18px}
+.modehint b{color:#16181A;font-weight:600}
+#appmode{display:none;justify-content:center;padding:8px 0 40px}
+.phone{width:376px;max-width:94vw;height:760px;background:#0E0F10;border-radius:44px;padding:9px;
+ box-shadow:0 30px 70px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.10)}
+.screen{background:#F5F4F1;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pstat{height:30px;display:flex;align-items:center;justify-content:space-between;padding:7px 22px 0;
+ font:600 11px/1 -apple-system,system-ui,sans-serif;color:#16181A;letter-spacing:.02em}
+.pnav{background:#F5F4F1;padding:12px 20px 12px}
+.pnav .eyebrow{font:600 10.5px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.06em;text-transform:uppercase}
+.pnav h4{margin:8px 0 0;font:600 24px/1.22 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.02em}
+.pnav p{margin:6px 0 0;font:400 12.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.pbody{flex:1;overflow-y:auto;padding:4px 18px 22px;-webkit-overflow-scrolling:touch}
+.pbody::-webkit-scrollbar{width:0}
+.seg{display:flex;gap:2px;background:#EAE8E3;border-radius:11px;padding:3px;margin:0 0 16px}
+.seg button{flex:1;border:0;background:transparent;color:#6E6D68;font:600 11.5px/1 -apple-system,system-ui,sans-serif;
+ padding:9px 0;border-radius:9px;cursor:pointer;letter-spacing:-.01em}
+.seg button.on{background:#fff;color:#16181A;box-shadow:0 1px 2px rgba(16,24,40,.07)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EBE9E4;border-radius:14px;
+ padding:13px 14px;font:400 13px/1 -apple-system,system-ui,sans-serif;color:#9A9992;margin-bottom:16px}
+.hero{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #EBE9E4;margin-bottom:12px}
+.hero .art{height:130px;background:
+  radial-gradient(120px 90px at 22% 30%, #DCE7E2 0%, rgba(220,231,226,0) 70%),
+  radial-gradient(140px 110px at 78% 18%, #EAE4D6 0%, rgba(234,228,214,0) 70%),
+  linear-gradient(150deg,#F1EFEA,#E5E2DA)}
+.hero .txt{padding:15px 16px 16px}
+.hero h5{margin:0;font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.hero .meta{margin:6px 0 0;font:400 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.money{float:right;font:600 13px/1 -apple-system,system-ui,sans-serif;color:#16181A;font-variant-numeric:tabular-nums}
+.note{display:inline-block;margin-top:10px;font:500 11px/1 -apple-system,system-ui,sans-serif;color:#1F4B43;
+ background:#E7EFEC;border-radius:7px;padding:6px 8px;letter-spacing:-.01em}
+.item{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #EBE9E4;border-radius:16px;
+ padding:13px 14px;margin-bottom:9px}
+.item .sq{width:50px;height:50px;border-radius:13px;flex:0 0 auto;background:linear-gradient(140deg,#E7E4DC,#F2F0EA)}
+.item h5{margin:0;font:600 13.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.item .meta{margin:4px 0 0;font:400 11.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.sec{font:600 11px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.05em;text-transform:uppercase;margin:20px 0 10px}
+.tl{position:relative;padding-left:62px;margin-top:4px}
+.tl:before{content:"";position:absolute;left:46px;top:10px;bottom:14px;width:1px;background:#DDDAD3}
+.tli{position:relative;padding-bottom:18px}
+.tli .tm{position:absolute;left:-62px;top:0;width:38px;text-align:right;
+ font:600 11.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76;font-variant-numeric:tabular-nums}
+.tli:after{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;background:#C9C6BE}
+.tli .t{font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.tli .d{font:400 11.5px/1.55 -apple-system,system-ui,sans-serif;color:#7C7B76;margin-top:3px}
+.tli.fixed{background:#fff;border:1px solid #EBE9E4;border-radius:14px;padding:12px 13px;margin:0 0 18px -62px;padding-left:62px}
+.tli.fixed:after{background:#1F4B43;box-shadow:0 0 0 4px rgba(31,75,67,.10)}
+.pbtn{display:block;width:100%;border:0;border-radius:14px;background:#1F4B43;color:#fff;
+ font:600 13.5px/1 -apple-system,system-ui,sans-serif;padding:16px;margin-top:10px;cursor:pointer;letter-spacing:-.01em}
+.pbtn.gh{background:#fff;color:#16181A;border:1px solid #EBE9E4}
+.kv{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #EBE9E4;
+ font:400 12.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.kv b{font:600 13px/1.4 -apple-system,system-ui,sans-serif;color:#16181A}
+.bubble{max-width:86%;background:#fff;border:1px solid #EBE9E4;border-radius:16px 16px 16px 5px;padding:12px 14px;margin-bottom:9px}
+.bubble.me{margin-left:auto;background:#1F4B43;border-color:#1F4B43;border-radius:16px 16px 5px 16px}
+.bubble .k{font:500 11.5px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.bubble .t{margin:4px 0 0;font:600 13px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A}
+.bubble.me .k{color:#BFD5CE}.bubble.me .t{color:#fff}
+.ptab{display:flex;border-top:1px solid #EBE9E4;background:rgba(255,255,255,.94);padding:10px 6px 16px}
+.ptab button{flex:1;border:0;background:none;color:#A5A49E;cursor:pointer;display:flex;flex-direction:column;
+ align-items:center;gap:5px;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.ptab button.on{color:#1F4B43}
+.ptab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:#16181A;color:#fff;
+ font:500 11.5px/1.35 -apple-system,system-ui,sans-serif;padding:10px 15px;border-radius:999px;opacity:0;
+ transition:opacity .18s ease;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
 </style></head><body>
 <header class="hdin"><div class="hwrap"><b>[심플테크]</b> 제안용 데모<span class="hnote">화면 예시 · 실제 서비스가 아닙니다</span></div></header>
 <div class="wrap">
@@ -273,7 +360,8 @@ table.mt tr.hl td{background:#f0f6ff}
     </div>
   </section>
 
-  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/settlements</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "정산", "words": ["정산", "매출", "손익", "결제", "PG", "크리에이터", "수수료"], "slug": "settlements", "brand": "정산 관리", "menu": ["대시보드", "정산 내역", "채널", "지급", "리포트", "설정"], "cols": ["정산월", "채널", "매출", "수수료", "정산액", "상태"], "rows": [["2024-11", "스마트스토어", "42,180,000", "4,218,000", "37,962,000", "지급완료"], ["2024-11", "쿠팡", "28,940,000", "5,210,000", "23,730,000", "지급완료"], ["2024-11", "자사몰", "12,300,000", "369,000", "11,931,000", "검수중"], ["2024-10", "스마트스토어", "38,220,000", "3,822,000", "34,398,000", "지급완료"]], "status": 5, "kpis": [["이번 달 매출", "83,420,000", "+7.2%"], ["수수료", "9,797,000", "-"], ["정산 예정", "11,931,000", "-"], ["지급 완료", "61,692,000", "+4.1%"]], "panel": [["정산월", "2024-11"], ["채널", "스마트스토어"], ["매출", "42,180,000"], ["수수료율", "10%"], ["지급일", "2024-12-10"]], "newstatus": "검수중", "group": {"2": 1, "3": 0, "4": 0}, "amount": 2, "form": [["정산월", "2024-12", "text"], ["채널", "쿠팡", "select", ["쿠팡", "스마트스토어", "자사몰"]], ["매출", "28,940,000", "text"], ["수수료율", "18%", "text"], ["메모", "반품 3건 차감 반영", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "적합": "b-green", "부적합": "b-red", "오류": "b-red", "반려": "b-red"}};</script><script>
+  
+  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/settlements</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "정산", "words": ["정산", "매출", "손익", "결제", "PG", "크리에이터", "수수료"], "slug": "settlements", "brand": "정산 관리", "menu": ["대시보드", "정산 내역", "채널", "지급", "리포트", "설정"], "cols": ["정산월", "채널", "매출", "수수료", "정산액", "상태"], "rows": [["2024-11", "스마트스토어", "42,180,000", "4,218,000", "37,962,000", "지급완료"], ["2024-11", "쿠팡", "28,940,000", "5,210,000", "23,730,000", "지급완료"], ["2024-11", "자사몰", "12,300,000", "369,000", "11,931,000", "검수중"], ["2024-10", "스마트스토어", "38,220,000", "3,822,000", "34,398,000", "지급완료"]], "status": 5, "kpis": [["이번 달 매출", "83,420,000", "+7.2%"], ["수수료", "9,797,000", "-"], ["정산 예정", "11,931,000", "-"], ["지급 완료", "61,692,000", "+4.1%"]], "panel": [["정산월", "2024-11"], ["채널", "스마트스토어"], ["매출", "42,180,000"], ["수수료율", "10%"], ["지급일", "2024-12-10"]], "newstatus": "검수중", "group": {"2": 1, "3": 0, "4": 0}, "amount": 2, "form": [["정산월", "2024-12", "text"], ["채널", "쿠팡", "select", ["쿠팡", "스마트스토어", "자사몰"]], ["매출", "28,940,000", "text"], ["수수료율", "18%", "text"], ["메모", "반품 3건 차감 반영", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "적합": "b-green", "부적합": "b-red", "양성": "b-amber", "음성": "b-green", "재판독": "b-blue", "지연": "b-amber", "실패": "b-red", "정상": "b-green", "오류": "b-red", "반려": "b-red"}, "viewer": ""};</script><script>
 (function(){
   var section = document.currentScript.parentNode;
   var frame = section.querySelector('.frame');
@@ -297,7 +385,7 @@ table.mt tr.hl td{background:#f0f6ff}
   function side(active){
     return '<aside class="side"><div class="brand">'+esc(D.brand)+'<span>심플테크 · 관리자</span></div>'+
       D.menu.map(function(m,i){ return '<a data-nav="'+i+'" class="'+(i===active?'on':'')+'">'+esc(m)+'</a>'; }).join('')+
-      '<div class="me">이보미 · 관리자</div></aside>';
+      '<div class="me">관리자</div></aside>';
   }
   function topbar(title, extra){
     return '<div class="top"><h3>'+esc(title)+'</h3><div class="sp"></div>'+
@@ -387,9 +475,10 @@ table.mt tr.hl td{background:#f0f6ff}
         '<td class="r">' + (hasSum ? o.sum.toLocaleString() : '-') + '</td></tr>';
     }).join('');
     var tableHtml = '<table class="mt"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+    var lead = (D.viewer && menuIdx === 2) ? D.viewer : '';
     return side(menuIdx) + '<div class="main">' +
       topbar(D.menu[menuIdx], '<button class="btn gh" data-nav="1">전체 목록</button>') +
-      '<div class="body">' + tableHtml +
+      '<div class="body">' + lead + tableHtml +
       '<div class="pager"><span>총 ' + order.length + '건</span><span>항목을 누르면 해당 건만 걸러 봅니다</span></div></div></div>';
   }
   function viewList(){
@@ -518,6 +607,7 @@ table.mt tr.hl td{background:#f0f6ff}
   render();
 })();
 </script></section>
+  
 
   
 

@@ -174,6 +174,16 @@ table.mt tr.hl td{background:#f0f6ff}
   table.mt td:before{content:attr(data-l);color:#8b95a1;font-size:10.5px;font-weight:700;text-align:left}
   .pager .pg u:nth-child(n+4){display:none}
 }
+.usview{margin:18px 0 6px;border:1px solid #e3e7ee;border-radius:14px;overflow:hidden;background:#0d1117}
+.usimg{position:relative;display:block;line-height:0}
+.usimg img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.05)}
+.usimg .box{position:absolute;border:2px solid #35d07f;border-radius:4px}
+.usimg .b1{left:30%;top:22%;width:26%;height:38%}
+.usimg .b2{left:62%;top:40%;width:16%;height:22%;border-color:#4da3ff}
+.usimg .tag{position:absolute;left:30%;top:calc(22% - 26px);background:#35d07f;color:#06240f;font:600 12px/1 sans-serif;padding:6px 9px;border-radius:6px}
+.usimg .tag2{position:absolute;left:62%;top:calc(40% - 26px);background:#4da3ff;color:#04182c;font:600 12px/1 sans-serif;padding:6px 9px;border-radius:6px}
+.usfig{background:#fff;padding:10px 14px;font-size:12px;color:#6b7280;border-top:1px solid #e3e7ee;line-height:1.6}
+.usfig b{color:#111}
 
 .b2b{background:#0e1620;border-radius:18px;padding:18px 18px 20px;margin-bottom:16px}
 .b2b .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -259,59 +269,85 @@ table.mt tr.hl td{background:#f0f6ff}
   .b2b .sum{flex-wrap:wrap;justify-content:space-between}
   .b2b .top .who{display:none}
 }
-</style></head><body>
-<header class="hd"><div class="hdin"><a class="brand" href="/p/latest.html"><b>[심플테크]</b> 컨셉 데모</a><nav class="hnav"><a class="on" href="/p/latest.html">외주 제안서 목록</a><a href="/p/submitted.html">제출 현황</a><a href="/p/closed.html">마감 제안서</a><a href="/">데모</a></nav></div></header>
-<div id="gate">
-  <form id="gateform" autocomplete="off">
-    <div class="glogo">ST</div>
-    <h2>심플테크</h2>
-    <p>열람 비밀번호를 입력해 주세요.</p>
-    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button type="submit">열기</button>
-    <div id="gerr"></div>
-  </form>
-</div>
-<style>
-#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
-#gate.hide{display:none}
-#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
-  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
-  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
-#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
-  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
-#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
-#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
-#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
-#gateform input:focus{border-color:#12324f}
-#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
-  font-size:14px;font-weight:700;cursor:pointer}
-#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
-</style>
-<script>
-(function(){
-  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
-  var gate = document.getElementById("gate");
-  function open(){
-    gate.classList.add("hide");
-    document.querySelectorAll("[data-href]").forEach(function(a){
-      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
-    });
-  }
-  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
-  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
-  if (localHost || localStorage.getItem(KEY) === H) { open(); }
-  document.getElementById("gateform").addEventListener("submit", async function(e){
-    e.preventDefault();
-    var v = document.getElementById("gpw").value;
-    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
-    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
-    if (hex === H) { localStorage.setItem(KEY, H); open(); }
-    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
-  });
-})();
-</script>
 
+.modewrap{display:flex;align-items:center;gap:10px;margin:26px auto 10px;scroll-margin-top:16px;background:#111A17;
+ padding:7px;border-radius:16px;width:max-content;box-shadow:0 10px 24px rgba(16,24,40,.16)}
+.modewrap .mlabel{font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ color:#8FA39D;letter-spacing:.02em;padding:0 8px 0 10px}
+.modewrap button{border:0;background:transparent;color:#B9C7C2;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ padding:11px 18px;border-radius:11px;cursor:pointer;letter-spacing:-.01em;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.modewrap button small{font:500 10.5px/1.2 -apple-system,system-ui,sans-serif;color:#7C8E89;letter-spacing:0}
+.modewrap button.on{background:#F5F4F1;color:#111A17}
+.modewrap button.on small{color:#5C6B66}
+.modehint{text-align:center;font:500 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76;margin:0 0 18px}
+.modehint b{color:#16181A;font-weight:600}
+#appmode{display:none;justify-content:center;padding:8px 0 40px}
+.phone{width:376px;max-width:94vw;height:760px;background:#0E0F10;border-radius:44px;padding:9px;
+ box-shadow:0 30px 70px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.10)}
+.screen{background:#F5F4F1;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pstat{height:30px;display:flex;align-items:center;justify-content:space-between;padding:7px 22px 0;
+ font:600 11px/1 -apple-system,system-ui,sans-serif;color:#16181A;letter-spacing:.02em}
+.pnav{background:#F5F4F1;padding:12px 20px 12px}
+.pnav .eyebrow{font:600 10.5px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.06em;text-transform:uppercase}
+.pnav h4{margin:8px 0 0;font:600 24px/1.22 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.02em}
+.pnav p{margin:6px 0 0;font:400 12.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.pbody{flex:1;overflow-y:auto;padding:4px 18px 22px;-webkit-overflow-scrolling:touch}
+.pbody::-webkit-scrollbar{width:0}
+.seg{display:flex;gap:2px;background:#EAE8E3;border-radius:11px;padding:3px;margin:0 0 16px}
+.seg button{flex:1;border:0;background:transparent;color:#6E6D68;font:600 11.5px/1 -apple-system,system-ui,sans-serif;
+ padding:9px 0;border-radius:9px;cursor:pointer;letter-spacing:-.01em}
+.seg button.on{background:#fff;color:#16181A;box-shadow:0 1px 2px rgba(16,24,40,.07)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EBE9E4;border-radius:14px;
+ padding:13px 14px;font:400 13px/1 -apple-system,system-ui,sans-serif;color:#9A9992;margin-bottom:16px}
+.hero{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #EBE9E4;margin-bottom:12px}
+.hero .art{height:130px;background:
+  radial-gradient(120px 90px at 22% 30%, #DCE7E2 0%, rgba(220,231,226,0) 70%),
+  radial-gradient(140px 110px at 78% 18%, #EAE4D6 0%, rgba(234,228,214,0) 70%),
+  linear-gradient(150deg,#F1EFEA,#E5E2DA)}
+.hero .txt{padding:15px 16px 16px}
+.hero h5{margin:0;font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.hero .meta{margin:6px 0 0;font:400 12px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.money{float:right;font:600 13px/1 -apple-system,system-ui,sans-serif;color:#16181A;font-variant-numeric:tabular-nums}
+.note{display:inline-block;margin-top:10px;font:500 11px/1 -apple-system,system-ui,sans-serif;color:#1F4B43;
+ background:#E7EFEC;border-radius:7px;padding:6px 8px;letter-spacing:-.01em}
+.item{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #EBE9E4;border-radius:16px;
+ padding:13px 14px;margin-bottom:9px}
+.item .sq{width:50px;height:50px;border-radius:13px;flex:0 0 auto;background:linear-gradient(140deg,#E7E4DC,#F2F0EA)}
+.item h5{margin:0;font:600 13.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.item .meta{margin:4px 0 0;font:400 11.5px/1.45 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.sec{font:600 11px/1 -apple-system,system-ui,sans-serif;color:#7C7B76;letter-spacing:.05em;text-transform:uppercase;margin:20px 0 10px}
+.tl{position:relative;padding-left:62px;margin-top:4px}
+.tl:before{content:"";position:absolute;left:46px;top:10px;bottom:14px;width:1px;background:#DDDAD3}
+.tli{position:relative;padding-bottom:18px}
+.tli .tm{position:absolute;left:-62px;top:0;width:38px;text-align:right;
+ font:600 11.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76;font-variant-numeric:tabular-nums}
+.tli:after{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;background:#C9C6BE}
+.tli .t{font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A;letter-spacing:-.01em}
+.tli .d{font:400 11.5px/1.55 -apple-system,system-ui,sans-serif;color:#7C7B76;margin-top:3px}
+.tli.fixed{background:#fff;border:1px solid #EBE9E4;border-radius:14px;padding:12px 13px;margin:0 0 18px -62px;padding-left:62px}
+.tli.fixed:after{background:#1F4B43;box-shadow:0 0 0 4px rgba(31,75,67,.10)}
+.pbtn{display:block;width:100%;border:0;border-radius:14px;background:#1F4B43;color:#fff;
+ font:600 13.5px/1 -apple-system,system-ui,sans-serif;padding:16px;margin-top:10px;cursor:pointer;letter-spacing:-.01em}
+.pbtn.gh{background:#fff;color:#16181A;border:1px solid #EBE9E4}
+.kv{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #EBE9E4;
+ font:400 12.5px/1.4 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.kv b{font:600 13px/1.4 -apple-system,system-ui,sans-serif;color:#16181A}
+.bubble{max-width:86%;background:#fff;border:1px solid #EBE9E4;border-radius:16px 16px 16px 5px;padding:12px 14px;margin-bottom:9px}
+.bubble.me{margin-left:auto;background:#1F4B43;border-color:#1F4B43;border-radius:16px 16px 5px 16px}
+.bubble .k{font:500 11.5px/1.5 -apple-system,system-ui,sans-serif;color:#7C7B76}
+.bubble .t{margin:4px 0 0;font:600 13px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#16181A}
+.bubble.me .k{color:#BFD5CE}.bubble.me .t{color:#fff}
+.ptab{display:flex;border-top:1px solid #EBE9E4;background:rgba(255,255,255,.94);padding:10px 6px 16px}
+.ptab button{flex:1;border:0;background:none;color:#A5A49E;cursor:pointer;display:flex;flex-direction:column;
+ align-items:center;gap:5px;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.ptab button.on{color:#1F4B43}
+.ptab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:#16181A;color:#fff;
+ font:500 11.5px/1.35 -apple-system,system-ui,sans-serif;padding:10px 15px;border-radius:999px;opacity:0;
+ transition:opacity .18s ease;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style></head><body>
+<header class="hdin"><div class="hwrap"><b>[심플테크]</b> 제안용 데모<span class="hnote">화면 예시 · 실제 서비스가 아닙니다</span></div></header>
 <div class="wrap">
   <div class="crumb"><a href="/p/159961-5d441060.html">← 제안서 원문</a> · <a href="/">데모 목록</a></div>
   <section class="hero">
@@ -324,7 +360,8 @@ table.mt tr.hl td{background:#f0f6ff}
     </div>
   </section>
 
-  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/orders</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "주문", "words": ["주문", "거래처", "B2B", "이카운트", "ERP", "출고", "발주", "교재"], "slug": "orders", "brand": "주문관리 시스템", "menu": ["대시보드", "주문 관리", "거래처", "품목", "정산", "설정"], "cols": ["주문번호", "거래처", "품목", "수량", "금액", "상태"], "rows": [["SO-2412-0187", "한성상사", "PVC 배관 50A", "120", "3,240,000", "출고대기"], ["SO-2412-0186", "대영물산", "볼밸브 25A", "80", "1,880,000", "출고완료"], ["SO-2412-0185", "서진테크", "압력계 0.4MPa", "24", "2,610,000", "검수중"], ["SO-2412-0184", "한성상사", "후렌지 10K", "60", "980,000", "출고완료"], ["SO-2412-0183", "우성산업", "스테인리스 파이프", "40", "5,120,000", "보류"], ["SO-2412-0182", "대영물산", "게이지 밸브", "150", "1,350,000", "출고완료"]], "status": 5, "kpis": [["이번 달 주문", "128건", "+12건"], ["출고 대기", "17건", "-3건"], ["매출", "48,200,000", "+6.4%"], ["평균 처리", "1.8일", "-0.2일"]], "panel": [["거래처", "한성상사"], ["사업자번호", "214-88-01234"], ["담당", "김현수 차장"], ["납기", "2024-12-06"], ["결제조건", "월 말 결산"]], "newstatus": "출고대기", "group": {"2": 1, "3": 2, "4": 0}, "amount": 4, "form": [["거래처", "한성상사", "select", ["한성상사", "대영물산", "서진테크", "우성산업"]], ["품목", "PVC 배관 50A", "text"], ["수량", "120", "text"], ["납기일", "2024-12-06", "text"], ["요청사항", "오전 상차 요청", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "적합": "b-green", "부적합": "b-red", "오류": "b-red", "반려": "b-red"}};</script><script>
+  
+  <section class="screens"><div class="sh"><h2>화면 예시 — 직접 눌러보세요</h2><div class="hint"><span>메뉴·행·버튼이 동작합니다</span><button class="chipbtn on" data-view="pc">데스크톱</button><button class="chipbtn" data-view="mob">모바일</button></div></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><div class="url">app.simpletech.kr/orders</div></div><div class="app"></div></div><div class="caption">제안서의 작업 범위를 화면으로 옮긴 프로토타입입니다. 데이터는 예시이며 요구사항 확정에 따라 화면과 항목이 달라집니다.</div><script>window.__MOCK_DATA__ = {"key": "주문", "words": ["주문", "거래처", "B2B", "이카운트", "ERP", "출고", "발주", "교재"], "slug": "orders", "brand": "주문관리 시스템", "menu": ["대시보드", "주문 관리", "거래처", "품목", "정산", "설정"], "cols": ["주문번호", "거래처", "품목", "수량", "금액", "상태"], "rows": [["SO-2412-0187", "한성상사", "PVC 배관 50A", "120", "3,240,000", "출고대기"], ["SO-2412-0186", "대영물산", "볼밸브 25A", "80", "1,880,000", "출고완료"], ["SO-2412-0185", "서진테크", "압력계 0.4MPa", "24", "2,610,000", "검수중"], ["SO-2412-0184", "한성상사", "후렌지 10K", "60", "980,000", "출고완료"], ["SO-2412-0183", "우성산업", "스테인리스 파이프", "40", "5,120,000", "보류"], ["SO-2412-0182", "대영물산", "게이지 밸브", "150", "1,350,000", "출고완료"]], "status": 5, "kpis": [["이번 달 주문", "128건", "+12건"], ["출고 대기", "17건", "-3건"], ["매출", "48,200,000", "+6.4%"], ["평균 처리", "1.8일", "-0.2일"]], "panel": [["거래처", "한성상사"], ["사업자번호", "214-88-01234"], ["담당", "김현수 차장"], ["납기", "2024-12-06"], ["결제조건", "월 말 결산"]], "newstatus": "출고대기", "group": {"2": 1, "3": 2, "4": 0}, "amount": 4, "form": [["거래처", "한성상사", "select", ["한성상사", "대영물산", "서진테크", "우성산업"]], ["품목", "PVC 배관 50A", "text"], ["수량", "120", "text"], ["납기일", "2024-12-06", "text"], ["요청사항", "오전 상차 요청", "textarea"]], "badge": {"완료": "b-green", "지급완료": "b-green", "확정": "b-green", "공개": "b-green", "작업중": "b-blue", "진행중": "b-blue", "출고완료": "b-blue", "검수중": "b-amber", "출고대기": "b-amber", "대기": "b-amber", "충전중": "b-amber", "보류": "b-gray", "비공개": "b-gray", "취소": "b-gray", "적합": "b-green", "부적합": "b-red", "양성": "b-amber", "음성": "b-green", "재판독": "b-blue", "지연": "b-amber", "실패": "b-red", "정상": "b-green", "오류": "b-red", "반려": "b-red"}, "viewer": ""};</script><script>
 (function(){
   var section = document.currentScript.parentNode;
   var frame = section.querySelector('.frame');
@@ -348,7 +385,7 @@ table.mt tr.hl td{background:#f0f6ff}
   function side(active){
     return '<aside class="side"><div class="brand">'+esc(D.brand)+'<span>심플테크 · 관리자</span></div>'+
       D.menu.map(function(m,i){ return '<a data-nav="'+i+'" class="'+(i===active?'on':'')+'">'+esc(m)+'</a>'; }).join('')+
-      '<div class="me">이보미 · 관리자</div></aside>';
+      '<div class="me">관리자</div></aside>';
   }
   function topbar(title, extra){
     return '<div class="top"><h3>'+esc(title)+'</h3><div class="sp"></div>'+
@@ -438,9 +475,10 @@ table.mt tr.hl td{background:#f0f6ff}
         '<td class="r">' + (hasSum ? o.sum.toLocaleString() : '-') + '</td></tr>';
     }).join('');
     var tableHtml = '<table class="mt"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+    var lead = (D.viewer && menuIdx === 2) ? D.viewer : '';
     return side(menuIdx) + '<div class="main">' +
       topbar(D.menu[menuIdx], '<button class="btn gh" data-nav="1">전체 목록</button>') +
-      '<div class="body">' + tableHtml +
+      '<div class="body">' + lead + tableHtml +
       '<div class="pager"><span>총 ' + order.length + '건</span><span>항목을 누르면 해당 건만 걸러 봅니다</span></div></div></div>';
   }
   function viewList(){
@@ -569,6 +607,7 @@ table.mt tr.hl td{background:#f0f6ff}
   render();
 })();
 </script></section>
+  
 
   
 
