@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>상품권 자동 매입 웹사이트 구축 (핀번호 자동 검증 + 자동 입금) — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-12 14:04</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-18</span></div>
+  <div class="titlerow"><h1>상품권 자동 매입 웹사이트 구축 (핀번호 자동 검증 + 자동 입금)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160116">데모 생성</a></div>
+  <div class="sub">제안 60일 · <a href="https://project.wishket.com/project/160116/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">19,000,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">60<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">316,666<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">16,720,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-18</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">협의 후 결정</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">60일</span></div><div class="mc"><span class="mk">지역</span><span class="mv">서울특별시 강남구</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160116/" target="_blank" rel="noopener">https://project.wishket.com/project/160116/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>19,000,000원</td></tr><tr><td>지원 기간</td><td>60일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>42일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>316,666원</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-3,800,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>15,200,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+1,520,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>16,720,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-">지원 내용 *</a><a href="#지원-금액-상세">지원 금액 상세</a><a href="#축약-우선순위">축약 우선순위</a></div>
+  <section class="block"><h1>위시켓 지원서 — 입력용 텍스트 (그대로 복사)</h1>
+<p>프로젝트: 상품권 자동 매입 웹사이트 구축 (핀번호 자동 검증 + 자동 입금)<br />
+클라이언트 예상: 협의 후 결정 / 60일 → 제안: 19,000,000원 / 60일</p>
+<hr />
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>19000000
+</code></pre>
+<blockquote>
+<p>부가세 별도. 위시켓 수수료 20%(3,800,000원) 차감 후 지급액 15,200,000원, 부가세 1,520,000원을 더해 총 수령 16,720,000원입니다.</p>
+</blockquote>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>60
+</code></pre>
+</section><section class="block" id="지원-내용-"><h2>지원 내용 *</h2>
+<pre><code><span class="sh">&lt;프로젝트 진단&gt;
+이 시스템에서 사고가 나는 자리는 검증과 입금 사이입니다. 같은 핀번호가 두 번 접수되거나 잔액 일부만 확인된 건이 전액 지급으로 넘어가면 회수할 방법이 없습니다. 신청 1건이 곧 현금이므로 지급 전에 상태를 잠그는 절차가 먼저입니다.
+
+두 번째는 발행사별 검증 경로입니다. 발행사마다 API 발급 여부가 다르고, 발급되지 않는 곳은 계정 충전 결과를 읽어 판정해야 합니다. 취급 상품권 목록을 확정하기 전에 발행사마다 검증 수단을 확인해야 일정이 흔들리지 않습니다.
+
+세 번째는 자동 이체입니다. 펌뱅킹 중계사나 오픈뱅킹은 계약과 심사가 먼저라, 개발 일정만 보고 착수하면 통합 시험이 마지막에 몰립니다.
+
+<span class="sh">&lt;작업 범위&gt;
+진행할 범위
+- 이용자 화면 8개: 매입 신청, 상품권 선택, 핀번호 입력, 금액 확인, 계좌 입력, 신청 완료, 진행 조회, 시세·고객센터.
+- 관리자 화면 9개: 신청 목록·상세, 검증 결과, 입금 상태, 반려·재처리, 상품권·시세 관리, 기간별 집계, 공지·FAQ, 운영자 계정, 감사 로그.
+- 핀번호: 상품권별 형식(16자리·18자리 등) 검증, 유니크 인덱스로 중복 접수 차단, 접수 즉시 지급 보류 상태로 잠금.
+- 발행사 연동: 어댑터를 발행사 단위로 분리합니다. API가 있는 곳은 조회 API로, 없는 곳은 계정 충전과 잔액 확인 자동화로 처리합니다. 화면 구조가 바뀌면 실패로 기록해 수기 확인 목록으로 보냅니다.
+- 자동 이체: 중계사 API로 지급하고 예금주 불일치·한도 초과·일시 장애는 재처리 큐로 보냅니다. 실패 사유를 코드로 남겨 관리자 화면에서 바로 보이게 합니다.
+- 알림: 접수·검증 실패·입금 완료를 문자 또는 알림톡으로 보냅니다. 발신 프로필이 없으면 문자로 시작합니다.
+- 보안: 계좌·휴대폰 번호 암호화 저장, 관리자 2단계 인증, 접근 로그, 신청 한도와 반복 신청 차단, 의심 거래 보류.
+- 기술: Python Django와 DRF, MariaDB, Redis, Celery, Nginx, Docker입니다. 회원가입 없는 신청 폼과 관리자 화면이 중심이라 서버 렌더링으로 충분하고 무거운 프런트 프레임워크를 두지 않습니다. 발행사 조회와 이체는 Celery 워커에서 처리하고 Redis 락으로 같은 핀번호 동시 처리를 막습니다.
+
+제외할 범위
+선불업 등록과 법률 검토, 발행사 계정 개설, 자금 예치·정산 대행, 24시간 상담 인력 운영입니다. 취급 상품권의 적법성 판단은 발주처 몫이고, 필요한 서류와 화면 문구는 요청 시 반영합니다.
+
+추가 제안
+오픈 후 3개월간 일별 처리 건수·실패 사유·평균 처리 시간을 집계 화면으로 제공합니다. 수기 처리 비율이 높은 발행사를 먼저 손볼 근거가 됩니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+D1–D5   요구 확정, 취급 상품권 목록과 발행사별 검증 수단 표 작성
+D6–D15  DB 설계, 신청·금액 계산·계좌 입력, 관리자 신청 목록
+D16–D28 검증 어댑터 1~2종, 중복 접수 차단, 상태 전이
+D29–D38 이체 연동, 실패 재처리, 부분 지급 처리
+D39–D46 시세·집계·공지, 2단계 인증, 감사 로그
+D47–D52 알림, 진행 조회, 고객센터
+D53–D57 통합 시나리오(중복·부분 지급·반려·재처리), 부하 시험
+D58–D60 인수인계, 운영 매뉴얼, 소스·계정 이전
+
+작업일 60일 중 공수 52일, 버퍼 8일입니다. 이체 계약이 늦어지면 지급만 수동 승인 모드로 두고 나머지를 먼저 엽니다.
+
+<span class="sh">&lt;리스크와 대응&gt;
+발행사 API가 없거나 막히는 경우가 가장 큰 변수입니다. 취급 목록을 확정할 때 발행사별 API 유무를 표로 만들고, 없는 곳은 자동화와 수기 확인 두 경로를 같이 둡니다. 자동화가 멈추면 신청은 접수되고 지급만 보류되므로 손실 없이 처리 순서를 바꿀 수 있습니다.
+
+자동 이체 수단은 계약과 심사가 필요합니다. 착수와 동시에 신청하고, 승인 전까지는 관리자가 지급을 승인하는 모드로 운영합니다. 승인 후에는 같은 화면에서 자동으로 전환합니다.
+
+오지급은 코드로 막습니다. 핀번호 유니크 인덱스, 지급 전 상태 잠금, 잔액 일부 확인 시 부분 지급 상태, 동일 계좌·동일 핀번호 반복 신청 차단입니다. 이 네 가지는 통합 시험 항목에 넣고 결과를 문서로 남깁니다.
+
+규제는 발주처 의무와 개발 범위를 나눠 둡니다. 선불업 등록과 취급 상품권 판단은 발주처가 하고, 저희는 거래 기록 보관, 보류·차단 규칙, 개인정보 암호화와 파기를 시스템으로 구현합니다.
+
+<span class="sh">&lt;기대 결과&gt;
+완료 기준은 다섯 가지입니다. 신청 1건이 접수부터 지급 완료까지 자동으로 흐르고 상태가 화면에 남습니다. 중복 핀번호가 두 번 지급되지 않습니다. API가 없는 발행사도 정해진 경로로 검증됩니다. 실패 건이 사유와 함께 재처리 목록에 모입니다. 관리자 화면에서 기간별 건수와 금액이 집계됩니다.
+
+무상 하자보수 3개월이고 소스코드 소유권은 대금 완납 시 발주처에 있습니다. 이후 라이트 월 20만원(월 6시간, 장애 대응·정기 점검), 표준 월 35만원(월 15시간, 기능 수정 포함), 초과는 시간당 7만원입니다. 계약이 없어도 사이트는 그대로 운영됩니다. 월 서버 비용은 2코어 4GB, 백업, 문자 발송량 기준 15~25만원으로 봅니다. 공개 단가 기준 계산값입니다.
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 취급할 상품권 종류와 발행사 목록을 주실 수 있습니까. 발행사별 API 발급 여부를 먼저 확인해야 검증 방식과 기간이 확정됩니다.
+2. 자동 이체는 펌뱅킹 중계사와 오픈뱅킹 중 어느 쪽으로 계약할 예정입니까.
+3. 지급 계좌 명의와 사업자 형태는 어떻게 됩니까. 계좌 명의에 따라 이체 연동 조건이 달라집니다.
+4. 알림은 문자와 알림톡 중 어느 쪽을 우선합니까. 알림톡 발신 프로필이 있으면 템플릿 승인 일정을 같이 잡습니다.
+5. 참고 사이트(24고고핀)에서 이번에 바꿀 부분이 있습니까.
+</code></pre>
+</section><section class="block" id="지원-금액-상세"><h2>지원 금액 상세</h2>
+<hr />
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ol>
+<li>자르지 않을 것: 프로젝트 진단 / 기대 결과(완료 기준·유지보수) / 금액 표</li>
+<li>먼저 줄일 것: 작업 범위의 관리자 화면 나열, 리스크 네 번째 문단</li>
+</ol></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
