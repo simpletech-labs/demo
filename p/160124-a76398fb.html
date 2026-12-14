@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>B2B 전문가 중개 플랫폼 MVP (견적·청구·정산, 반응형 웹) — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-14 14:04</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2026-12-21</span></div>
+  <div class="titlerow"><h1>B2B 전문가 중개 플랫폼 MVP (견적·청구·정산, 반응형 웹)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160124">데모 생성</a></div>
+  <div class="sub">제안 130일 · <a href="https://project.wishket.com/project/160124/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">65,000,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">130<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">500,000<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">57,200,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-21</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">90일</span></div><div class="mc"><span class="mk">지역</span><span class="mv">서울특별시 송파구</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160124/" target="_blank" rel="noopener">https://project.wishket.com/project/160124/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>65,000,000원</td></tr><tr><td>지원 기간</td><td>130일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>92일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>500,000원</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-13,000,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>52,000,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+5,200,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>57,200,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-">지원 내용 *</a><a href="#금액-정산-내부-확인용-폼에는-넣지-않음-">금액·정산 (내부 확인용, 폼에는 넣지 않음)</a><a href="#축약-우선순위-5-000자-초과-시-">축약 우선순위 (5,000자 초과 시)</a></div>
+  <section class="block"><h1>위시켓 지원서 — 입력용 텍스트 (그대로 복사)</h1>
+<p>프로젝트: B2B 전문가 중개 플랫폼 MVP (견적·청구·정산, 반응형 웹)<br />
+클라이언트 예상: 협의 후 결정 / 90일 → 제안: 65,000,000원 / 130일</p>
+<hr />
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>65000000
+</code></pre>
+<blockquote>
+<p>부가세 별도. 위시켓 수수료 20%(13,000,000원) 차감 후 지급액 52,000,000원, 부가세 5,200,000원을 더해 총 수령 57,200,000원입니다.</p>
+</blockquote>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>130
+</code></pre>
+</section><section class="block" id="지원-내용-"><h2>지원 내용 *</h2>
+<pre><code><span class="sh">&lt;프로젝트 진단&gt;
+기능정의서와 데모 화면이 이미 있고, 남은 위험은 화면 수가 아니라 돈 계산입니다.
+완료 확정 건을 월로 합산해 청구하고, 구간 요율과 재거래·초기·연간 고정 요율을 적용한 뒤 공급자 유형별 원천징수를 떼어 지급 목록을 만듭니다.
+여기에 견적 버전 관리가 붙습니다. 확정 후 견적을 고치면 상대 수락을 거쳐 버전이 쌓이고, 청구는 마지막 수락 버전을 기준으로 삼아야 합니다.
+금액이 어긋나는 지점은 세 곳입니다. 어느 버전으로 청구했는지, 요율이 언제 적용됐는지, 반올림을 어디서 했는지.
+셋 다 화면이 아니라 데이터 구조에서 갈립니다. 그래서 견적·수락·청구·정산을 한 흐름으로 묶고 금액 계산을 서버 한 곳에서만 수행하도록 설계하는 것부터 시작합니다.
+비슷한 구조를 다뤄본 경험이 있습니다. 오픈마켓·자사몰·오프라인 채널의 주문과 매출을 관리자 화면에서 다루며 정산 기준을 한 벌로 통일했고, 월 정산·수금은 입금자명·금액·일자 3중 매칭으로 확인했습니다. PG 승인·취소·부분환불도 직접 연동했습니다.
+
+<span class="sh">&lt;작업 범위&gt;
+진행할 범위는 요청 등록부터 지급 목록까지 전 구간입니다.
+회사 단위 가입과 담당자별 권한, 공급자 사업자 유형과 정산·세무 정보, 카테고리 검색과 정렬, 공급자 일정 달력과 충돌 판정(같은 날 다른 지역은 이동 시간과 여유 30분), 요청·견적·복수 확정·버전 관리, 프로젝트 단위 묶음 조회, 쪽지형 메시지와 첨부(파일당 30MB·회당 5개, 실행 파일 차단), 이메일·브라우저·알림톡 알림, 완료 확정과 자동 확정(영업일 5일·공휴일 연동·2영업일 전 리마인드), 월 합산 청구와 전자세금계산서, PG 결제 링크, 수수료 규칙과 원천징수 분기, 지급 대상 목록, 관리자와 월별 리포트, 행동 로그와 GA4까지 포함합니다.
+
+기술은 공고에 적힌 React·Node.js(Express)·PostgreSQL·AWS로 갑니다. 기준은 연동입니다.
+PG·전자세금계산서·알림톡·공휴일 데이터는 모두 HTTP API와 웹훅으로 붙고, 서명 검증과 재처리를 비동기로 처리하기에 Node가 맞습니다.
+청구·정산은 취소와 재계산이 잦아 DB 트리거 대신 애플리케이션 트랜잭션으로 처리합니다.
+견적 버전과 요율 적용 이력은 append-only 테이블로 남겨 나중에 금액 근거를 데이터로 답할 수 있게 합니다.
+정산 계산은 순수 함수로 떼어내 같은 입력이면 항상 같은 결과가 나오게 하고, 규칙별 단위 테스트를 붙입니다.
+
+제외할 범위는 모바일 앱(iOS·안드로이드), AI 추천·분석, 구독 요금제입니다.
+추가로 제안하는 범위는 두 가지입니다. 전 기능을 API로 먼저 떼어 두어 앱을 붙일 때 서버를 다시 만들지 않게 하는 것, 그리고 정산 대사 화면(청구 합계·수수료·원천징수·지급액 역산 확인)입니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+계약부터 인수까지 130일입니다. 착수 2027년 1월 4일, 베타 오픈 5월 초, 정식 오픈 전 3주를 안정화에 둡니다.
+공고의 90일과 5월 말 오픈이 서로 맞지 않아 오픈 날짜를 기준으로 잡았습니다.
+
+D1–D12 기획 보완·화면설계서·DB 스키마·외부 계약 확인(PG, 전자세금계산서, 알림톡, 공휴일 API)
+D13–D32 UI 디자인 26화면(관리자 포함)과 공통 레이아웃
+D33–D58 회원·권한·검색·일정 달력·충돌 판정
+D59–D80 요청·견적·복수 확정·버전 관리·PDF 양식
+D81–D100 월 합산 청구·PG·전자세금계산서·수수료·원천징수·지급 목록
+D101–D115 메시지·알림·완료 확정·리뷰·관리자·리포트
+D116–D130 통합 테스트·정산 대사·배포·운영 매뉴얼
+
+총 공수 150일입니다. 본인 78일(설계·백엔드·결제·정산·연동), 프론트엔드 54일, 디자인 18일(협력 인력, 단계별 투입).
+130일 중 8일은 버퍼입니다. 매주 금요일에 진행 상황과 다음 주 범위를 문서로 공유하고, 2주마다 개발 서버에 올려 직접 눌러보실 수 있게 합니다.
+단계 완료 기준은 화면설계서 승인, 기능 검수(요청→견적→확정→청구 1건을 끝까지 통과), 정산 검수(같은 거래를 세 가지 요율 조건으로 재계산해 금액 일치), 최종 인수 순서로 둡니다.
+
+<span class="sh">&lt;리스크와 대응&gt;
+가장 먼저 확인할 것은 외부 계정 권한입니다. PG·전자세금계산서·알림톡·공휴일 데이터는 발주사 명의로 계약하고, 착수 첫 주에 테스트 키와 샌드박스 승인 여부를 확인합니다.
+심사가 길어지면 계좌이체 청구로 먼저 오픈하고 PG는 뒤에 붙입니다.
+요율과 원천징수는 세무 판단이 섞입니다. 해석과 최종 승인은 발주사가 맡고, 저희는 규칙을 설정값으로 구현해 계산 결과를 검산표로 드립니다. 규칙 변경은 코드가 아니라 관리자 설정으로 처리합니다.
+PostgreSQL은 운영 경험이 MySQL·MSSQL 쪽이라, 착수 2주에 스키마·격리수준·동시 청구 잠금을 실측해 확정합니다.
+일정도 위험입니다. 90일과 5월 오픈이 어긋나므로 첫 미팅에서 기준일을 하나로 정하고, 화면 26장을 넘는 요구는 기존 화면에 탭과 버튼을 더하는 방식으로 흡수합니다.
+
+<span class="sh">&lt;기대 결과&gt;
+오픈 시점에 기업 담당자는 요청 등록부터 청구 확인까지 한 흐름에서 처리하고, 공급자는 견적 제출과 정산 내역을 같은 계정에서 봅니다. 운영자는 지급 목록과 월별 리포트를 화면으로 확인합니다.
+완료 기준은 체크리스트로 남깁니다. 요청 1건에 공급자 3명이 견적하고 1명이 확정, 견적 수정 후 재수락, 완료 확정, 월 합산 청구서와 세금계산서 발행, 수수료·원천징수 차감 후 지급 목록 생성까지 한 거래로 끝나고, 청구 합계와 지급 합계가 원 단위로 맞으면 완료입니다.
+
+유지보수는 월 50만원(20시간, 장애 대응·소규모 수정)과 월 100만원(40시간, 기능 개선 포함) 두 가지이고, 초과분은 시간당 12만원입니다.
+무상 하자보수는 오픈 후 3개월이며 그 사이 기능 오류는 비용 없이 고칩니다. 소스코드·DB 스키마·배포 운영 매뉴얼은 인수 시 발주사 저장소로 이관하고 소유권은 발주사에 있습니다.
+서버 비용은 AWS 기준 월 30~50만원으로 보며 사용량에 따라 달라집니다.
+
+<span class="sh">&lt;금액 구성&gt;
+지원가 65,000,000원(부가세 별도), 130일.
+기획·설계 6,500,000 / 디자인 9,000,000 / 회원·검색·일정 12,000,000 / 요청·견적·버전 11,500,000 / 청구·PG·세금계산서·정산 16,000,000 / 메시지·알림·완료확정·관리자 6,000,000 / 통합·배포·안정화 4,000,000.
+모바일 앱을 나중에 붙일 때 서버와 API는 그대로 쓰고 앱 2종 개발만 더하며, 4,500만원 안팎으로 봅니다.
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 오픈 기준일은 5월 말 베타인지, 90일 뒤인 4월 초인지 확인이 필요합니다. 일정과 금액이 함께 달라집니다.
+2. PG사와 전자세금계산서 사업자가 정해져 있습니까. 계약 주체와 심사 일정에 따라 착수 순서가 바뀝니다.
+3. 원천징수 세율은 사업소득 3.3%·기타소득 8.8% 두 가지로 보고 있는데, 실제 적용 기준을 정한 문서가 있습니까.
+4. 기존 기능정의서와 데모 화면의 스택이 정해져 있습니까. 이어서 쓸지 새로 짤지에 따라 1~2주가 달라집니다.
+</code></pre>
+</section><section class="block" id="금액-정산-내부-확인용-폼에는-넣지-않음-"><h2>금액·정산 (내부 확인용, 폼에는 넣지 않음)</h2>
+<p>납품 단계 배분: 기획·설계서 승인 20% / 기능 검수 30% / 정산·청구 검수 30% / 최종 인수 20%.<br />
+선급금 없음. 위시켓 정산 정책상 검수 승인 뒤 지급됩니다.</p>
+</section><section class="block" id="축약-우선순위-5-000자-초과-시-"><h2>축약 우선순위 (5,000자 초과 시)</h2>
+<p>자르지 않을 것: 지원가·기간, 금액 구성, 완료 기준, 정산 검증.<br />
+자를 순서: 1) 실행 플랜의 주간 공유 문장 2) 리스크의 PostgreSQL 문장 3) 진단의 경험 문단 4) 확인 질문 5번.</p></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
