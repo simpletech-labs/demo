@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>러닝 영토 점령 게임 앱 개발 (GPS 러닝 기록·영토 뺏기·워치 연동) — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-16 15:09</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">프라이빗 매칭</span><span class="chip hot">마감 2026-12-23</span></div>
+  <div class="titlerow"><h1>러닝 영토 점령 게임 앱 개발 (GPS 러닝 기록·영토 뺏기·워치 연동)</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160177">데모 생성</a></div>
+  <div class="sub">제안 120일 · <a href="https://project.wishket.com/project/160177/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">48,000,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">120<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">400,000<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 20% + 부가세)</div><div class="v">42,240,000<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">프라이빗 매칭</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2026-12-23</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">120일</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160177/" target="_blank" rel="noopener">https://project.wishket.com/project/160177/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>48,000,000원</td></tr><tr><td>지원 기간</td><td>120일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>85일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>400,000원</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 20% (500만원 이상)</td><td>-9,600,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>38,400,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+3,840,000원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>42,240,000원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-">지원 내용 *</a><a href="#지원-금액-상세">지원 금액 상세</a><a href="#축약-우선순위">축약 우선순위</a><a href="#메모-내부-">메모 (내부)</a></div>
+  <section class="block"><h1>위시켓 지원서 — 입력용 텍스트 (그대로 복사)</h1>
+<p>프로젝트: 러닝 영토 점령 게임 앱 개발 (GPS 러닝 기록·영토 뺏기·워치 연동)<br />
+클라이언트 예상: 미정(협의) / 120일 → <strong>제안: 48,000,000원 / 120일</strong></p>
+<hr />
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>48000000
+</code></pre>
+<blockquote>
+<p>부가세 별도, 1차 필수 + 2차 선택 합산 금액입니다. 위시켓 수수료 20%(9,600,000원) 차감 후 지급액 38,400,000원, 부가세 3,840,000원을 더해 총 수령 42,240,000원입니다.</p>
+</blockquote>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>120
+</code></pre>
+</section><section class="block" id="지원-내용-"><h2>지원 내용 *</h2>
+<pre><code><span class="sh">&lt;프로젝트 진단&gt;
+이 앱에서 어려운 부분은 지도 화면이 아니라 달린 경로를 영토로 바꾸는 계산입니다. GPS 점은 초당 한두 개씩 흔들리고, 건물 옆을 지나면 오차가 수십 미터로 벌어집니다. 그 점을 그대로 선으로 이어 닫으면 면적이 실제보다 커지거나 모양이 찢어집니다.
+
+서버에서 경로를 먼저 손보겠습니다. 정확도 낮은 점과 순간 속도가 30km/h를 넘는 구간을 빼고, 간격이 벌어진 구간은 보간하지 않고 끊습니다. 남은 점으로 폐합 다각형을 만들고 면적은 구면 계산으로 냅니다. 영토 침범은 다각형 교차 계산으로 판정하고, 겹치는 비율이 기준을 넘으면 빼앗기는 것으로 처리합니다. 기준 비율은 관리자 설정으로 두어 운영하며 조정합니다.
+
+비정상 기록 필터는 위 검사와 별도로 둡니다. 지하철이나 차량 이동은 속도 분포가 달라 따로 잡히고, 의심 기록은 저장은 하되 랭킹과 영토에서 제외합니다. 사용자에게는 사유를 한 줄로 보여줍니다.
+
+앱은 Flutter로 만듭니다. iOS·Android·워치 연동을 한 코드로 유지하고, GPS 백그라운드 측정과 지도는 각 플랫폼 플러그인으로 처리합니다. 네이티브 2벌을 쓰면 지도·백그라운드 권한·워치 브리지를 두 번 만들게 되어 120일 안에 워치까지 넣기 어렵습니다.
+
+위치 기반 앱을 스토어에 출시해 운영한 실적은 아직 없습니다. 백그라운드 위치 권한과 배터리 정책을 다루는 작업은 이번이 처음입니다. 서버·관리자·크루/랭킹 같은 다중 사용자 기능은 직장 업무로 다룬 영역입니다.
+
+<span class="sh">&lt;작업 범위&gt;
+1차 필수 범위입니다. 회원은 카카오·애플·구글 로그인, 프로필, 탈퇴입니다. 러닝은 GPS 실시간 측정(거리·시간·페이스), 백그라운드 측정, 일시정지, 기록 검증입니다. 영토는 경로의 영역 변환·면적 계산·타인 영토 뺏기입니다. 랭킹은 개인·크루·지역 순위, 크루는 생성·가입·멤버 관리·합산 기록입니다. 커뮤니티는 게시글·댓글·좋아요·신고·차단, 보상은 미션·배지·리워드 지급, 알림은 푸시입니다. 관리자 페이지는 회원·기록·신고·리워드·공지 관리와 기본 통계입니다.
+
+2차 선택 범위입니다. 애플 헬스·헬스 커넥트 연동, 애플워치·갤럭시워치는 휴대폰 없이 워치만 착용한 러닝 기록과 연결 시 동기화, 경로 리플레이와 SNS 공유 이미지, 다국어를 넣습니다. 지원 금액은 1차와 2차를 합한 금액입니다.
+
+제외 범위: 결제·구독, 광고, 실시간 대전, 크루 채팅, 오프라인 지도 다운로드, 코치·훈련 프로그램, 워치 앱을 네이티브로 다시 만드는 작업은 이번 범위에 없습니다.
+
+추가 제안: 2차 항목을 빼고 1차만 원하시면 38,000,000원, 100일로 제안합니다. 기간과 금액을 함께 낮춰 1차를 먼저 출시하고 2차를 붙이는 순서도 가능합니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+D1–D10 기획 정리(화면 목록: 앱 22화면, 관리자 12화면), 지도·권한 정책 표, 데이터 모델
+D11–D22 서버 기반(계정·소셜 로그인·러닝 세션·기록 API), 관리자 뼈대
+D23–D40 앱 러닝 측정·백그라운드·지도 표시, 기록 검증, 관리자 회원·기록 관리
+D41–D58 영토 생성·면적·교차 판정·뺏기, 랭킹·크루
+D59–D74 커뮤니티·신고·차단, 미션·배지·리워드, 푸시 알림
+D75–D90 통합 테스트, 배터리·권한 점검, 관리자 통계, 1차 베타 빌드
+D91–D112 워치 연동과 헬스 데이터, 리플레이·공유 이미지, 다국어
+D113–D120 스토어 제출 준비, 완료 기준 대조, 인수인계
+
+총 공수 105일이고 120일 중 15일이 버퍼입니다. 내부 3명이 붙습니다. 저는 서버·영토 계산·관리자, 앱 담당 1명이 Flutter 앱과 백그라운드 측정, 관리자 웹 담당 1명이 운영 화면을 맡습니다. 디자인은 협력 1명이 화면 설계 단계에 들어갑니다.
+
+<span class="sh">&lt;리스크와 대응&gt;
+가장 큰 변수는 백그라운드 위치 권한과 배터리입니다. iOS와 Android 모두 정책이 바뀌었고, 화면이 꺼진 상태에서 1시간 이상 기록이 유지되는지는 실기에서만 확인됩니다. D23에 두 기종으로 1시간 러닝을 세 번 반복해 기록 유지율과 배터리 소모를 재서 표로 먼저 보여드립니다.
+
+영토 계산은 단위 테스트로 고정합니다. 실제 경로를 흉내 낸 표본(직선, 왕복, 건물 사이, 교차)을 만들어 면적과 교차 판정 결과를 코드로 검증하고, 판정이 바뀌는 기준값을 문서로 남깁니다.
+
+워치 연동은 애플워치와 갤럭시워치 모두 네이티브 코드가 붙습니다. D91에 각 1종 실기로 먼저 확인하고, 일정이 밀리면 1차 출시를 먼저 하고 워치를 2차 후속으로 옮기는 안을 제시합니다. 지도 API 비용은 키와 사용량에 따라 달라져 D10에 예상 호출량 표를 만들어 올려드립니다.
+
+<span class="sh">&lt;기대 결과&gt;
+완료 시점에 앱은 스토어 제출 가능한 빌드 두 개(iOS·Android), 서버, 관리자 페이지, 화면 디자인 파일, 소스코드와 저작권 이관 문서를 갖습니다. 하자보수 6개월, 유지보수는 라이트 월 30만원(8시간)·표준 월 50만원(20시간), 초과 시 시간당 8만원입니다.
+
+완료 기준은 기능 목록과 1:1로 대조한 표입니다. 1시간 러닝을 화면 꺼진 상태에서 3회 기록하고, 같은 경로로 영토가 같은 면적으로 계산되며, 교차 판정 기준이 설정값을 바꾸면 반영되고, 크루 합산 순위가 기록 수정 뒤 다시 계산되는지까지 확인합니다.
+
+운영 비용은 별도로 표로 드립니다. 서버 월 25만~40만원(초기 사용자 수천 명 기준), 지도 API 월 20만~50만원은 예상치이며 실제 사용량에 따라 달라집니다. 국내 지도는 무료 한도가 있고 해외 사용이 늘면 단가가 올라갑니다. 스토어 등록 계정과 사업자 정보는 발주처 명의로 준비해 주셔야 합니다.
+
+<span class="sh">&lt;금액 구성&gt;
+기획 3,000,000원 / 디자인 4,000,000원 / 앱(iOS·Android) 18,000,000원 / 서버·DB 14,000,000원 / 관리자 페이지 4,000,000원 / 워치·헬스 데이터(2차 선택) 5,000,000원. 합계 48,000,000원(부가세 별도).
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 1차만 먼저 낼지, 2차까지 한 번에 낼지 정해 주십시오. 지원 금액은 전체 합산 기준입니다.
+2. 지도 API는 어느 업체로 정하셨습니까. 국내 지도와 해외 사용 비중에 따라 월 비용이 달라집니다.
+3. 워치는 두 기종 모두 필수입니까. 우선순위가 있으면 1차 출시 일정을 그만큼 당길 수 있습니다.
+4. 영토를 빼앗는 기준은 어떻게 잡을까요. 겹침 비율, 면적 차이, 연속 방문 일수 중 무엇을 축으로 할지 정해 주시면 D10에 규칙 표로 만듭니다.
+5. 리워드 지급은 포인트인지 실물인지 알려 주십시오. 실물이면 배송·정산 범위가 달라집니다.
+</code></pre>
+</section><section class="block" id="지원-금액-상세"><h2>지원 금액 상세</h2>
+<hr />
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ol>
+<li>자르지 않을 것: 프로젝트 진단 / 금액 구성 / 기대 결과(운영비·완료 기준)</li>
+<li>먼저 줄일 것: 작업 범위 상세 문장, 실행 플랜 D-day 줄</li>
+</ol>
+</section><section class="block" id="메모-내부-"><h2>메모 (내부)</h2>
+<ul>
+<li>프라이빗 매칭, 예산 미정, 밴드 없음. 표준 구성 4,800만원 / 120일(일당 40만)으로 잡음. 1차만이면 3,800만 / 100일.</li>
+<li>GPS·지도 앱 출시 운영 실적 없음 — 진단 뒤쪽에 한 줄 인정. 워치 네이티브 부담은 리스크 블록에 대안 경로로 씀.</li>
+<li>공고 「제안 포함 필수 사항」 7개 대응: 전체 합산 금액(지원 금액·금액 구성), 기능 항목별 금액(금액 구성), 예상 기간(120일), 기획·디자인·앱·서버·관리자 구분(금액 구성), 네이티브/크로스플랫폼 선택 이유(진단), 월 유지보수·서버·지도 비용(기대 결과), 출시 앱 운영 경험(진단).</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
