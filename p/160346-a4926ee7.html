@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>식음료 매장 업무지원 AI 안경 연동 프로그램 개발 — 제안서</title>
+<style>
+:root{
+  --navy:#12324f; --navy-2:#1c4a72; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+  --tx:#1b2027; --muted:#69747f; --accent:#0f7b52; --accent-bg:#e9f6ef;
+  --warn:#8a5a00; --warn-bg:#fdf4e3; --blue:#1d5b94; --blue-bg:#eaf1f9;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;word-break:keep-all;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.topbar{background:var(--navy);color:#cfdce8;font-size:12.5px;letter-spacing:.02em}
+.topbar .inner{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;gap:10px;align-items:center}
+.topbar b{color:#fff;font-weight:700}
+.topbar .sp{flex:1}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#5fd39a}
+header.head{background:var(--navy-2);color:#fff;padding:30px 0 26px}
+header.head .inner{max-width:920px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);
+  color:#eaf2f9;letter-spacing:.01em}
+.chip.hot{background:#ffd9c7;color:#7a2f0d;font-weight:700}
+h1{font-size:23px;line-height:1.38;letter-spacing:-.02em;font-weight:800}
+.head .sub{margin-top:9px;color:#b9cbdb;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px 0 26px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;
+  box-shadow:0 1px 2px rgba(18,50,79,.05)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.stat .k{text-align:left}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:4px;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.hl{border-color:#cfe6da;background:var(--accent-bg)}
+.stat.hl .v{color:var(--accent)}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,50,79,.04)}
+h2{font-size:17px;letter-spacing:-.015em;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--navy);
+  line-height:1.35}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--navy)}
+p{margin:0 0 11px}
+ul,ol{margin:0 0 12px 20px}
+li{margin:3px 0}
+li::marker{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f9fc;font-size:12.5px;color:#455263;font-weight:700;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+blockquote{border-left:3px solid var(--blue);background:var(--blue-bg);padding:11px 14px;
+  border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:13.5px;color:#274a6b}
+blockquote p:last-child{margin-bottom:0}
+pre{font-family:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:8px 0 18px;
+  overflow:hidden}
+pre code{display:block;padding:0 2px;font-family:inherit;font-size:14.2px;line-height:1.85;
+  white-space:pre-wrap;word-break:keep-all;color:#232a33}
+pre.short code{font-size:15px;font-weight:700;color:var(--accent);padding:2px}
+pre code .sh{display:block;font-weight:800;color:var(--navy);font-size:15px;margin:16px 0 4px;
+  padding-top:14px;border-top:1px dashed #dbe3ec}
+pre code .sh:first-child{margin-top:0;padding-top:0;border-top:0}
+pre code .q{color:var(--navy);font-weight:700;display:block;margin:14px 0 2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px dashed #d6dee8;margin:20px 0}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:12.5px;text-decoration:none;color:#3d4b59;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px}
+.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+@media(max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-18px}
+  h1{font-size:20px}
+  section.block{padding:17px 15px;border-radius:10px}
+  table{font-size:12.8px}
+  th,td{padding:7px 8px}
+  th{white-space:normal}
+  pre code{font-size:13.4px;padding:14px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc{display:none}
+  section.block{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  header.head{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  header.head .sub,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.mgrid .mc:nth-child(n+5){grid-column:span 1}
+.mgrid .mc.wide{grid-column:span 3}
+.mc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk{font-size:11.5px;color:#8b95a1;letter-spacing:.02em}
+.mv{font-size:13.5px;color:#1a2530;font-weight:600;word-break:break-all;line-height:1.35}
+.mv a{color:#1265a8;text-decoration:none;font-weight:600;font-size:12.5px}
+@media(max-width:720px){.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paybox{border:1px solid #eef1f5;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.payh{font-size:12px;color:#69747f;font-weight:700;margin-bottom:8px}
+.paybox table{margin:0;font-size:13px}
+.paybox td{padding:6px 0;border-bottom:1px solid #f2f5f8}
+.paybox tr:last-child td{border-bottom:none}
+.paybox td:last-child{text-align:right;font-weight:600}
+.paybox tr.sum td{background:transparent;color:#0d3b66}
+@media(max-width:720px){.paygrid{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h1{flex:1 1 auto;min-width:0}
+.demobtn{flex:0 0 auto;display:inline-block;margin:6px 0 0;white-space:nowrap;padding:9px 16px;border-radius:10px;background:#fff;
+  border:1px solid #12324f;color:#12324f;font-size:13px;font-weight:700;text-decoration:none}
+.demobtn:hover{background:#12324f;color:#fff}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid .mc.wide{grid-column:span 2}}
+.metatbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.metatbl th{width:112px;text-align:left;color:#69747f;font-weight:600;padding:7px 0;vertical-align:top}
+.metatbl td{padding:7px 0;color:#1a2530;word-break:break-all}
+.metatbl tr+tr{border-top:1px solid #f0f3f7}
+.chip{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="glogo">ST</div>
+    <h2>심플테크</h2>
+    <p>열람 비밀번호를 입력해 주세요.</p>
+    <input id="gpw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+    <div id="gerr"></div>
+  </form>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#f4f6f9;display:grid;place-items:center;padding:24px}
+#gate.hide{display:none}
+#gateform{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 18px 40px rgba(18,50,79,.10);text-align:center;
+  font-family:"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif}
+#gateform .glogo{width:44px;height:44px;border-radius:12px;background:#12324f;color:#fff;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;font-size:15px}
+#gateform h2{font-size:18px;color:#12324f;margin:0 0 6px}
+#gateform p{font-size:13px;color:#6b7785;margin:0 0 16px}
+#gateform input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #d5dee8;border-radius:10px;outline:none;box-sizing:border-box}
+#gateform input:focus{border-color:#12324f}
+#gateform button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#12324f;color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer}
+#gerr{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+<script>
+(function(){
+  var H = "238519b5360e46f6a016d183069fd683451a8a90ae109562994700af52deca3c", KEY = "st_demo_ok";
+  var gate = document.getElementById("gate");
+  function open(){
+    gate.classList.add("hide");
+    document.querySelectorAll("[data-href]").forEach(function(a){
+      if (!a.getAttribute("href")) a.setAttribute("href", atob(a.getAttribute("data-href")));
+    });
+  }
+  var localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  // '데모 생성'은 로컬 콘솔(127.0.0.1:8787)이 켜져 있어야 동작한다.
+  // 클라이언트가 눌러도 생성되지는 않지만, 데모가 이미 있으면 '컨셉 데모'로 연결된다.
+  if (localHost || localStorage.getItem(KEY) === H) { open(); }
+  document.getElementById("gateform").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var v = document.getElementById("gpw").value;
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    var hex = [...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if (hex === H) { localStorage.setItem(KEY, H); open(); }
+    else { document.getElementById("gerr").textContent = "비밀번호가 맞지 않습니다."; }
+  });
+})();
+</script>
+
+<div class="topbar"><div class="inner"><span class="dot"></span><b>심플테크</b><span>외주 제안서</span>
+<span class="sp"></span><span>2026-12-30 14:05</span></div></div>
+<header class="head"><div class="inner">
+  <div class="chips"><span class="chip">모집 중</span><span class="chip hot">마감 2027-01-05</span><span class="chip">예산의 90%</span></div>
+  <div class="titlerow"><h1>식음료 매장 업무지원 AI 안경 연동 프로그램 개발</h1><a class="demobtn" href="http://127.0.0.1:8787/gen-demo?id=160346">데모 생성</a></div>
+  <div class="sub">클라이언트 예산 1,000,000원 · 제안 30일 · <a href="https://project.wishket.com/project/160346/" style="color:#bcd3e6">공고 원문</a></div>
+</div></header>
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat hl"><div class="k">지원가</div><div class="v">900,000<small>원</small></div></div>
+    <div class="stat"><div class="k">지원 기간</div><div class="v">30<small>일</small></div></div>
+    <div class="stat"><div class="k">일당 (기간)</div><div class="v">30,000<small>원</small></div></div>
+    <div class="stat"><div class="k">총 수령 (수수료 25% + 부가세)</div><div class="v">742,500<small>원</small></div></div>
+  </div><section class="block" style="padding:16px 20px"><div class="mgrid"><div class="mc"><span class="mk">상태</span><span class="mv">모집 중</span></div><div class="mc"><span class="mk">마감일</span><span class="mv">2027-01-05</span></div><div class="mc"><span class="mk">예상 금액</span><span class="mv">1,000,000원</span></div><div class="mc"><span class="mk">예상 기간</span><span class="mv">30일</span></div><div class="mc"><span class="mk">지역</span><span class="mv">대전광역시 유성구</span></div><div class="mc"><span class="mk">분류</span><span class="mv">개발·디자인·기획</span></div><div class="mc wide"><span class="mk">공고 원문</span><span class="mv"><a href="https://project.wishket.com/project/160346/" target="_blank" rel="noopener">https://project.wishket.com/project/160346/</a></span></div></div></section>
+  <section class="block">
+    <div class="paygrid">
+      <div class="paybox">
+        <div class="payh">일당 계산</div>
+        <table><tr><td>지원가 (공급가액)</td><td>900,000원</td></tr><tr><td>지원 기간</td><td>30일</td></tr><tr><td>영업일 (주 5일 기준)</td><td>21일</td></tr><tr><td>일당 (지원 기간 기준)</td><td>30,000원</td></tr><tr><td>클라이언트 예산</td><td>1,000,000원</td></tr><tr><td>예산 대비</td><td>90%</td></tr></table>
+      </div>
+      <div class="paybox">
+        <div class="payh">정산 (사업자 파트너 · 부가세 별도 계약)</div>
+        <table>
+          <tr><td>위시켓 수수료 25% (500만원 미만)</td><td>-225,000원</td></tr>
+          <tr><td>파트너 지급액</td><td>675,000원</td></tr>
+          <tr><td>부가세 10%</td><td>+67,500원</td></tr>
+          <tr class="sum"><td><b>총 수령액</b></td><td><b>742,500원</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="toc"><a href="#지원-금액-">지원 금액 *</a><a href="#지원-기간-">지원 기간 *</a><a href="#지원-내용-2-602-5-000자-">지원 내용 *  (2,602/5,000자)</a><a href="#축약-우선순위">축약 우선순위</a></div>
+  <section class="block"><h1>위시켓 지원서 — 입력용 텍스트 (그대로 복사)</h1>
+<p>프로젝트: 식음료 매장 업무지원 AI 안경 연동 프로그램 개발<br />
+클라이언트 예산: 1,000,000원 / 30일 → <strong>제안: 900,000원 / 30일</strong><br />
+비고: 핵심 과업·사전 검증 질문은 로그인 후 공개되어 확인하지 못함 — 공개 개요 기준 작성</p>
+<hr />
+</section><section class="block" id="지원-금액-"><h2>지원 금액 *</h2>
+<pre class="short"><code>900000
+</code></pre>
+</section><section class="block" id="지원-기간-"><h2>지원 기간 *</h2>
+<pre class="short"><code>30
+</code></pre>
+</section><section class="block" id="지원-내용-2-602-5-000자-"><h2>지원 내용 *  (2,602/5,000자)</h2>
+<pre><code><span class="sh">&lt;프로젝트 진단&gt;
+공고 개요가 목표를 좁게 정해 줍니다. 매장에서 음성으로 요청한 업무 자료를 기존에 출시된 AI 안경 화면으로 확인하는 것이 1차 완료입니다. 안경을 새로 만들지 않으니 이 MVP의 범위는 음성 요청을 받아 사내 자료에서 답을 찾고, 그 결과를 안경에 보내는 세 조각입니다.
+걸리는 곳은 마지막 조각입니다. 안경 제조사마다 앱·SDK·통신 방식이 달라 출시된 기기에 화면을 띄우는 절차가 다릅니다. 제조사 통신 규격은 다뤄본 적이 없어, 안경 연동부를 교체 가능한 어댑터로 분리해 두고 미팅 때 확인한 기기 규격에 맞춰 붙이는 방식으로 잡겠습니다.
+음성 인식과 문서 검색은 범위를 단순하게 유지합니다. 매장 문서는 PDF·엑셀·이미지가 섞여 있을 텐데 이번 단계에서는 텍스트 추출이 되는 문서(PDF·엑셀·문서)만 받고, 답이 없으면 &quot;자료 없음&quot;으로 돌려줍니다. 모르는 답을 지어내지 않게 답변마다 근거 문서와 페이지를 같이 보냅니다.
+연결은 매장 와이파이를 전제로 합니다. 불안정할 때를 위해 요청 한 번에 5초 안에 응답이 없으면 음성으로 다시 시도할 수 있게 둡니다.
+
+<span class="sh">&lt;작업 범위&gt;
+포함: 매장 문서 등록과 텍스트 추출(관리자 웹), 음성 요청을 글자로 바꾸는 STT, 문서 검색과 답변 생성(근거 문서·페이지 표시), 안경 연동 어댑터(제조사 SDK 확인 후 1종), 결과를 안경에 보내는 API, 질문·답변·응답시간 로그, 관리자 화면 2장(문서 목록·로그), 테스트용 질의 30건 세트.
+기술은 Python(FastAPI) + PostgreSQL(또는 발주처가 주는 기존 DB) + STT·LLM API로 갑니다. 모델을 직접 학습하지 않고 외부 API와 검증 레이어로 붙이며, 답변 전 근거 문서를 확인하는 단계를 둡니다.
+제외: 안경 하드웨어 제조·펌웨어 수정, 매장 POS·재고 시스템 연동, 음성 합성(TTS) 꾸밈, 다국어, 오프라인 보이스 처리, 사용자 계정별 권한, 모바일 앱 배포.
+추가 제안: 문서 종류 확장(이미지 OCR) 3일 450,000원 / 질의응답 화면(웹) 2일 300,000원 / 상용 안경 SDK 2종 추가 3일 450,000원. 포함을 원하시면 일정과 투입 인력을 그에 맞춰 다시 짜서 함께 진행합니다.
+
+<span class="sh">&lt;금액 구성&gt;
+요구사항 확인·기기 규격 확인 1일 150,000원 / 문서 등록·텍스트 추출 1일 150,000원 / 음성 인식·검색·답변 생성 2일 300,000원 / 안경 연동 어댑터 1일 150,000원 / 시험(질의 30건)·인수 안내 1일 150,000원. 합계 6일 900,000원, 부가세 별도.
+투입은 본인 1명이 개발과 인수를 맡고, 디자인은 협력 1명이 관리자 화면 2장이 필요할 때만 참여합니다.
+
+<span class="sh">&lt;실행 플랜&gt;
+D1–D2 (01.12–01.13): 미팅, 안경 기종과 SDK 규격 확인, 매장 문서 목록과 형식 확정.
+D3–D5 (01.16–01.18): 문서 등록·텍스트 추출, 질의 30건 세트로 검색 품질 시험.
+D6–D8 (01.19–01.21): 음성 인식·검색·답변 생성, 근거 문서 표시, 로그.
+D9–D11 (01.22–01.26): 안경 연동 어댑터 1종, 결과 전송 API.
+D12–D17 (01.27–02.03): 질의 30건 현장 시험, 응답시간 측정, 인수와 운영 안내서.
+총 6일 공수 / 30일 중 버퍼 24일. 안경 SDK 확인이 늦어지면 연동을 마지막으로 옮기고 02.03 전에 마칩니다.
+
+<span class="sh">&lt;리스크와 대응&gt;
+가장 먼저 확인할 것은 안경 기종과 제조사 SDK 규격입니다. 규격이 공개되어 있지 않으면 제조사 계정·개발자 승인이 필요할 수 있어 일정이 밀립니다. 미팅에서 기종과 계정 상태를 확인하고, 승인이 늦으면 화면 전송 명세만 정리해 인수한 뒤 연결은 승인 후 붙입니다.
+음성 인식 정확도는 매장 소음에 좌우됩니다. 시험은 조용한 순간과 주방 소음이 있는 순간을 나눠서 하고, 결과를 실측값으로 제출합니다.
+답변 생성은 외부 API 비용이 발생합니다. 월 예상 호출량을 함께 계산해 전달하고, API 키와 요금은 발주처 명의로 두는 것을 권합니다.
+핵심 과업과 사전 검증 질문은 로그인 후에 열려 확인하지 못했습니다. 원문을 받으면 범위를 다시 대조합니다.
+
+<span class="sh">&lt;기대 결과&gt;
+매장 직원은 손을 쓰지 않고 음성으로 업무 자료를 묻고 안경에서 답과 근거를 봅니다. 관리자는 문서를 올려 두면 이후 질문에 바로 답이 나오는 상태를 유지합니다.
+완료 기준은 등록한 문서 범위의 질의 30건 중 24건 이상에서 근거 문서가 맞게 제시되는지, 문서에 없는 질문에 &quot;자료 없음&quot;이 돌아오는지, 안경까지 응답이 5초 안에 전달되는지입니다.
+인수 산출물은 소스, 질의 30건 시험 결과(정확도·응답시간), 안경 연동 명세, 운영 안내서입니다. 하자보수는 인수 후 3개월 무상입니다. 이후 유지보수는 라이트 월 30만원(8시간), 표준 월 50만원(20시간), 초과 시간당 8만원입니다.
+
+<span class="sh">&lt;확인이 필요한 질문&gt;
+1. 사용할 안경 기종과 제조사를 알려 주실 수 있습니까. 제조사 개발자 계정이 있습니까.
+2. 매장 업무 자료는 어떤 형식이고 몇 건 정도입니까.
+3. 음성 인식·답변 생성 API는 발주처 명의로 발급받을 수 있습니까.
+4. 안경에 띄울 내용은 글자 몇 줄, 어떤 형태까지 가능합니까.
+5. 상시 연결(와이파이) 환경입니까.
+</code></pre>
+<hr />
+</section><section class="block" id="축약-우선순위"><h2>축약 우선순위</h2>
+<ul>
+<li>자르지 않을 것: 지원가·기간, 금액 구성, 완료 기준, 정산 검증.</li>
+<li>자를 순서: 1) 실행 플랜 날짜 표기 2) 리스크의 API 비용 문단 3) 진단 마지막 문단 4) 확인 질문 5번.</li>
+</ul></section>
+  <div class="foot">이 페이지는 검토용 초안입니다. 제출 전 문의는 위시켓 메시지로 부탁드립니다.<br>
+  심플테크 · simpletech</div>
+</div>
+</body>
+</html>
